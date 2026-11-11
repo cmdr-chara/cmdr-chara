@@ -14,10 +14,15 @@ export function shopPortraitLayout(p){return {x:shopPortraitX(p.x),y:124+(p.y-12
 // A paragraph is a thought, so translation follows that thought even when it
 // takes a different number of pages in the other language. Keep sentences that
 // fit a page whole; an oversized sentence may break at a clause or word.
-const storySentences=new Intl.Segmenter('en',{granularity:'sentence'});
-function storyParagraph(value){
+const segmenters=new Map();
+function sentenceSegmenter(lang='en'){
+ const code=lang==='it'?'it':'en';
+ if(!segmenters.has(code))segmenters.set(code,new Intl.Segmenter(code,{granularity:'sentence'}));
+ return segmenters.get(code);
+}
+function storyParagraph(value,lang='en'){
  const words=[],boundaries=new Map();
- for(const {segment} of storySentences.segment(value)){
+ for(const {segment} of sentenceSegmenter(lang).segment(value)){
   const sentence=segment.trim();if(!sentence)continue;
   const start=words.length;words.push(...sentence.split(/\s+/));
   if(wrap([sentence]).length>1)for(let end=start+1;end<words.length;end++)
@@ -42,10 +47,10 @@ function storyParagraph(value){
  }
  return (layouts.get(0)?.parts??[]).flatMap(text=>wrap([text],{end:'/'}));
 }
-export function shopStory(paragraphs){
+export function shopStory(paragraphs,lang='en'){
  const pages=[],origins=[];
  for(const [paragraph,value] of paragraphs.entries()){
-  for(const [part,page] of storyParagraph(value).entries()){pages.push(page);origins.push({paragraph,part});}
+  for(const [part,page] of storyParagraph(value,lang).entries()){pages.push(page);origins.push({paragraph,part});}
  }
  if(pages.length)pages[pages.length-1]+='%%';
  return {pages,origins};

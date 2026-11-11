@@ -12,12 +12,12 @@ function event(name,scope){
 function proxy(target,builtins){return new Proxy(target,{has:()=>true,get:(obj,key)=>key===Symbol.unscopables?undefined:key in obj?obj[key]:key in builtins?builtins[key]:0,set:(obj,key,value)=>(obj[key]=value,true)});}
 const colors=n=>'#'+[n&255,(n>>8)&255,(n>>16)&255].map(c=>c.toString(16).padStart(2,'0')).join('');
 export class NativeText {
- constructor(pages,{playerY=0,camera=0,shop=false,writerX=0,respond=null,drawText=()=>{},drawRectangle=()=>{},drawHeart=()=>{},sound=()=>{}}={}){
-  this.shop=shop;this.camera=camera;this.respond=respond;this.hooks={drawText,drawRectangle,drawHeart,sound};this.actors=[];this.drawColor=16777215;this.drawFont=2;this.pressed=-1;this.choiceResult=null;
+ constructor(pages,{playerY=0,camera=0,shop=false,writerX=0,respond=null,drawText=()=>{},drawRectangle=()=>{},drawHeart=()=>{},sound=()=>{},stopSound=()=>{}}={}){
+  this.shop=shop;this.camera=camera;this.respond=respond;this.hooks={drawText,drawRectangle,drawHeart,sound,stopSound};this.actors=[];this.drawColor=16777215;this.drawFont=2;this.pressed=-1;this.choiceResult=null;
   this.global={typer:shop?23:5,msg:[...pages,'%%%'],msc:0,facechoice:0,faceemotion:0,facechange:0,inbattle:0,choice:-1,flag:Array(600).fill(0),idealborder:[0,320]};
   this.builtins={global:this.global,view_xview:[camera],view_yview:[0],view_current:0,room:105,room_width:320,obj_mainchara:{y:playerY},
    round:Math.round,floor:Math.floor,random:n=>Math.random()*n,real:Number,string_char_at:(s,n)=>String(s??'').charAt(n-1),string_length:s=>String(s??'').length,
-   keyboard_multicheck_pressed:i=>Number(this.pressed===i),keyboard_clear:()=>{},snd_play:()=>sound('text'),snd_stop:()=>{},
+   keyboard_multicheck_pressed:i=>Number(this.pressed===i),keyboard_clear:()=>{},snd_play:()=>sound('text'),snd_stop:()=>stopSound('text'),
    draw_set_color:c=>{this.drawColor=c;},draw_set_font:f=>{this.drawFont=f;},
    draw_text:(x,y,t)=>drawText(t,x-camera,y,colors(this.drawColor),this.drawFont),
    draw_rectangle:(l,t,r,b)=>drawRectangle(l-camera,t,r-camera,b,colors(this.drawColor)),
@@ -127,10 +127,4 @@ export class NativeFade {
 export class NativeWaterfall {
  constructor(drawSprite,{x=160,y=0,roomWidth=340}={}){this.view=[0];this.scope=proxy({x,y,xstart:x,sprite_index:'spr_waterfall_anim',room_width:roomWidth,view_wview:[320],view_xview:this.view},{draw_sprite_ext:drawSprite});event('gml_Object_obj_foreground_waterfall_Create_0',this.scope);}
  draw(camera,reduced=false){this.view[0]=camera;const previous={x:this.scope.x,anim:this.scope.anim};event('gml_Object_obj_foreground_waterfall_Draw_0',this.scope);if(reduced)Object.assign(this.scope,previous);}
-}
-export class NativeNpcAnimation {
- constructor(){this.scope=proxy({image_speed:0,image_index:0,myinteract:0},{instance_exists:()=>Boolean(this.writer),OBJ_WRITER:{halt:0}});}
- tick(writer){if(!writer){this.scope.image_index=0;this.scope.image_speed=0;return;}this.scope.myinteract=3;this.scope.instance_exists=()=>!writer.closed;this.scope.OBJ_WRITER=writer.writer;event('gml_Script_scr_npc_anim',this.scope);}
- advance(){this.scope.image_index=(this.scope.image_index+this.scope.image_speed)%2;}
- get frame(){return this.scope.image_index;}
 }

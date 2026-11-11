@@ -15,15 +15,16 @@ export const strings={
   audioOn:'M · Audio ON',audioOff:'M · Audio OFF',fullscreen:'F · Schermo intero',
   languageLabel:'Lingua',languageGroup:'Lingua',languageSwitch:'Passa all’italiano',languageChanged:'Lingua: italiano.',
   touchLabel:'Controlli touch',touchUp:'Muovi in alto',touchLeft:'Muovi a sinistra',touchDown:'Muovi in basso',touchRight:'Muovi a destra',touchMenu:'Menu',touchBack:'Indietro',touchConfirm:'Conferma e interagisci',
-  textVersion:'Versione testuale del portfolio',textIntro:'Entra nello shop sulla destra: Parla apre la presentazione; in Progetti trovi storie e repository.',
-  githubLink:'Profilo GitHub',credits:'UNDERTALE / DELTARUNE: Toby Fox e rispettivi autori.',charaSpritesCredit:'Sprite animati di Chara: RynoTheGameGuy / UnderFaiil,',creditsTail:'Fan portfolio indipendente.',portraitCredit:'Illustrazione di Chara nello shop: fan art di',musicCredit:'Musica dello shop:',musicOriginalCredit:'Composizioni originali: Toby Fox.',shopMusicLabel:'Musica dello shop',nextTrack:'Brano successivo',
+  textVersion:'Portfolio testuale',textClose:'ESC · Chiudi',textIntro:'Disponibile per collaborazioni · Software Engineer (Remoto / Italia). Puoi esplorare lo shop a Waterfall oppure leggere tutto qui sotto.',
+  textAboutHeading:'Presentazione',textStackHeading:'Strumenti e linguaggi',textProjectsHeading:'Progetti e contributi',textStoryToggle:'Racconto completo',textCreditsHeading:'Crediti e musica',
+  githubLink:'Profilo GitHub',contributionsLink:'PR integrate su progetti esterni',emailLink:'Scrivi via email',credits:'UNDERTALE / DELTARUNE: Toby Fox e rispettivi autori.',charaSpritesCredit:'Sprite animati di Chara: RynoTheGameGuy / UnderFaiil,',creditsTail:'Fan portfolio indipendente.',portraitCredit:'Illustrazione di Chara nello shop: fan art di',musicCredit:'Musica dello shop:',musicOriginalCredit:'Composizioni originali: Toby Fox.',shopMusicLabel:'Musica dello shop',nextTrack:'Brano successivo',
   continue:'Continua',back:'Indietro',
   // Accessible announcements.
   announceWorld:'Waterfall. Lo shop di Chara è sulla destra; a sinistra si va alla statua.',announceStatue:'Una stanza sotto la pioggia, con una statua. A destra si torna a Waterfall; a sinistra prosegue un corridoio.',announceWater14:'Un corridoio con tre lapidi di glifi antichi e due cascate in primo piano. A destra si torna alla statua.',
   announceShop:'Lo shop di Chara. Progetti: storie e repository. Vendi: Chara non compra oggetti. Parla: presentazione. Esci: torna a Waterfall.',
   announceProjects:'Progetti: ',announceTopics:'Argomenti: ',announceMenu:'Menu: ZAINO, STATO.',announceItems:'Lo zaino è vuoto.',
   announceStats:'Statistiche: FRISK, LV 1, HP 20/20, AT 0 (0), DF 0 (0), ESP 0, PROSS 10. Arma: Bastone. Armatura: Benda. Oro: 0.',announceSave:'Salvataggio: Salva o Indietro.',announceSaved:'File salvato.',
-  announceOpen:'Aprire il repository di ',announceGithub:'Aprire il profilo GitHub?',
+  announceOpen:'Aprire il repository di ',announceOpenProof:'Aprire le PR integrate su ',announceGithub:'Aprire il profilo GitHub?',
   // Original pause, stat and save literals drawn by obj_overworldcontroller.
   gml:{'ITEM':'ZAINO','STAT':'STATO','CELL':'TELEF.','USE':'USA','INFO':'INFO','DROP':'GETTA','WEAPON: ':'ARMA: ','ARMOR: ':'ARMATURA: ','GOLD: ':'ORO: ','EXP: ':'ESP: ','NEXT: ':'PROSS: ','KILLS: ':'UCCISI: ','Stick':'Bastone','Bandage':'Benda','Real Knife':'Coltello vero','The Locket':'Il medaglione','Save':'Salva','Return':'Indietro','File saved.':'File salvato.','EMPTY':'VUOTO'},
   roomName:'Waterfall - Negozio',
@@ -57,9 +58,9 @@ export const strings={
    ['Le stelle sullo scaffale stanno ferme. Mi sembra il minimo, con tutta l\'acqua che si muove fuori.','Se una pende, lasciala stare. Ci ho messo un pomeriggio a farla sembrare messa lì per caso.'],
    ['Puoi restare ancora un po\'. Non ho una fila fuori dalla porta, solo pioggia.','Quando te ne vai, chiudi piano. Il silenzio ci mette sempre un momento a tornare.'],
   ],
-  shopReaderPage:(page,total)=>`${page} / ${total}`,shopReaderNext:'Continua',shopReaderReveal:'Mostra testo',shopReaderRevealLabel:'Mostra',shopReaderBack:'Indietro',
+  shopReaderPage:(page,total)=>`${page} / ${total}`,shopReaderPrev:'Pagina precedente',shopReaderNextPage:'Pagina successiva',shopReaderNext:'Continua',shopReaderReveal:'Mostra testo',shopReaderRevealLabel:'Mostra',shopReaderBack:'Indietro',
   shopReaderBackProjects:'Indietro ai progetti',shopReaderBackTopics:'Indietro agli argomenti',
-  shopOpen:['Aprire il','repository?'],shopOpenGithub:['Aprire','GitHub?'],yes:'Sì',no:'No',
+  shopOpen:['Aprire il','repository?'],shopOpenProof:['Aprire le','mie PR?'],shopOpenGithub:['Aprire','GitHub?'],yes:'Sì',no:'No',
   shopSell:[
    '* Qui non compro oggetti^1.&* Puoi tenere ciò che hai./%%',
    '* Continuo a non comprare^1.&* Ma puoi curiosare&  quanto vuoi./%%',
@@ -153,38 +154,6 @@ export const strings={
   glyph1:'* Passaggio di Riva.&* Un riparo fra l\'acqua&  e il prossimo passo./%%',
   glyph2:['* Qui si aspettava che&  la piena scendesse^1.&* Nessuno partiva da solo./','* Ogni tacca sulla parete&  era un livello dell\'acqua,&  non un conto dei giorni./','* Le tacche sono scomparse^1.&* Qualcuno ha ripassato&  soltanto queste parole./%%'],
   glyph3:['* Per chi deve aspettare:/','* Un riparo non ferma&  la pioggia^1.&* Le lascia meno spazio./','* Se trovi un posto asciutto,&  lascia spazio a chi arriva&  dopo di te./','* La musica dentro la pietra&  è più vecchia del sentiero./','* Nessuno ricorda il nome&  di chi l\'ha lasciata qui^1.&* Eppure suona ancora./','* Prima di andare,&  lascia il riparo pronto&  per il prossimo viaggiatore./%%'],
-  // Chara's fight (battle/encounter.js, prototypes/chara-fight.html). Battle
-  // text uses the original OBJ_WRITER codes; lines at most 33 characters
-  // (fnt_main, 16 px each), bubbles at most 21 (fnt_plain, 9 px). Keys marked
-  // "original" translate SCR_TEXT / scr_itemuseb / obj_battlecontroller.
-  fight:{
-   htmlTitle:'Chara — combattimento',canvasLabel:'Combattimento contro Chara',
-   help:'FRECCE · Muovi   Z · Conferma   X · Indietro   M · Audio',
-   intro:'* Chara ti sbarra la strada.',
-   flavor:['* Chara fa girare il coltello&  tra le dita.','* Profumo di cioccolato.','* Chara ti studia in silenzio.','* La pioggia di Waterfall&  continua a cadere.','* Chara sorride appena.'],
-   lowHp:'* Chara respira a fatica.',
-   spareable:'* Chara sembra pronta a&  fermarsi.',
-   check:'* CHARA - ATK 20 DEF 3&* Sviluppa app desktop e&  strumenti per developer.',
-   acts:['Controlla','Parla'],
-   talk:name=>`* Chiedi a Chara di&  ${name}.`,
-   talkDone:'* Chara non ha altro da&  raccontare.',
-   spare:'Risparmia',
-   items:{candy:'Caramella',pie:'Torta'},
-   // original: "* You ate the Monster Candy." / "* You ate the Butterscotch Pie."
-   eat:{candy:'* Hai mangiato la Caramella&  Mostro.',pie:'* Hai mangiato la Torta&  Caramellata.'},
-   // original (scr_writetext 11)
-   recovered:n=>`&* Hai recuperato ${n} HP!`,maxed:'&* I tuoi HP sono al massimo.',
-   page:'PAGINA 1',
-   // original (obj_battlecontroller_Step_0)
-   won:'* HAI VINTO!&* Hai guadagnato 0 EXP e 0 oro.',
-   reward:'* Chara ora può camminare&  con te a Waterfall.',
-   lost:'* Non puoi arrenderti&  proprio ora...',
-   retry:'* Premi Z per riprovare.',
-   bubbles:{duel:'Guarda la lama.&Il passo viene dopo.',threads:'Tieniti al filo.',boomerang:'Tornano sempre.&Aspetta il ritorno.',eclipse:'Trova il varco.&Lascia passare.',lattice:'Conta i battiti.&Attraversa il varco.',retribution:'Hai imparato?&Tieni il ritmo.',knives:'Vediamo quanto&sei veloce.',sweep:'Segui la linea.&Poi spostati.',rain:'Guarda in alto.',squeeze:'Poco spazio,&vero?',diamond:'Gira tutto.',ring:'Non c\'è via&d\'uscita.&...quasi.',spiral:'Respira.',cuts:'Non muoverti.&...scherzavo.',bursts:'Guarda bene.',storm:'Ancora in piedi?',finale:'Questa è&l\'ultima.'},
-   // A new stage opens with its own line; \R...\X is a red word.
-   stages:['','Va bene.&Facciamo sul \\Rserio\\X.','Basta giocare.'],
-   bubbleSpareable:'...&Va bene.&Basta così.',
-  },
  },
  en:{
   langName:'English',htmlTitle:'Chara — Waterfall',metaDescription:'Chara’s portfolio, to explore in Waterfall.',
@@ -194,14 +163,15 @@ export const strings={
   audioOn:'M · Audio ON',audioOff:'M · Audio OFF',fullscreen:'F · Fullscreen',
   languageLabel:'Language',languageGroup:'Language',languageSwitch:'Switch to English',languageChanged:'Language: English.',
   touchLabel:'Touch controls',touchUp:'Move up',touchLeft:'Move left',touchDown:'Move down',touchRight:'Move right',touchMenu:'Menu',touchBack:'Back',touchConfirm:'Confirm and interact',
-  textVersion:'Text version of the portfolio',textIntro:'Enter the shop on the right: Talk opens the introduction; Projects contains stories and repositories.',
-  githubLink:'GitHub profile',credits:'UNDERTALE / DELTARUNE: Toby Fox and respective authors.',charaSpritesCredit:'Chara’s animated sprites: RynoTheGameGuy / UnderFaiil,',creditsTail:'Independent fan portfolio.',portraitCredit:'Chara’s illustration in the shop: fan art by',musicCredit:'Shop music:',musicOriginalCredit:'Original compositions: Toby Fox.',shopMusicLabel:'Shop music',nextTrack:'Next track',
+  textVersion:'Text portfolio',textClose:'ESC · Close',textIntro:'Open to work · Software Engineer (Remote / Italy). Explore Chara’s shop in Waterfall or read the full portfolio right here.',
+  textAboutHeading:'About',textStackHeading:'Stack & tools',textProjectsHeading:'Projects & contributions',textStoryToggle:'Read full story',textCreditsHeading:'Credits & music',
+  githubLink:'GitHub profile',contributionsLink:'Merged upstream PRs',emailLink:'Email contact',credits:'UNDERTALE / DELTARUNE: Toby Fox and respective authors.',charaSpritesCredit:'Chara’s animated sprites: RynoTheGameGuy / UnderFaiil,',creditsTail:'Independent fan portfolio.',portraitCredit:'Chara’s illustration in the shop: fan art by',musicCredit:'Shop music:',musicOriginalCredit:'Original compositions: Toby Fox.',shopMusicLabel:'Shop music',nextTrack:'Next track',
   continue:'Continue',back:'Back',
   announceWorld:'Waterfall. Chara’s shop is on the right; the statue is to the left.',announceStatue:'A room in the rain, with a statue. Waterfall is to the right; a corridor goes on to the left.',announceWater14:'A corridor with three plaques of ancient glyphs and two waterfalls in the foreground. The statue is back to the right.',
   announceShop:'Chara’s shop. Projects: stories and repositories. Sell: Chara does not buy items. Talk: introduction. Exit: back to Waterfall.',
   announceProjects:'Projects: ',announceTopics:'Topics: ',announceMenu:'Menu: ITEM, STAT.',announceItems:'The inventory is empty.',
   announceStats:'Stats: FRISK, LV 1, HP 20/20, AT 0 (0), DF 0 (0), EXP 0, NEXT 10. Weapon: Stick. Armor: Bandage. Gold: 0.',announceSave:'Save: Save or Return.',announceSaved:'File saved.',
-  announceOpen:'Open the repository of ',announceGithub:'Open the GitHub profile?',
+  announceOpen:'Open the repository of ',announceOpenProof:'Open merged PRs on ',announceGithub:'Open the GitHub profile?',
   gml:{},
   roomName:'Waterfall - Shop',
   shopMenu:['Projects','Sell','Talk','Exit'],
@@ -234,9 +204,9 @@ export const strings={
    ['The shelf stars stay still. The least they can do, with all that water moving outside.','If one leans, leave it. I spent an afternoon making it look as though I put it there by chance.'],
    ['You can stay a little longer. There is no queue outside my door, just rain.','Close the door gently when you leave. The quiet always takes a moment to come back.'],
   ],
-  shopReaderPage:(page,total)=>`${page} / ${total}`,shopReaderNext:'Continue',shopReaderReveal:'Reveal text',shopReaderRevealLabel:'Reveal',shopReaderBack:'Back',
+  shopReaderPage:(page,total)=>`${page} / ${total}`,shopReaderPrev:'Previous page',shopReaderNextPage:'Next page',shopReaderNext:'Continue',shopReaderReveal:'Reveal text',shopReaderRevealLabel:'Reveal',shopReaderBack:'Back',
   shopReaderBackProjects:'Back to projects',shopReaderBackTopics:'Back to topics',
-  shopOpen:['Open the','repository?'],shopOpenGithub:['Open','GitHub?'],yes:'Yes',no:'No',
+  shopOpen:['Open the','repository?'],shopOpenProof:['Open merged','PRs?'],shopOpenGithub:['Open','GitHub?'],yes:'Yes',no:'No',
   shopSell:[
    '* I don\'t buy items here^1.&* You can keep what you have./%%',
    '* I\'m still not buying^1.&* You\'re welcome to look around./%%',
@@ -330,38 +300,14 @@ export const strings={
   glyph1:'* Riverbank Passage.&* Shelter between the water&  and your next step./%%',
   glyph2:['* Travelers waited here&  for the flood to fall^1.&* No one left alone./','* Each mark on the wall&  measured the water,&  never the passing days./','* The marks have worn away^1.&* Someone has traced only&  these words again./%%'],
   glyph3:['* For those who have to wait:/','* A shelter cannot stop&  the rain^1.&* It leaves it less room./','* If you find a dry spot,&  leave room for whoever&  arrives after you./','* The music inside the stone&  is older than this path./','* No one remembers who&  left it here^1.&* Still, it keeps playing./','* Before you leave,&  ready the shelter&  for the next traveler./%%'],
-  fight:{
-   htmlTitle:'Chara — fight',canvasLabel:'Fight against Chara',
-   help:'ARROWS · Move   Z · Confirm   X · Back   M · Audio',
-   intro:'* Chara blocks the way.',
-   flavor:['* Chara twirls the knife&  between their fingers.','* Smells like chocolate.','* Chara studies you quietly.','* The Waterfall rain keeps&  falling.','* Chara barely smiles.'],
-   lowHp:'* Chara is breathing hard.',
-   spareable:'* Chara seems ready to stop.',
-   check:'* CHARA - ATK 20 DEF 3&* Builds desktop apps and&  developer tools.',
-   acts:['Check','Talk'],
-   talk:name=>`* You ask Chara about&  ${name}.`,
-   talkDone:'* Chara has nothing more to&  tell.',
-   spare:'Spare',
-   items:{candy:'MnstrCndy',pie:'ButtsPie'},
-   eat:{candy:'* You ate the Monster Candy.',pie:'* You ate the Butterscotch&  Pie.'},
-   recovered:n=>`&* You recovered ${n} HP!`,maxed:'&* Your HP was maxed out.',
-   page:'PAGE 1',
-   won:'* YOU WON!&* You earned 0 XP and 0 gold.',
-   reward:'* Chara can now walk with you&  in Waterfall.',
-   lost:'* You cannot give up just&  yet...',
-   retry:'* Press Z to try again.',
-   bubbles:{duel:'Watch the blade.&Then read my step.',threads:'Hold the thread.',boomerang:'They come back.&Wait for the return.',eclipse:'Find the opening.&Let the ring pass.',lattice:'Count the beats.&Cross the gap.',retribution:'You know the rules.&Now keep up.',knives:'Let\'s see how&fast you are.',sweep:'Follow the line.&Then move.',rain:'Look up.',squeeze:'Not much room,&is there?',diamond:'Everything turns.',ring:'No way out.&...almost.',spiral:'Breathe.',cuts:'Don\'t move.&...just kidding.',bursts:'Watch closely.',storm:'Still standing?',finale:'This is the&last one.'},
-   stages:['','Fine.&Let\'s get \\Rserious\\X.','No more games.'],
-   bubbleSpareable:'...&Fine.&That\'s enough.',
-  },
  },
 };
 export function detectLanguage(stored,navigatorLanguages=[]){
  if(LANGUAGES.includes(stored))return stored;
  for(const l of navigatorLanguages){const code=String(l).slice(0,2).toLowerCase();if(LANGUAGES.includes(code))return code;}
- return 'it';
+ return 'en';
 }
-let current='it';
+let current='en';
 export function language(){return current;}
 export function setLanguage(next){if(!LANGUAGES.includes(next))return false;current=next;return true;}
 export function t(key,...args){const v=strings[current][key];return typeof v==='function'?v(...args):v;}

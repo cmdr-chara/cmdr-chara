@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Rust · TypeScript · Flutter · Python · C#
+  Rust · Kotlin · TypeScript · Flutter · Python · C#
 </p>
 
 <p align="center">
@@ -21,4 +21,13 @@
   &nbsp;
   <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Acmdr-chara+-user%3Acmdr-chara&amp;type=pullrequests"><img src="assets/contributions-button.png" width="223" height="42" alt="Open-source contributions" /></a>
 </p>
+
+## Selected work
+
+- **[Songlass](https://github.com/cmdr-chara/Songlass)** — local music player for Android 13+ (experimental iOS) in Kotlin and Compose Multiplatform with live switching across Liquid Glass, Material Glass and Miuix, parametric/AutoEQ audio, and word-synced lyrics.
+- **[Deltamod Community](https://github.com/cmdr-chara/deltamod-community)** — Tauri and Rust mod manager for supported GameMaker games, with profiles, conflict inspection, operation history, and recovery paths.
+- **[Speedtest-Cli](https://github.com/cmdr-chara/speedtest-cli)** — Rust terminal network lab measuring idle and loaded latency, jitter, bufferbloat, LAN links, and encrypted DNS resolvers.
+- **[Chara's Toolkit](https://github.com/cmdr-chara/chara-toolkit)** — 22 portable `SKILL.md` engineering workflows with skill routing and offline repository validation.
+- **Upstream contributions** — [Synara](https://github.com/Emanuele-web04/synara) ([158+ merged PRs](https://github.com/Emanuele-web04/synara/pulls?q=is%3Apr+is%3Amerged+author%3Acmdr-chara): concurrent credential save safety, browser tab state, connection recovery) · [Zed](https://github.com/zed-industries/zed/pull/63766) · [TestSprite CLI](https://github.com/TestSprite/testsprite-cli/pull/118).
+
 

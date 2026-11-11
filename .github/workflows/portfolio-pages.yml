@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'portfolio/**'
+      - 'tests/**'
       - '.github/workflows/portfolio-pages.yml'
   workflow_dispatch:
 
@@ -23,6 +24,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - name: Verify portfolio contracts and dialogue bounds
+        run: node --test tests/portfolio-contracts.test.mjs
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - name: Upload the standalone portfolio

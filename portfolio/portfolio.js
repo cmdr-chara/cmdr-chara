@@ -3,26 +3,27 @@
 // `summary` compare nel riquadro dello shop: massimo 4 righe da 13 caratteri.
 // `description` compare nella conferma (circa 120 caratteri); `story` sono le
 // pagine raccontate prima della conferma, un argomento per paragrafo.
-// Fonti pubbliche e limiti delle affermazioni: docs/github-content-sources.md.
 export const profile = {
   name: 'Chara',
   handle: 'cmdr-chara',
   github: 'https://github.com/cmdr-chara',
+  contributions: 'https://github.com/search?q=is%3Apr+is%3Amerged+author%3Acmdr-chara+-user%3Acmdr-chara&type=pullrequests',
+  email: 'chara.fifth918@passinbox.com',
   // Personaggio giocabile. 'frisk': sprite originali del gioco, ombrello
   // compreso. 'chara': sprite della community (RynoTheGameGuy) e pose con
-  // l'ombrello di tools/build-chara-umbrella.py, tenuti come riserva.
+  // l'ombrello tenuti come riserva nel runtime.
   character: 'frisk',
   about: {
     it: [
       'Mi chiamo Chara. Se mi cerchi su GitHub, il nome è cmdr-chara.',
-      'Sviluppo app desktop e strumenti per chi programma. Qui si passa dalle mod dei giochi ai workspace per agenti.',
+      'Sviluppo app mobile e desktop e strumenti per chi programma: dai lettori musicali e mod manager ai workspace per agenti.',
       'Lavoro anche su progetti altrui: sul mio profilo trovi contributi a Synara, Zed e TestSprite CLI.',
       'In Synara ho corretto anche un problema di salvataggi concorrenti: due aggiornamenti delle credenziali potevano intralciarsi.',
       'Scegli pure qualcosa dallo scaffale. Ti racconto cosa fa, poi puoi aprire il repository e guardare il codice.',
     ],
     en: [
       'My name is Chara. If you look for me on GitHub, the handle is cmdr-chara.',
-      'I build desktop apps and tools for developers. This shelf goes from game mods to workspaces for coding agents.',
+      'I build mobile and desktop apps and developer tools, from local music players and mod managers to workspaces for coding agents.',
       'I also contribute to other projects: my profile links to work on Synara, Zed and TestSprite CLI.',
       'In Synara, I also fixed concurrent saves: two credential updates could interfere with each other.',
       'Pick something from the shelf. I will explain what it does, then you can open the repository and look at the code.',
@@ -30,20 +31,51 @@ export const profile = {
   },
   stack: {
     it: [
-      'Rust è il linguaggio di Speedtest-Cli e compare anche in Deltamod Community, che usa Tauri per l\'app desktop.',
+      'Uso Rust per Speedtest-Cli e Deltamod Community (con Tauri), e Kotlin con Compose Multiplatform per Songlass.',
       'Nel mio stack ci sono anche TypeScript, Flutter, Python e C#, come puoi vedere sul profilo GitHub.',
-      'Con Speedtest-Cli il lavoro passa dall\'interfaccia alle misure di rete: risultati, storico locale e dati per gli script.',
+      'In Songlass curo tre sistemi visivi distinti sullo stesso motore audio; in Speedtest-Cli lavoro su misure di rete e storico locale.',
       'Chara\'s Toolkit raccoglie invece istruzioni per gli agenti: leggere il repository, scegliere un intervento e verificarlo.',
     ],
     en: [
-      'Rust is the language of Speedtest-Cli and also appears in Deltamod Community, which uses Tauri for its desktop app.',
+      'I use Rust for Speedtest-Cli and Deltamod Community (with Tauri), and Kotlin with Compose Multiplatform for Songlass.',
       'My stack also includes TypeScript, Flutter, Python and C#, as listed on my GitHub profile.',
-      'With Speedtest-Cli, the work goes from the interface to network measurements: results, local history and data for scripts.',
+      'In Songlass I maintain three distinct UI systems over one playback core; in Speedtest-Cli I focus on network measurements and local history.',
       'Chara\'s Toolkit collects instructions for agents: read the repository, choose a change and verify it.',
     ],
   },
   projects: [
     {
+      slug: 'songlass',
+      name: 'Songlass',
+      url: 'https://github.com/cmdr-chara/Songlass',
+      description: {
+        it: 'Lettore musicale locale in Kotlin e Compose con Liquid Glass, Material Glass e Miuix.',
+        en: 'Local music player in Kotlin and Compose with Liquid Glass, Material Glass and Miuix.',
+      },
+      summary: {it: ['Player locale', 'con 3 stili', 'in Kotlin e', 'Compose.'], en: ['Local music', 'player with', 'three styles', 'in Kotlin.']},
+      story: {
+        it: [
+          'Songlass è un lettore musicale locale scritto in Kotlin e Compose Multiplatform, senza account né server obbligatori.',
+          'Offre tre interfacce complete: Liquid Glass con rifrazione, Material Glass e Miuix. Puoi cambiarle mantenendo sessione e posizione.',
+          'La libreria indicizza brani, cartelle, playlist M3U, playlist intelligenti e fogli CUE UTF-8 senza alterare i file originali.',
+          'Il motore audio include riproduzione gapless, crossfade, ReplayGain, equalizzatore parametrico e profili AutoEQ per cuffie.',
+          'Supporta testi sincronizzati anche parola per parola, modifica dei tag e ricerca facoltativa delle copertine mancanti.',
+          'Lo sviluppo principale è per Android 13+, con widget, controlli di sistema e integrazione Android Auto.',
+          'Il codice usa una licenza source-available; su GitHub Releases trovi anche una build iOS sperimentale non firmata.',
+        ],
+        en: [
+          'Songlass is a local music player written in Kotlin and Compose Multiplatform, with no required account or server.',
+          'It ships three complete interfaces: refractive Liquid Glass, Material Glass and Miuix. You can switch styles without losing your session or place.',
+          'The library handles songs, folders, M3U playlists, rule-based smart playlists and UTF-8 CUE sheets while keeping original files intact.',
+          'Playback covers gapless transitions, crossfade, ReplayGain, editable parametric EQ profiles and AutoEQ headphone presets.',
+          'It supports synchronized word-by-word lyrics, tag editing and optional online lookup for missing cover art.',
+          'Android 13+ is the primary target, with home-screen widgets, system media controls and Android Auto integration.',
+          'Source is available under a source-available license, alongside an experimental unsigned iOS build on GitHub Releases.',
+        ],
+      },
+    },
+    {
+      slug: 'deltamod',
       name: 'Deltamod',
       url: 'https://github.com/cmdr-chara/deltamod-community',
       description: {
@@ -75,35 +107,42 @@ export const profile = {
       },
     },
     {
+      slug: 'synara',
       name: 'Synara',
       url: 'https://github.com/Emanuele-web04/synara',
-      description: {
-        it: 'I miei contributi a Synara: correzioni e verifiche per il workspace desktop di agenti di programmazione.',
-        en: 'My contributions to Synara: fixes and verification for the desktop workspace for coding agents.',
+      proofUrl: 'https://github.com/Emanuele-web04/synara/pulls?q=is%3Apr+is%3Amerged+author%3Acmdr-chara',
+      proofLabel: {
+        it: '158+ PR integrate',
+        en: '158+ merged PRs',
       },
-      summary: {it: ['Contributi a', 'Synara:', 'correzioni e', 'verifiche.'], en: ['Contributions', 'to Synara:', 'fixes and', 'verification.']},
+      description: {
+        it: 'Oltre 158 PR integrate su Synara: correzioni e verifiche per il workspace di agenti.',
+        en: '158+ merged PRs in Synara: fixes and verification for the desktop coding-agent workspace.',
+      },
+      summary: {it: ['158+ PR su', 'Synara:', 'correzioni e', 'verifiche.'], en: ['158+ PRs in', 'Synara:', 'fixes and', 'verification.']},
       story: {
         it: [
-          'A Synara contribuisco sul progetto originale di Emanuele-web04. Il collegamento qui porta a quel repository.',
+          'A Synara contribuisco sul progetto originale di Emanuele-web04, con oltre 158 pull request integrate.',
           'È un workspace per agenti di programmazione: conversazioni, file, terminale, browser, Git e revisione delle modifiche stanno insieme.',
           'Una mia correzione evita che due salvataggi delle credenziali usino lo stesso file temporaneo e si ostacolino a vicenda.',
           'Ho aggiunto un test che forza scritture contemporanee, controlla il risultato finale e cerca eventuali file temporanei rimasti.',
           'Ho curato anche integrazione e verifiche di una modifica alle schede browser: testo nei moduli e posizione della pagina restano durante il cambio scheda.',
           'Un\'altra continuazione su cui ho lavorato recupera errori di connessione senza reinviare automaticamente richieste dal risultato incerto.',
-          'Nelle relative pull request trovi i problemi di partenza, i test e i limiti delle verifiche. Puoi seguire il lavoro fino al codice integrato.',
+          'Il collegamento finale apre direttamente l\'elenco delle mie pull request integrate, con problemi di partenza, test e codice.',
         ],
         en: [
-          'I contribute to the original Synara project by Emanuele-web04. The link here takes you to that repository.',
+          'I contribute to the original Synara project by Emanuele-web04, with over 158 merged pull requests.',
           'It is a workspace for coding agents: conversations, files, a terminal, a browser, Git and change review stay together.',
           'One of my fixes prevents two credential saves from using the same temporary file and interfering with each other.',
           'I added a test that forces concurrent writes, checks the final result and looks for temporary files left behind.',
           'I also handled integration and verification of a browser tab change: form input and page position survive ordinary tab switching.',
           'Another continuation I worked on recovers connection failures without automatically resending requests whose outcome is uncertain.',
-          'The related pull requests show the original problems, tests and verification limits. You can follow the work through to the merged code.',
+          'The link at the end opens my merged pull requests directly, so you can inspect the original issues, tests and code.',
         ],
       },
     },
     {
+      slug: 'speedtest-cli',
       name: 'Speedtest-Cli',
       url: 'https://github.com/cmdr-chara/speedtest-cli',
       description: {
@@ -133,6 +172,7 @@ export const profile = {
       },
     },
     {
+      slug: 'chara-toolkit',
       name: "Chara’s Toolkit",
       url: 'https://github.com/cmdr-chara/chara-toolkit',
       description: {

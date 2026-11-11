@@ -14,7 +14,7 @@ export const scenes={
  // obj_shyrentrigger is a story cutscene: neither is part of this walk.
  water14:{width:740,height:240,parts:[{room:'room_water14',x:0}],extras:[]},
 };
-export const WIDTH=scenes.waterfall.width, HEIGHT=240, parts=scenes.waterfall.parts, portfolioObjects=scenes.waterfall.extras;
+export const WIDTH=scenes.waterfall.width, HEIGHT=240;
 export const spawn={x:390,y:117,facing:'down',renderFacing:'down',frame:0,moving:false};
 export const playerBounds={left:0,right:19,top:19,bottom:29};
 // Door behaviour from the original Other_19/Alarm_2 events.
@@ -92,7 +92,6 @@ export function advanceAnimation(p){const count=['left','right'].includes(p.rend
 export function cameraPosition(p,width=WIDTH){return Math.max(0,Math.min(width-320,Math.round(p.x-160+10)));}
 export function depth(y,height){return 50000-(y+height)*10;}
 export function doorAt(p,list){return list.find(d=>overlaps(p.x,p.y+19,p.x+19,p.y+29,d));}
-export function atShop(p,manifest){return doors(manifest).some(d=>d.rule.shop&&overlaps(p.x,p.y+19,p.x+19,p.y+29,d));}
 export function markerPosition(manifest,scene,object,room){const s=sceneOf(scene);const part=s.parts.find(p=>!room||p.room===room);const m=manifest.rooms[part.room].instances.find(i=>i.objectName===object);return {x:part.x+m.x,y:m.y};}
 export function shopReturnPosition(manifest){return markerPosition(manifest,'waterfall','obj_markerX','room_water_shop');}
 export function saveScene(s){const sc=s?.version===3?s.scene:s?.version===2&&s.room==='waterfall'?'waterfall':null;return Object.hasOwn(scenes,sc??'')?sc:null;}
