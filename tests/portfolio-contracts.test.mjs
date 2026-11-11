@@ -9,6 +9,7 @@ import {profile} from '../portfolio/portfolio.js';
 import {LANGUAGES, strings, detectLanguage, setLanguage, t} from '../portfolio/i18n.js';
 import {LIMITS, fits} from '../portfolio/text-layout.js';
 import {shopStory, shopFiles} from '../portfolio/rouxls-shop.js';
+import {battleFiles, battleSoundFiles} from '../portfolio/battle/render-audio.js';
 import {gmlEvents, gmlHashes} from '../portfolio/gml-events.js';
 import {NativeText} from '../portfolio/native-text.js';
 import {Sound} from '../portfolio/audio.js';
@@ -72,7 +73,13 @@ test('profile content and all dialogue/shop scripts fit fixed GameMaker boxes in
 
   for (const lang of LANGUAGES) {
     setLanguage(lang);
-    for (const key of ['shopOpen', 'shopOpenProof', 'shopOpenGithub']) {
+    const topicCount = t('shopTopics').length;
+    const talkTop = topicCount >= 5 ? 129 : 130;
+    const talkStep = topicCount >= 5 ? 17 : 20;
+    const talkBottomY = talkTop + topicCount * talkStep + 16;
+    assert.ok(talkBottomY <= 231, `Talk menu (${lang}) overflows bottom silver rail: y=${talkBottomY} > 231`);
+
+    for (const key of ['shopOpen', 'shopOpenProof', 'shopOpenGithub', 'shopOpenFight']) {
       const lines = t(key);
       assert.equal(lines.length, 2, `${key} (${lang}) must have 2 lines`);
       for (const line of lines) {
@@ -113,7 +120,8 @@ test('profile content and all dialogue/shop scripts fit fixed GameMaker boxes in
 
     const overworldKeys = [
       'sign', 'umbrellaTake', 'umbrellaReturn', 'umbrellaTook', 'umbrellaReturned',
-      'box', 'boxEmpty', 'statue', 'statueOffer', 'statuePlaced', 'statuePlaying',
+      'box', 'boxEmpty', 'boxWalkChara', 'boxWalkFrisk', 'boxSwitchedChara', 'boxSwitchedFrisk',
+      'statue', 'statueOffer', 'statuePlaced', 'statuePlaying',
       'savePoint', 'saveFailed', 'closedPath', 'glyph1', 'glyph2', 'glyph3',
     ];
     for (const key of overworldKeys) {
@@ -162,6 +170,8 @@ test('manifest.json and game.js audio/visual assets exist on disk with iOS AAC f
     ...Object.values(manifest.backgrounds),
     ...Object.values(manifest.sprites).flatMap(s => s.frames),
     ...shopFiles(manifest.shopRouxls),
+    ...battleFiles(manifest),
+    ...battleSoundFiles(manifest),
     ...manifest.shopMusic.tracks.map(tr => tr.file),
   ]);
 

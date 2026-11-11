@@ -85,16 +85,12 @@ export function nativeInteraction(player,targets){
  const scope=proxy({...player,sprite_width:20,sprite_height:30,uncan:0},builtins);event('gml_Object_obj_mainchara_Other_10',scope);return selected;
 }
 export class NativePause {
- constructor({playerY=0,camera=0,save=null,localize=t=>t,drawText=()=>{},drawRectangle=()=>{},drawHeart=()=>{},sound=()=>{}}={}){
+ constructor({playerY=0,camera=0,save=null,character='frisk',localize=t=>t,drawText=()=>{},drawRectangle=()=>{},drawHeart=()=>{},sound=()=>{}}={}){
   this.camera=camera;this.pressed=null;this.paint=true;this.color=16777215;this.font=2;
   // Frisk uses SCR_GAMESTART's initial stats, Stick (3) and Bandage (4).
-  // Internal AT/DF 10 draw as 0; the equipment adds 0, and NEXT is 10.
-  // Equipped items are not in global.item, so ITEM stays empty.
-  // No invented inventory or phone. Native ITEM stays in the main menu when
-  // empty; native STAT renders game statistics. CELL requires a phone.
-  // `save` opens the original save box (menuno 4) of obj_savepoint_Step_1:
-  // {file:{name,love,time,room}|null, roomName(room), write()}.
-  const global={interact:5,menuno:save?4:0,menucoord:Array(10).fill(0),menuchoice:[1,1,0],hp:20,maxhp:20,lv:1,gold:0,charname:'FRISK',item:Array(8).fill(0),itemname:Array(8).fill(' '),phone:Array(8).fill(0),phonename:Array(8).fill(' '),at:10,df:10,wstrength:0,adef:0,weapon:3,armor:4,xp:0,kills:0};
+  // Unlocking Chara equips Real Knife (52) and The Locket (53) in STAT.
+  const isChara=character==='chara';
+  const global={interact:5,menuno:save?4:0,menucoord:Array(10).fill(0),menuchoice:[1,1,0],hp:20,maxhp:20,lv:1,gold:0,charname:isChara?'CHARA':'FRISK',item:Array(8).fill(0),itemname:Array(8).fill(' '),phone:Array(8).fill(0),phonename:Array(8).fill(' '),at:10,df:10,wstrength:isChara?99:0,adef:isChara?99:0,weapon:isChara?52:3,armor:isChara?53:4,xp:0,kills:0};
   const builtins={global,obj_mainchara:{y:playerY},view_xview:[camera],view_yview:[0],view_current:0,string:String,string_length:s=>String(s).length,round:Math.round,floor:Math.floor,
    draw_set_color:c=>this.color=c,draw_set_font:f=>this.font=f,draw_text:(x,y,t)=>{if(this.paint)drawText(localize(t),x-camera,y,colors(this.color),this.font);},
    draw_rectangle:(l,t,r,b)=>{if(this.paint)drawRectangle(l-camera,t,r-camera,b,colors(this.color));},draw_sprite:(id,frame,x,y)=>{if(this.paint)drawHeart(x-camera,y);},

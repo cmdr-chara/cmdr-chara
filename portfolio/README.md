@@ -7,14 +7,14 @@ A small playable portfolio with Frisk exploring Waterfall and Chara presenting p
 ## Controls
 
 - Arrow keys or WASD: move (and step `←` / `→` between pages in shop stories).
-- Z or Enter: interact and advance completed text.
-- X: reveal text or go back. Escape also leaves a long shop conversation or closes the text portfolio.
-- C: inventory and stats. L or IT / EN: language.
+- Z or Enter: interact, confirm battle actions, and advance completed text.
+- X or Shift: reveal text, go back, or hold during enemy turns in battle for `0.5×` Focus micro-dodging. Escape leaves a long shop conversation, opens the **Attack Lab** in battle, or closes the text portfolio.
+- C: inventory and stats (or Attack Lab in battle). L or IT / EN: language.
 - M: audio. F: fullscreen. Phones have touch controls.
 
-Direct links are also supported: `?project=songlass` (or `deltamod`, `synara`, `speedtest-cli`, `chara-toolkit`), `?shop=1`, `?view=text`, and `?lang=en` / `?lang=it`.
+Direct links are also supported: `?project=songlass` (or `deltamod`, `synara`, `speedtest-cli`, `chara-toolkit`), `?shop=1`, `?fight=1` (or `?fight=ATK-01`..`ATK-12` / `?lab=1` for individual battle patterns), `?view=text`, and `?lang=en` / `?lang=it`.
 
-The shop's Projects menu opens project stories and repository links. Talk includes the presentation, tools, contact link and conversations about the shop. The profile README also lists projects and contributions directly, so playing is optional.
+The shop's Projects menu opens project stories and repository links. Talk includes the presentation, tools, contact link, conversations about the shop, and an optional **Spar / Sfida** UT × DR encounter (whose Pacifist or Fighter completion unlocks walking as Chara in Waterfall via the shop or the travelers' chest). The profile README also lists projects and contributions directly, so playing is optional.
 
 ## Run locally
 
@@ -29,7 +29,7 @@ Open http://localhost:8000. The site is static and needs no installation or buil
 To run the zero-dependency contract and dialogue-bounds checks locally:
 
 ```sh
-node --test tests/portfolio-contracts.test.mjs
+node --test tests/portfolio-contracts.test.mjs tests/battle-contracts.test.mjs
 ```
 
 ## Browser storage and attribution

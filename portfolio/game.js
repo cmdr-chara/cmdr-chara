@@ -5,6 +5,8 @@ import {LANGUAGES,LANGUAGE_KEY,detectLanguage,language,setLanguage,t,gmlText} fr
 import {plain} from './text-layout.js';
 import {Sound} from './audio.js';
 import {shopPortraitX,shopPortraitLayout,shopStory,shopPageForOrigin,shopFiles,drawShopRoom,drawShopPanel} from './rouxls-shop.js';
+import {createEncounter,stepEncounter,handleEncounterAction,setEncounterLanguage} from './battle/encounter.js';
+import {createBattleRenderer,battleFiles,battleHitSpecs,playBattleSound} from './battle/render-audio.js';
 const $=id=>document.getElementById(id),canvas=$('world'),screen=$('screen'),ctx=canvas.getContext('2d',{alpha:false});
 const buffer=document.createElement('canvas');buffer.width=320;buffer.height=240;const base=buffer.getContext('2d',{alpha:false});let g=base;
 // The shop interface is a transparent layer drawn over Chara's portrait.
@@ -17,19 +19,23 @@ let scene='waterfall',room=null,playTime=0,savedFile=null,saveError=false;
 const flags={umbrella:false,statue:false};
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,AUDIO_KEY='chara-waterfall-audio';
 const SHOP_ROOM=124,SHOP_TRACK_KEY='chara-waterfall-next-shop-track',SHOP_SELL_LIMIT=12;
+const CHARA_UNLOCK_KEY='chara-waterfall-unlock',CHARA_ACTIVE_KEY='chara-waterfall-character';
 let shopTrackIndex=0;
 function storage(action){try{return action(localStorage);}catch{return null;}}
+let charaUnlocked=storage(st=>st.getItem(CHARA_UNLOCK_KEY))==='1';
+let activeCharacter=profile.character==='chara'||(charaUnlocked&&storage(st=>st.getItem(CHARA_ACTIVE_KEY))!=='frisk')?'chara':'frisk';
+let battle=null,battleRenderer=null,battleReturnTo='shop',focusHeld=false,touchFocusHeld=false;
 // Pixel art needs every game pixel to cover the same number of device pixels,
-// so the canvas uses the largest whole multiple of 320x240. Only when that
-// would waste more than 15% and each game pixel still spans 3+ device pixels
-// (phones) does it fill the space; there the uneven remainder is invisible.
+// so the canvas uses the largest whole multiple of 320x240 (at least 640x480
+// so the 640x480 battle HUD and fonts stay pixel-sharp on every viewport).
 function resize(){
  const touch=matchMedia('(pointer:coarse),(max-width:700px)').matches,dpr=devicePixelRatio||1;
  const width=document.documentElement.clientWidth||innerWidth,height=document.documentElement.clientHeight||innerHeight;
  const fit=Math.max(.25,Math.min(width/320,(height-(touch?215:24))/240));
  const scale=fit*dpr,whole=Math.max(1,Math.floor(scale)),device=scale<1||(scale>=3&&(scale-whole)/scale>.15)?scale:whole;
- canvas.width=Math.round(320*device);canvas.height=Math.round(240*device);
- screen.style.width=`${canvas.width/dpr}px`;screen.style.height=`${canvas.height/dpr}px`;
+ const canvasDevice=Math.max(2,device);
+ canvas.width=Math.round(320*canvasDevice);canvas.height=Math.round(240*canvasDevice);
+ screen.style.width=`${Math.round(320*device)/dpr}px`;screen.style.height=`${Math.round(240*device)/dpr}px`;
 }
 addEventListener('resize',resize);if(typeof ResizeObserver==='function')new ResizeObserver(resize).observe(document.documentElement);resize();
 function announce(text){$('status').textContent=text;}
@@ -39,7 +45,7 @@ let audioOn=storage(st=>st.getItem(AUDIO_KEY))!=='off';
 const sound=new Sound({enabled:audioOn,
  sounds:{text:'SND_TXT1.wav',select:'snd_select.wav',move:'snd_movemenu.wav',save:'snd_save.wav',power:'snd_power.wav',buyitem:'snd_buyitem.wav',squeak:'snd_squeak.wav'},
  songs:{waterquiet:'quiet.ogg',ambientwater:'ambientwater.ogg',rain_deep:'rain_deep.ogg',musicbox:'musicbox.ogg'},
- playlists:{shop:[{name:'shopA',file:'shop-JR_PDfbgPW0.mp3'},{name:'shopB',file:'shop-FhwXL412A3s.mp3'},{name:'shopC',file:'shop-megalo-lullaby.mp3'}]}});
+ playlists:{shop:[{name:'shopA',file:'shop-JR_PDfbgPW0.mp3'},{name:'shopB',file:'shop-FhwXL412A3s.mp3'},{name:'shopC',file:'shop-megalo-lullaby.mp3'}],battle:[{name:'battleA',file:'shop-JR_PDfbgPW0.mp3'}]}});
 function play(n){sound.play(n,n==='text'?.35:.5);}
 function stopSound(n){sound.stop(n);}
 // Songs and rain come from the game's own files (UNDERTALE.exe archive).
@@ -50,6 +56,7 @@ function stopSound(n){sound.stop(n);}
 // 104-110 and its Step only fades the rain out: room 101 has no rain.
 function updateMusic(){
  if(mode==='loading')return;
+ if(mode==='battle'){sound.music('battle',.78,1,.35,0,null,0);sound.layer('rain_deep',0);sound.layer('musicbox',0);return;}
  const statueRoom=mode!=='shop'&&scene==='statue';
  if(mode==='shop')sound.music('shop',.7,1,.6,0,null,shopTrackIndex);
  // obj_ambientrain sets global.currentsong to -999 in room 104: rain only.
@@ -165,8 +172,14 @@ function rebuildDialog(){
 }
 
 // ---- Save point: original message, then the original save box (menuno 4).
+function setActiveCharacter(next){
+ activeCharacter=next==='chara'?'chara':'frisk';
+ if(activeCharacter==='chara'&&!charaSheet&&images['chara-overworld.png'])prepareChara();
+ storage(st=>st.setItem(CHARA_ACTIVE_KEY,activeCharacter));
+ const credit=$('chara-sprite-credit');if(credit)credit.hidden=activeCharacter!=='chara';
+}
 function saveFile(){
- const s={version:3,scene,x:player.x,y:player.y,facing:player.facing,umbrella:flags.umbrella,statue:flags.statue,time:playTime,name:'FRISK',love:1,room:SHOP_ROOM};
+ const s={version:3,scene,x:player.x,y:player.y,facing:player.facing,umbrella:flags.umbrella,statue:flags.statue,time:playTime,name:activeCharacter==='chara'?'CHARA':'FRISK',love:1,room:SHOP_ROOM};
  const ok=storage(st=>{st.setItem(saveKey,JSON.stringify(s));return true;});
  if(!ok){saveError=true;return savedFile;}
  return {name:s.name,love:s.love,time:s.time,room:s.room};
@@ -176,8 +189,28 @@ function openSaveMenu(){
  pauseMenu=pause({save:{file:savedFile,roomName:()=>t('roomName'),write:()=>(savedFile=saveFile())}});
  syncButtons();announce(t('announceSave'));
 }
-function pause(options={}){return new NativePause({playerY:player.y,camera:cameraPosition(player,world.width),localize:gmlText,drawText:(s,x,y,c,f)=>text(s,x,y,c,f),drawRectangle:rect,drawHeart:heart,sound:play,...options});}
+function pause(options={}){return new NativePause({playerY:player.y,camera:cameraPosition(player,world.width),character:activeCharacter,localize:gmlText,drawText:(s,x,y,c,f)=>text(s,x,y,c,f),drawRectangle:rect,drawHeart:heart,sound:play,...options});}
 function closeMenu(){if(saveError){saveError=false;startDialog(say('saveFailed'));return;}toWorld();}
+
+function startBattle({initialAttack=null,openLab=false,returnTo='shop'}={}){
+ battleReturnTo=returnTo;focusHeld=false;touchFocusHeld=false;
+ if(manifest.battleSounds)sound.preloadSounds(Object.keys(manifest.battleSounds));
+ battleRenderer??=createBattleRenderer({manifest,images});
+ battle=createEncounter({
+  projects:profile.projects,
+  lang:language(),
+  initialAttack,
+  openLab,
+  onVictoryUnlock:()=>{charaUnlocked=true;storage(st=>st.setItem(CHARA_UNLOCK_KEY,'1'));setActiveCharacter('chara');},
+  onExit:leaveBattle,
+  onSfx:k=>playBattleSound(sound,k),
+ });
+ change('battle');transition=new NativeFade();fade=transition.alpha;syncButtons();announce(t('announceBattle'));updateMusic();
+}
+function leaveBattle(){
+ battle=null;focusHeld=false;touchFocusHeld=false;
+ if(battleReturnTo==='shop')openShop();else toWorld({transition:true});
+}
 
 // ---- Overworld objects. Every branch follows the object's original event.
 function interact(){
@@ -186,7 +219,12 @@ function interact(){
  if(o.id==='save'){play('power');startDialog({...say('savePoint'),after:openSaveMenu});}
  else if(o.object==='obj_sign_room')startDialog(say('sign'));
  else if(o.object==='obj_umbrellabox')startDialog({pages:()=>[t(flags.umbrella?'umbrellaReturn':'umbrellaTake')],respond:c=>{if(c!==0)return null;flags.umbrella=!flags.umbrella;const key=flags.umbrella?'umbrellaTook':'umbrellaReturned';return ()=>[t(key)];}});
- else if(o.object==='obj_sansbox')startDialog({pages:()=>[t('box')],respond:c=>{if(c!==0)return null;const i=Math.floor(Math.random()*3);return ()=>[t('boxEmpty')[i]];}});
+ else if(o.object==='obj_sansbox'){
+  if(charaUnlocked){
+   const toChara=activeCharacter!=='chara';
+   startDialog({pages:()=>[t(toChara?'boxWalkChara':'boxWalkFrisk')],respond:c=>{if(c!==0)return null;setActiveCharacter(toChara?'chara':'frisk');play('power');return ()=>[t(toChara?'boxSwitchedChara':'boxSwitchedFrisk')];}});
+  }else startDialog({pages:()=>[t('box')],respond:c=>{if(c!==0)return null;const i=Math.floor(Math.random()*3);return ()=>[t('boxEmpty')[i]];}});
+ }
  // obj_readable_room1/2/3 Alarm_0, room 101 branch.
  else if(/^obj_readable_room[123]$/.test(o.object))startDialog(say('glyph'+o.object.at(-1)));
  else if(o.object==='obj_musicstatue'){
@@ -234,7 +272,11 @@ function shopAnnouncement(){
  const lang=language();
  if(shop.menu===0)return plain(shopGreetingScript())+' '+t('announceShop');
  if(shop.menu===1)return t('announceProjects')+profile.projects.map(p=>p.name).join(', ');
- if(shop.menu===2){const p=profile.projects[shop.menuc[1]];return shop.confirm==='github'?t('announceGithub'):t(p.proofUrl?'announceOpenProof':'announceOpen')+p.name+'? '+p.description[lang];}
+ if(shop.menu===2){
+  if(shop.confirm==='fight')return t('announceFight')+' '+t('shopFightDesc');
+  const p=profile.projects[shop.menuc[1]];
+  return shop.confirm==='github'?t('announceGithub'):t(p.proofUrl?'announceOpenProof':'announceOpen')+p.name+'? '+p.description[lang];
+ }
  if(shop.menu===3)return t('announceTopics')+topics().join(', ');
  const page=shop.writer?.page??0;
  if(shop.sell<3)return plain(shop.pages[page]??'');
@@ -265,11 +307,17 @@ function shopConfirm(){
  if(m===0){if(c===0)setShopMenu(1);else if(c===1){shop.sell=1;shop.visitSells++;if(shop.visitSells<SHOP_SELL_LIMIT-2)shop.soldo++;setShopMenu(4);}else if(c===2)setShopMenu(3);else{shop.sell=2;shop.farewell=shop.farewells++%t('shopFarewells').length;setShopMenu(4);}}
  else if(m===1){if(c===profile.projects.length)setShopMenu(0);else{shop.sell=6;setShopMenu(4);}}
  else if(m===2){
+  if(shop.confirm==='fight'){
+   if(c===0){startBattle({returnTo:'shop'});return;}
+   if(c===2&&charaUnlocked){setActiveCharacter(activeCharacter==='chara'?'frisk':'chara');play('power');syncButtons();announce(shopAnnouncement());return;}
+   shop.sidemessage=2;setShopMenu(3);return;
+  }
   if(c===0){openTarget();play('buyitem');shop.sidemessage=1;}else shop.sidemessage=2;
   setShopMenu(shop.confirm==='github'?3:1);
  }
  else if(m===3){
   if(c<topics().length){
+   if(c===4){shop.confirm='fight';setShopMenu(2);return;}
    // The fourth topic has its own ID; 6 remains the project's story/URL flow.
    shop.sell=c===3?7:c+3;
    if(c===3)shop.smallTalk=shop.smallTalks++%t('shopSmallTalk').length;
@@ -292,7 +340,7 @@ function stepShopReader(delta,silent=false){
 function shopBack(){
  const m=shop.menu;
  if(m===0||m===4)shop.writer?.input('cancel');
- else if(m===2){shop.sidemessage=2;setShopMenu(shop.confirm==='github'?3:1);}
+ else if(m===2){shop.sidemessage=2;setShopMenu(shop.confirm==='github'||shop.confirm==='fight'?3:1);}
  else setShopMenu(0);
 }
 function leaveShopReader(){
@@ -326,13 +374,20 @@ function shopTick(){
  }
 }
 function shopMove(dir){
- const max=[3,profile.projects.length,1,topics().length][shop.menu];if(max===undefined)return;
+ const confirmMax=shop.confirm==='fight'&&charaUnlocked?2:1;
+ const max=[3,profile.projects.length,confirmMax,topics().length][shop.menu];if(max===undefined)return;
  shop.menuc[shop.menu]=(shop.menuc[shop.menu]+dir+max+1)%(max+1);syncButtons();
 }
 
 // ---- Buttons for pointer and assistive technology.
 function syncButtons(){
  const list=[];
+ if(mode==='battle'&&battle){
+  for(const h of battleHitSpecs(battle)){
+   list.push(hitButton(h.label,h.x,h.y,h.w,h.h,()=>{handleEncounterAction(battle,h.action,h.payload);if(mode==='battle')syncButtons();}));
+  }
+  $('buttons').replaceChildren(...list);canvas.dataset.mode=mode;canvas.dataset.shopMenu='-1';return;
+ }
  if(mode==='dialogue'){
   const e=dialog.engine,c=e.choice;
   if(c&&!c.destroyed){const labels=choiceLabels(e);labels.forEach((label,i)=>{const el=hitButton(label,102+i*96-12,c.y-7,90,20,()=>{c.mychoice=i;c.x=(i?185:89)+e.camera;e.input('confirm');});el.disabled=!c.canchoose;list.push(el);});}
@@ -341,10 +396,18 @@ function syncButtons(){
  if(mode==='shop'){
   const m=shop.menu,choose=i=>()=>{shop.menuc[m]=i;shopConfirm();},hover=(b,i)=>pointerSelection(b,()=>{shop.menuc[m]=i;});
   const listTop=profile.projects.length>=5?129:130,listStep=profile.projects.length>=5?17:20;
+  const talkTop=topics().length>=5?129:130,talkStep=topics().length>=5?17:20;
   if(m===0)t('shopMenu').forEach((label,i)=>list.push(hover(hitButton(label,220,126+i*20,98,20,choose(i)),i)));
   if(m===1)[...profile.projects.map(p=>p.name),t('shopExit')].forEach((label,i)=>list.push(hover(hitButton(label,20,listTop-3+i*listStep,185,listStep,choose(i)),i)));
-  if(m===2){list.push(hover(hitButton(t('yes'),220,165,90,15,()=>{play('buyitem');shop.sidemessage=1;setShopMenu(shop.confirm==='github'?3:1);},confirmUrl()),0),hover(hitButton(t('no'),220,180,90,15,choose(1)),1));}
-  if(m===3)[...topics(),t('shopExit')].forEach((label,i)=>list.push(hover(hitButton(label,20,126+i*20,185,20,choose(i)),i)));
+  if(m===2){
+   if(shop.confirm==='fight'){
+    list.push(hover(hitButton(t('yes'),220,165,95,15,choose(0)),0),hover(hitButton(t('no'),220,180,95,15,choose(1)),1));
+    if(charaUnlocked)list.push(hover(hitButton(t(activeCharacter==='chara'?'shopWalkAsFrisk':'shopWalkAsChara'),220,195,95,15,choose(2)),2));
+   }else{
+    list.push(hover(hitButton(t('yes'),220,165,90,15,()=>{play('buyitem');shop.sidemessage=1;setShopMenu(shop.confirm==='github'?3:1);},confirmUrl()),0),hover(hitButton(t('no'),220,180,90,15,choose(1)),1));
+   }
+  }
+  if(m===3)[...topics(),t('shopExit')].forEach((label,i)=>list.push(hover(hitButton(label,20,talkTop-3+i*talkStep,185,talkStep,choose(i)),i)));
   if(m===4&&shop.sell<3)list.push(hitButton(t('continue'),16,128,288,104,confirm));
   if(m===4&&shop.sell>=3){
    const idx=shop.writer?.page??0,total=shop.pages.length;
@@ -375,6 +438,7 @@ function choiceLabels(e){const row=String(e.writer.originalstring).split('&').at
 // ---- Input.
 function confirm(){
  if(pendingRoom||(mode==='world'&&fade>0))return;
+ if(mode==='battle'&&battle){handleEncounterAction(battle,'confirm');if(mode==='battle')syncButtons();return;}
  if(mode==='world'){interact();return;}
  play('select');
  if(mode==='menu')menuConfirm();
@@ -383,12 +447,14 @@ function confirm(){
 }
 function back(){
  if(pendingRoom)return;
+ if(mode==='battle'&&battle){handleEncounterAction(battle,'cancel');if(mode==='battle')syncButtons();return;}
  if(mode==='dialogue')dialog.engine.input('cancel');
  else if(mode==='menu'){play('select');pauseMenu.input('back');if(pauseMenu.closed)closeMenu();else syncButtons();}
  else if(mode==='shop')shopBack();
 }
 function menu(){
  if(pendingRoom||(mode==='world'&&fade>0))return;
+ if(mode==='battle'&&battle){handleEncounterAction(battle,'toggle-lab');if(mode==='battle')syncButtons();return;}
  if(mode==='menu'){if(pauseMenu.destination===4)return;pauseMenu.input('menu');if(pauseMenu.closed)toWorld();return;}
  if(mode!=='world')return;
  change('menu');pauseMenu=pause();syncButtons();announce(t('announceMenu'));
@@ -397,7 +463,7 @@ function menuConfirm(){
  const saving=pauseMenu.destination===4;pauseMenu.input('confirm');
  if(pauseMenu.closed){closeMenu();return;}
  syncButtons();
- announce(saving?t('announceSaved'):pauseMenu.destination===2?t('announceStats'):t('announceItems'));
+ announce(saving?t('announceSaved'):pauseMenu.destination===2?t(activeCharacter==='chara'?'announceStatsChara':'announceStats'):t('announceItems'));
 }
 
 // ---- Statue room: obj_musicstatue Alarm_5, obj_statuedrop and obj_statueplink.
@@ -429,7 +495,7 @@ function renderWorld(){
   const facing=player.renderFacing??player.facing;
   // Frisk: obj_mainchara's own dsprite/rsprite/usprite/lsprite (and the
   // umbrella set of SCR_TEXT 584), drawn at their original origins.
-  if(profile.character!=='chara'){const name=`spr_mainchara${facing[0]}${flags.umbrella?'_umbrella':''}`;drawSprite(name,player.x-camera,player.y,reduced?0:Math.floor(player.frame)%manifest.sprites[name].frames.length);return;}
+  if(activeCharacter!=='chara'){const name=`spr_mainchara${facing[0]}${flags.umbrella?'_umbrella':''}`;drawSprite(name,player.x-camera,player.y,reduced?0:Math.floor(player.frame)%manifest.sprites[name].frames.length);return;}
   const pose=poses[facing],frame=!reduced?Math.floor(player.frame)%pose.length:0;
   if(flags.umbrella){const meta=manifest.charaUmbrella[facing];g.drawImage(images[meta.frames[frame]],Math.round(player.x-camera-meta.origin[0]),Math.round(player.y-meta.origin[1]));}
   else{const [x,y,w,h]=pose[frame];g.drawImage(charaSheet,x,y,w,h,Math.round(player.x-camera),Math.round(player.y+30-h),w,h);}
@@ -464,11 +530,14 @@ function renderShopInterface(){
  if(m===2){
   const p=profile.projects[shop.menuc[1]];
   if(shop.confirm==='github'){text('GitHub',15,130,'#ffff00');paragraph(profile.github.replace('https://',''),15,152,185);}
+  else if(shop.confirm==='fight'){text(t('shopFightTitle'),15,130,'#ffff00');paragraph(t('shopFightDesc'),15,152,185,'#fff',18);}
   else{text(p.name,15,130,'#ffff00');paragraph(p.description[lang],15,152,185,'#fff',18);}
-  const q=t(shop.confirm==='github'?'shopOpenGithub':p.proofUrl?'shopOpenProof':'shopOpen');text(q[0],230,130);text(q[1],230,145);text(t('yes'),240,170);text(t('no'),240,185);heart(225,175+shop.menuc[2]*15);
+  const q=t(shop.confirm==='github'?'shopOpenGithub':shop.confirm==='fight'?'shopOpenFight':p.proofUrl?'shopOpenProof':'shopOpen');text(q[0],230,130);text(q[1],230,145);text(t('yes'),240,170);text(t('no'),240,185);
+  if(shop.confirm==='fight'&&charaUnlocked)text(t(activeCharacter==='chara'?'shopWalkAsFrisk':'shopWalkAsChara'),240,200,'#fde68a');
+  heart(225,175+shop.menuc[2]*15);
  }
- if(m===3){topics().forEach((s,i)=>text(s,30,130+i*20));text(t('shopExit'),30,130+topics().length*20);heart(15,135+shop.menuc[3]*20);}
- if(m<4){text('0 D$',228,210);text('0/8',280,210);}
+ if(m===3){const talkTop=topics().length>=5?129:130,talkStep=topics().length>=5?17:20;topics().forEach((s,i)=>text(s,30,talkTop+i*talkStep));text(t('shopExit'),30,talkTop+topics().length*talkStep);heart(15,talkTop+5+shop.menuc[3]*talkStep);}
+ if(m<4&&!(m===2&&shop.confirm==='fight'&&charaUnlocked)){text('0 D$',228,210);text('0/8',280,210);}
  if(m===4&&shop.sell>=3){
   const idx=shop.writer?.page??0,total=shop.pages.length,page=t('shopReaderPage',idx+1,total);
   text(shopReaderTitle(),22,134,'#e6cf99');
@@ -488,29 +557,35 @@ function renderShopInterface(){
   if(shop.sell>=3)action('ESC',t('shopReaderBack'),205,false);
  }else shop.writer?.draw();
 }
-function render(){
- g=base;g.imageSmoothingEnabled=false;g.fillStyle='#000';g.fillRect(0,0,320,240);
- if(mode==='shop')drawShopRoom(g,manifest.shopRouxls,images,ticks,{reduced});else renderWorld();
- if(mode==='dialogue')dialog.engine.draw();
- if(mode==='menu')pauseMenu.draw();
- ctx.imageSmoothingEnabled=false;ctx.drawImage(buffer,0,0,canvas.width,canvas.height);
- if(mode==='shop'){
-  // Scene behind the counter, then the interface, her contact with the rail,
-  // and the pendant in front. Only the fingertip crosses the silver surface.
-  portrait(0,124);
-  g=uiG;uiG.clearRect(0,0,320,240);uiG.imageSmoothingEnabled=false;renderShopInterface();g=base;
-  ctx.imageSmoothingEnabled=false;ctx.drawImage(ui,0,0,canvas.width,canvas.height);
-  // The panel's black backing starts at120 but its silver rail begins at124.
-  // Restore the torso into that gap; only her fingertip crosses the silver.
-  portrait(120,124);
-  portrait(124,127,'charaPortrait',shopPortraitX(137),shopPortraitX(185));
-  // The necklace hangs in front of the box, over the first text row.
-  portrait(0,240,'charaPendant');
+function render(interpAlpha=1){
+ if(mode==='battle'&&battle&&battleRenderer){
+  battleRenderer.render(ctx,canvas,battle,{interpAlpha,reduced});
+ }else{
+  g=base;g.imageSmoothingEnabled=false;g.fillStyle='#000';g.fillRect(0,0,320,240);
+  if(mode==='shop')drawShopRoom(g,manifest.shopRouxls,images,ticks,{reduced});else renderWorld();
+  if(mode==='dialogue')dialog.engine.draw();
+  if(mode==='menu')pauseMenu.draw();
+  ctx.imageSmoothingEnabled=false;ctx.drawImage(buffer,0,0,canvas.width,canvas.height);
+  if(mode==='shop'){
+   // Scene behind the counter, then the interface, her contact with the rail,
+   // and the pendant in front. Only the fingertip crosses the silver surface.
+   portrait(0,124);
+   g=uiG;uiG.clearRect(0,0,320,240);uiG.imageSmoothingEnabled=false;renderShopInterface();g=base;
+   ctx.imageSmoothingEnabled=false;ctx.drawImage(ui,0,0,canvas.width,canvas.height);
+   // The panel's black backing starts at120 but its silver rail begins at124.
+   // Restore the torso into that gap; only her fingertip crosses the silver.
+   portrait(120,124);
+   portrait(124,127,'charaPortrait',shopPortraitX(137),shopPortraitX(185));
+   // The necklace hangs in front of the box, over the first text row.
+   portrait(0,240,'charaPendant');
+  }
  }
  if(fade>0){ctx.fillStyle=`rgba(0,0,0,${fade})`;ctx.fillRect(0,0,canvas.width,canvas.height);}
  const d=canvas.dataset;
  syncShopMusic();
  Object.assign(d,{x:String(player.x),y:String(player.y),facing:player.facing,frame:String(Math.floor(player.frame)),renderFacing:player.renderFacing??player.facing,moving:String(player.moving),
+  character:activeCharacter,charaUnlocked:String(charaUnlocked),
+  battleState:mode==='battle'&&battle?battle.state:'',battleAttack:mode==='battle'&&battle?.wave?battle.wave.attack.id:'',battleLab:String(Boolean(mode==='battle'&&battle?.labOpen)),battleHp:String(mode==='battle'&&battle?battle.soul.hp:-1),battleTp:String(mode==='battle'&&battle?Math.floor(battle.soul.tp):-1),
   spriteHeight:String(30*screen.clientHeight/240),tick:String(ticks),transitionAlpha:String(fade),transitionPending:String(Boolean(pendingRoom)),umbrella:String(flags.umbrella),statue:String(flags.statue),
   dialogReady:String(mode==='dialogue'&&dialog.engine.ready),dialogPage:String(mode==='dialogue'?dialog.engine.page:-1),choiceReady:String(mode==='dialogue'&&Boolean(dialog.engine.choice?.canchoose&&!dialog.engine.choice.destroyed)),
   pausePage:String(mode==='menu'?pauseMenu.destination:-1),shopPage:String(mode==='shop'&&shop.menu===4?shop.writer?.page??0:-1),shopPages:String(mode==='shop'&&shop.menu===4?shop.pages.length:0),shopParagraph:String(mode==='shop'&&shop.menu===4?shop.origins[shop.writer?.page??0]?.paragraph??0:-1),shopReady:String(mode==='shop'&&shop.writer?.ready===true),language:language(),music:String(sound.playing),shopTrack:sound.track??'',ambience:sound.ambience,musicTime:String(Math.round((sound.position??-1)*10)/10),audio:String(audioOn)});
@@ -520,6 +595,21 @@ function step(){
  if(mode!=='loading')playTime++;
  if(transition&&(fade>0||pendingRoom))fade=transition.tick();
  if(pendingRoom){pendingRoom.remaining--;if(pendingRoom.remaining<=0){const action=pendingRoom.finish;pendingRoom=null;action();}}
+ if(mode==='battle'&&battle){
+  const prevState=`${battle.state}:${battle.labOpen}:${battle.menuIndex}:${battle.subIndex}:${battle.items.length}`;
+  stepEncounter(battle,{
+   left:keys.has('left'),
+   right:keys.has('right'),
+   up:keys.has('up'),
+   down:keys.has('down'),
+   focus:focusHeld||touchFocusHeld,
+  });
+  if(mode==='battle'&&battle){
+   const nextState=`${battle.state}:${battle.labOpen}:${battle.menuIndex}:${battle.subIndex}:${battle.items.length}`;
+   if(nextState!==prevState)syncButtons();
+  }
+  return;
+ }
  if(mode==='world'&&fade===0&&!pendingRoom){
   const before={x:player.x,y:player.y};
   stepPlayer(player,keys,world.rects,world.width,world.height);
@@ -542,7 +632,12 @@ function step(){
   if(signature!==dialog.signature){dialog.signature=signature;announce(plain(e.writer.originalstring));syncButtons();}
  }
 }
-function loop(now){accumulator+=Math.min(now-last,100);last=now;while(accumulator>=1000/FPS){step();render();advanceAnimation(player);accumulator-=1000/FPS;}requestAnimationFrame(loop);}
+function loop(now){
+ accumulator+=Math.min(now-last,100);last=now;let stepped=false;
+ while(accumulator>=1000/FPS){step();advanceAnimation(player);accumulator-=1000/FPS;stepped=true;}
+ if(mode==='battle')render(accumulator/(1000/FPS));else if(stepped)render(1);
+ requestAnimationFrame(loop);
+}
 
 const params=new URLSearchParams(location.search);
 function resolveProjectIndex(raw){
@@ -587,6 +682,7 @@ function applyLanguage(next){
  setLanguage(next);storage(st=>st.setItem(LANGUAGE_KEY,next));localizeDocument();
  if(mode==='dialogue')rebuildDialog();
  if(mode==='shop')shopWriter(true);
+ if(mode==='battle'&&battle)setEncounterLanguage(battle,next);
  if(mode!=='loading'){syncButtons();announce(mode==='shop'&&shop.menu===4?shopAnnouncement():t('languageChanged'));}
 }
 const urlLang=params.get('lang')?.toLowerCase();
@@ -609,6 +705,11 @@ document.addEventListener('keydown',e=>{
  if(mode==='loading'||pendingRoom)return;
  if(mapping[k]){
   e.preventDefault();document.body.classList.add('playing');const dir=mapping[k];
+  if(mode==='battle'&&battle){
+   if(battle.state==='WAVE'&&!battle.labOpen)keys.add(dir);
+   else if(!e.repeat){handleEncounterAction(battle,dir);if(mode==='battle')syncButtons();}
+   return;
+  }
   if(mode==='dialogue'){const c=dialog.engine.choice;if(c&&!c.destroyed&&['left','right'].includes(dir)){dialog.engine.input(dir);syncButtons();}return;}
   if(mode==='menu'){if(!e.repeat){pauseMenu.input(dir);syncButtons();}return;}
   if(mode==='shop'){
@@ -619,29 +720,56 @@ document.addEventListener('keydown',e=>{
   if(mode==='world')keys.add(dir);
   return;
  }
- if(!['z','x','c','m','f','Enter','Escape',' ','Shift'].includes(k))return;
+ if(!['z','x','c','m','f','Enter','Escape',' ','Shift','Tab'].includes(k))return;
  if(e.target.tagName==='A'&&k==='Enter')return;
  if(e.target.tagName==='BUTTON'&&(k==='Enter'||k===' '))return;
+ if(mode==='battle'&&battle){
+  if(k==='m'){e.preventDefault();if(!e.repeat)toggleAudio();return;}
+  if(k==='f'){e.preventDefault();if(!e.repeat)fullscreen();return;}
+  if(k==='x'||k==='Shift'){
+   e.preventDefault();focusHeld=true;
+   if(!e.repeat&&(battle.labOpen||battle.state!=='WAVE'))back();
+   return;
+  }
+  if(k==='Escape'||k==='Tab'||k==='c'){
+   e.preventDefault();
+   if(!e.repeat){
+    if(k==='Escape'&&!battle.labOpen&&battle.state==='SUBMENU')back();
+    else menu();
+   }
+   return;
+  }
+  if(k==='z'||k==='Enter'||k===' '){e.preventDefault();if(!e.repeat)confirm();return;}
+  return;
+ }
+ if(k==='Tab')return;
  if(k==='Escape'&&mode==='shop'&&shop.menu===4&&shop.sell>=3){e.preventDefault();if(!e.repeat)leaveShopReader();return;}
  e.preventDefault();if(e.repeat)return;
  if(k==='z'||k==='Enter'||k===' ')confirm();if(k==='x'||k==='Escape'||k==='Shift')back();if(k==='c')menu();if(k==='m')toggleAudio();if(k==='f')fullscreen();
 });
-document.addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(mapping[k])keys.delete(mapping[k]);});
-addEventListener('blur',()=>{keys.clear();player.moving=false;});
-document.addEventListener('visibilitychange',()=>{keys.clear();sound.suspend(document.hidden);});
+document.addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(mapping[k])keys.delete(mapping[k]);if(k==='x'||k==='Shift')focusHeld=false;});
+addEventListener('blur',()=>{keys.clear();focusHeld=false;touchFocusHeld=false;player.moving=false;});
+document.addEventListener('visibilitychange',()=>{keys.clear();focusHeld=false;touchFocusHeld=false;sound.suspend(document.hidden);});
 function fullscreen(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else $('game').requestFullscreen().catch(()=>showHelp());}
 $('fullscreen').onclick=fullscreen;$('audio').onclick=toggleAudio;
 $('shop-music-next').onclick=()=>{sound.unlock();sound.nextTrack();syncShopMusic();};
 for(const b of document.querySelectorAll('[data-key]')){
  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);const dir=b.dataset.key;
-  if(mode==='world')keys.add(dir);
+  if(mode==='world'||(mode==='battle'&&battle?.state==='WAVE'&&!battle.labOpen))keys.add(dir);
+  else if(mode==='battle'&&battle){handleEncounterAction(battle,dir);if(mode==='battle')syncButtons();}
   else if(mode==='shop'&&['up','down'].includes(dir))shopMove(dir==='up'?-1:1);
   else if(mode==='shop'&&shop.menu===4&&shop.sell>=3&&['left','right'].includes(dir))stepShopReader(dir==='left'?-1:1);
   else if(mode==='menu'){pauseMenu.input(dir);syncButtons();}
   else if(mode==='dialogue'&&dialog.engine.choice&&!dialog.engine.choice.destroyed&&['left','right'].includes(dir)){dialog.engine.input(dir);syncButtons();}};
  b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(b.dataset.key);
 }
-for(const b of document.querySelectorAll('[data-action]'))b.onclick=()=>({menu,back,confirm}[b.dataset.action])();
+for(const b of document.querySelectorAll('[data-action]')){
+ if(b.dataset.action==='back'){
+  b.onpointerdown=()=>{touchFocusHeld=true;};
+  b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{touchFocusHeld=false;};
+ }
+ b.onclick=()=>({menu,back,confirm}[b.dataset.action])();
+}
 
 // ---- Loading.
 async function image(file){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>{images[file]=im;resolve(im);};im.onerror=()=>reject(Error(t('missingAsset')+file));im.src='game-assets/'+file;});}
@@ -665,28 +793,34 @@ function restore(){
  if(!validSave(s,world.rects,sc)){loadScene('waterfall');return;}
  Object.assign(player,{x:s.x,y:s.y,facing:s.facing,renderFacing:s.facing});
  flags.umbrella=s.umbrella===true;flags.statue=s.statue===true;playTime=Number.isFinite(s.time)?s.time:0;
- // Normalize old character metadata in memory; keep progress and disk data until Save.
- savedFile={name:'FRISK',love:1,time:playTime,room:SHOP_ROOM};
+ savedFile={name:activeCharacter==='chara'?'CHARA':'FRISK',love:1,time:playTime,room:SHOP_ROOM};
 }
 async function load(){
  try{
   const r=await fetch('game-assets/manifest.json');if(!r.ok)throw Error('manifest.json');manifest=await r.json();
+  if(manifest.battleSounds)sound.registerSounds(manifest.battleSounds);
   $('shop-music-credits').replaceChildren(...manifest.shopMusic.tracks.map(track=>{const li=document.createElement('li'),a=document.createElement('a');a.href=track.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=track.label+' — '+track.artist;li.append(a);return li;}));
   const accents=manifest.fontAccents.fnt_maintext;font={file:accents.file,glyphs:{...manifest.fonts.fnt_maintext.glyphs,...accents.glyphs}};
   poses=manifest.charaWalk;
-  // Chara's community sprites are loaded only when she is the playable character.
-  const chara=profile.character==='chara',charaFiles=chara?['chara-overworld.png',...Object.values(manifest.charaUmbrella).flatMap(s=>s.frames)]:[];
-  const files=new Set([...charaFiles,manifest.charaPortrait.file,manifest.charaPendant.file,font.file,manifest.fonts.fnt_small.file,...Object.values(manifest.backgrounds),...Object.values(manifest.sprites).flatMap(s=>s.frames),...shopFiles(manifest.shopRouxls)]);
+  const charaFiles=['chara-overworld.png',...Object.values(manifest.charaUmbrella).flatMap(s=>s.frames)];
+  const files=new Set([...charaFiles,...battleFiles(manifest),manifest.charaPortrait.file,manifest.charaPendant.file,font.file,manifest.fonts.fnt_small.file,...Object.values(manifest.backgrounds),...Object.values(manifest.sprites).flatMap(s=>s.frames),...shopFiles(manifest.shopRouxls)]);
   await Promise.all([...files].map(image));
-  createTiles();if(chara)prepareChara();prepareMasks();
-  $('chara-sprite-credit').hidden=!chara;
+  createTiles();if(activeCharacter==='chara')prepareChara();prepareMasks();
+  $('chara-sprite-credit').hidden=activeCharacter!=='chara';
   restore();
   $('loading').hidden=true;
-  if(!reader.open&&(deepProjectIndex>=0||params.get('shop')==='1'||location.hash==='#shop')){
+  const fightParam=params.get('fight'),wantLab=params.get('lab')==='1'||String(fightParam??'').toLowerCase()==='lab';
+  const wantFight=Boolean(fightParam)||wantLab||location.hash==='#fight';
+  if(!reader.open&&wantFight){
+   if(!savedFile)Object.assign(player,shopReturnPosition(manifest),{facing:'down',renderFacing:'down',frame:0});
+   const atkQuery=fightParam&&!['1','true','lab'].includes(fightParam.toLowerCase())?fightParam:null;
+   startBattle({initialAttack:atkQuery,openLab:wantLab,returnTo:'shop'});
+  }else if(!reader.open&&(deepProjectIndex>=0||params.get('shop')==='1'||location.hash==='#shop')){
    if(!savedFile)Object.assign(player,shopReturnPosition(manifest),{facing:'down',renderFacing:'down',frame:0});
    openShop();
    if(deepProjectIndex>=0){shop.menuc[0]=0;shop.menuc[1]=deepProjectIndex;shop.sell=6;setShopMenu(4);}
   }else toWorld({transition:true});
+  render(1);
   requestAnimationFrame(loop);setTimeout(()=>document.body.classList.add('playing'),8000);
  }catch(e){console.error(e);$('loading').textContent=t('loadError');}
 }

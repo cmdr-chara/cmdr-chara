@@ -2,9 +2,10 @@
 
 This is an independent fan portfolio, unaffiliated with the creators of UNDERTALE or DELTARUNE. Credits do not change the rights held by the respective authors.
 
-- **UNDERTALE / DELTARUNE:** Toby Fox and their respective contributors. The overworld sprites, selected room graphics, shop decorations, interface, fonts, sound effects and original compositions come from these games.
+- **UNDERTALE / DELTARUNE:** Toby Fox and their respective contributors. The overworld sprites, selected room graphics, shop decorations, battle HUD elements, fonts, sound effects and original compositions come from these games.
+- **Chara battle spritesheet:** `theguywhoishimself` — [`[STORYSHIFT Preboot] Chara Spritesheet (ALT)`](https://www.deviantart.com/theguywhoishimself/art/STORYSHIFT-Preboot-Chara-Spritesheet-ALT-919967739) and [`Sprites V1 (ALT)`](https://www.deviantart.com/theguywhoishimself/art/STORYSHIFT-Preboot-Chara-Sprites-V1-ALT-912485189), licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) (*Storyshift* by Voltra), with custom 1:1 slash-pose and blade-trail adaptations for this battle engine.
 - **Chara shop illustration:** [@x0mori_](https://x.com/x0mori_).
-- **Optional Chara walking sprites:** RynoTheGameGuy / UnderFaiil, via [The Spriters Resource](https://www.spriters-resource.com/custom_edited/undertalecustoms/asset/80981/). The published game uses Frisk; the Chara sprite variant remains available in the runtime.
+- **Unlockable Chara walking sprites:** RynoTheGameGuy / UnderFaiil, via [The Spriters Resource](https://www.spriters-resource.com/custom_edited/undertalecustoms/asset/80981/). Unlocked in Waterfall by sparing or defeating Chara.
 
 ## Shop music
 

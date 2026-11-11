@@ -5,8 +5,13 @@
 export class Sound {
  constructor({sounds={},songs={},playlists={},enabled=true,base='game-assets/'}={}){
   this.base=base;this.sounds=sounds;this.songs=songs;this.files={...sounds,...songs};this.playlists=playlists;
-  this.buffers={};this.loading=new Map();this.voices=new Map();
+  this.buffers={};this.loading=new Map();this.voices=new Map();this.wantedGroup=null;
   this.enabled=enabled;this.song=null;this.wanted=null;this.ctx=null;this.layers={};this.wantedLayers={};this.hidden=false;this.streams=new Set();
+ }
+ registerSounds(extra={}){Object.assign(this.files,extra);}
+ async preloadSounds(names=[]){
+  this.wantedGroup=names;if(!this.ctx)return;
+  await Promise.all(names.map(name=>this.loadBuffer(name)));
  }
  async loadBuffer(name){
   if(this.buffers[name])return this.buffers[name];
@@ -33,6 +38,7 @@ export class Sound {
   // Decode short UI sound effects up front; room songs and ambient layers load
   // lazily on demand so unvisited rooms do not allocate multi-megabyte PCM RAM.
   await Promise.all(Object.keys(this.sounds).map(name=>this.loadBuffer(name)));
+  if(this.wantedGroup?.length)this.preloadSounds(this.wantedGroup);
   if(this.wanted)this.music(...this.wanted);
   for(const [name,args] of Object.entries(this.wantedLayers))if(args[0]>0)this.layer(name,...args);
  }
@@ -43,7 +49,9 @@ export class Sound {
   else this.ctx.resume().then(()=>{if(!this.hidden&&this.song?.playlist)this.playStream(this.song);}).catch(()=>{});
  }
  play(name,volume=.5,pitch=1){
-  const b=this.buffers[name];if(!b||!this.enabled)return;
+  if(!this.enabled||!this.ctx)return;
+  const b=this.buffers[name];
+  if(!b){if(this.files[name])this.loadBuffer(name).then(loaded=>{if(loaded&&this.enabled)this.play(name,volume,pitch);});return;}
   const src=this.ctx.createBufferSource(),gain=this.ctx.createGain();src.buffer=b;src.playbackRate.value=pitch;gain.gain.value=volume;src.connect(gain).connect(this.master);
   const voice={src,gain};
   if(!this.voices.has(name))this.voices.set(name,new Set());
