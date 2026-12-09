@@ -5,11 +5,14 @@
 </p>
 
 <p align="center">
-  I build apps and developer tools, and contribute fixes upstream.
+  Core maintainer of <a href="https://github.com/Emanuele-web04/synara">Synara</a> (2.4k★ AI workspace) — <a href="https://github.com/Emanuele-web04/synara/pulls?q=is%3Apr+author%3Acmdr-chara+is%3Amerged">164 merged PRs</a>.
+</p>
+<p align="center">
+  I build apps and developer tools, and ship fixes upstream.
 </p>
 
 <p align="center">
-  Rust · TypeScript · Flutter · Python · C#
+  TypeScript · Rust · Python · Kotlin · C#
 </p>
 
 <p align="center">
