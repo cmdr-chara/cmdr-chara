@@ -1,27 +1,5 @@
-<p align="center">
-  <a href="https://cmdr-chara.github.io/cmdr-chara/">
-    <img src="assets/snowdin-banner.svg" width="100%" alt="A knife and gold heart locket resting in the snow, with the Snowdin forest fading into the distance." />
-  </a>
-</p>
+<a href="https://cmdr-chara.github.io/cmdr-chara/"><img src="assets/profile/hero.svg" width="100%" alt="Commander Chara. Software engineer and Synara core maintainer. I build CLIs, mod tools and native apps. 164 PRs merged in Synara (2.4k stars) and 178 more upstream. Open to work, remote from Italy. Stack: Rust, TypeScript, Python, Kotlin, Go. Below, a snowy Snowdin forest with a knife and a gold heart locket in the snow."></a>
 
-<p align="center">
-  Core maintainer of <a href="https://github.com/Emanuele-web04/synara">Synara</a> (2.4k★ AI workspace) — <a href="https://github.com/Emanuele-web04/synara/pulls?q=is%3Apr+author%3Acmdr-chara+is%3Amerged">164 merged PRs</a>.
-</p>
-<p align="center">
-  I build apps and developer tools, and ship fixes upstream.
-</p>
+<p align="center"><a href="https://cmdr-chara.github.io/cmdr-chara/">cmdr-chara.github.io</a> &nbsp;·&nbsp; <a href="https://github.com/cmdr-chara/Rust-Synara">Rust-Synara</a> &nbsp;·&nbsp; <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Acmdr-chara+-user%3Acmdr-chara&amp;type=pullrequests">upstream PRs</a> &nbsp;·&nbsp; <a href="mailto:chara.fifth918@passinbox.com">chara.fifth918@passinbox.com</a></p>
 
-<p align="center">
-  TypeScript · Rust · Python · Kotlin · C#
-</p>
-
-<p align="center">
-  <b>Open to work</b> · Software Engineer · Remote / Italy · <a href="mailto:chara.fifth918@passinbox.com">Get in touch</a>
-</p>
-
-<p align="center">
-  <a href="https://cmdr-chara.github.io/cmdr-chara/"><img src="assets/portfolio-button.png" width="164" height="42" alt="Portfolio · IT / EN" /></a>
-  &nbsp;
-  <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Acmdr-chara+-user%3Acmdr-chara&amp;type=pullrequests"><img src="assets/contributions-button.png" width="223" height="42" alt="Open-source contributions" /></a>
-</p>
-
+<p align="center"><a href="https://github.com/Emanuele-web04/synara"><img src="assets/profile/tile-synara.svg" width="423" alt="Synara, the AI workspace I co-maintain and am porting to Rust. 2.4k stars."></a><a href="https://github.com/cmdr-chara/deltamod-community"><img src="assets/profile/tile-deltamod.svg" width="423" alt="deltamod-community, a GameMaker-compatible mod manager in Rust. "></a><a href="https://github.com/cmdr-chara/Speedtest-Cli"><img src="assets/profile/tile-speedtest.svg" width="211" alt="Speedtest-Cli, a terminal network lab in Rust for speed, latency, bufferbloat and DNS."></a><a href="https://github.com/cmdr-chara/BenchTale"><img src="assets/profile/tile-benchtale.svg" width="211" alt="BenchTale, a benchmark where an AI model has to beat Undertale through a GameMaker-injected Gymnasium environment."></a><a href="https://github.com/cmdr-chara/open-job-scout"><img src="assets/profile/tile-open-job-scout.svg" width="211" alt="open-job-scout, local-first job discovery, verification and ranking."></a><a href="https://github.com/cmdr-chara/Songlass"><img src="assets/profile/tile-songlass.svg" width="211" alt="Songlass, a local music player for Android with Liquid Glass, Material Glass and Miuix skins."></a></p>
