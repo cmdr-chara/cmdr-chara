@@ -17,7 +17,7 @@ const CACHE = path.join(HERE, '.cache');
 fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(CACHE, { recursive: true });
 
-const STATS = { synara: '2.4k', synaraPrs: '164', upstreamPrs: '178', deltamod: '3' };
+const STATS = { synara: '2.4k', synaraPrs: '164', upstreamPrs: '30', deltamod: '3' };
 const RAW = 'https://raw.githubusercontent.com';
 
 const font = (pkg, file) => {
