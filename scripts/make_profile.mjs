@@ -358,9 +358,9 @@ const shows = (s) => ({ css: s.css, art: () => s.out });
   write('tile-open-job-scout.svg', tile({ ...SMALL, name: 'open-job-scout', desc: 'Local-first job search', langs: ['Rust'], title: 'open-job-scout, local-first job discovery, verification and ranking.' })({ art: (iw, ih) => `<image href="${img}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid slice"/>` }));
 }
 
-// Songlass: the player in its three skins, whole screens.
+// Girabrani: home, player and lyrics, whole screens.
 {
-  const P = `${RAW}/cmdr-chara/Songlass/main/docs/images/screenshots`;
+  const P = `${RAW}/cmdr-chara/Girabrani/determination/docs/images`;
   const [w, h] = IMG_SMALL;
   const gap = 6, pw = Math.floor((w * 2 - gap * 4) / 3), ph = h * 2 - gap * 2;
   const trio = async (files) => {
@@ -373,6 +373,6 @@ const shows = (s) => ({ css: s.css, art: () => s.out });
       .composite(panes.map((input, i) => ({ input, left: gap + i * (pw + gap), top: gap }))).png().toBuffer();
     return encode(sharp(sheet), 78);
   };
-  const img = await trio(['liquid-glass-player.png', 'material-glass-player.png', 'miuix-player.png']);
-  write('tile-songlass.svg', tile({ ...SMALL, name: 'Songlass', desc: 'Liquid Glass music player', langs: ['Kotlin'], title: 'Songlass, a local music player for Android with Liquid Glass, Material Glass and Miuix skins.' })({ art: (iw, ih) => `<image href="${img}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid slice"/>` }));
+  const img = await trio(['home.webp', 'player.webp', 'lyrics.webp']);
+  write('tile-girabrani.svg', tile({ ...SMALL, name: 'Girabrani', desc: 'Desktop and Android music', langs: ['Rust'], title: 'Girabrani, a local music player in Rust for desktop and Android, with synced lyrics.' })({ art: (iw, ih) => `<image href="${img}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid slice"/>` }));
 }
