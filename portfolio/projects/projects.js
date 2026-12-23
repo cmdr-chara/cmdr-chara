@@ -36,13 +36,13 @@ function project(p,lang){
   const t=copy[lang];
   const images=p.images.map(({file,width,height})=>node('img',{src:`images/${file}`,width,height,loading:'lazy',alt:t.screenshot+p.name}));
   const links=[{label:t.code,url:p.url},...p.links.map(l=>({label:l[lang],url:l.url}))];
-  return node('article',{},
-    node('div',{className:images.length>1?'shots pair':'shots'},...images),
-    node('div',{},
-      node('h3',{textContent:p.name}),
-      node('p',{className:'role',textContent:p.role[lang]}),
-      node('p',{textContent:p.page[lang]}),
-      node('p',{className:'links'},...links.map(l=>node('a',{href:l.url,textContent:l.label,ariaLabel:`${l.label} · ${p.name}`})))));
+  return node('article',{className:p.name.toLowerCase()},
+    node('div',{className:'shots'},...images),
+    node('div',{className:'copy'},
+      node('div',{},node('h3',{textContent:p.name}),node('p',{className:'role',textContent:p.role[lang]})),
+      node('div',{},
+        node('p',{textContent:p.page[lang]}),
+        node('p',{className:'links'},...links.map(l=>node('a',{href:l.url,textContent:l.label,ariaLabel:`${l.label} · ${p.name}`}))))));
 }
 
 function render(lang){
@@ -52,7 +52,7 @@ function render(lang){
   for(const el of document.querySelectorAll('[data-t-label]'))el.setAttribute('aria-label',t[el.dataset.tLabel]);
   for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
   document.getElementById('project-list').replaceChildren(...profile.projects.map(p=>project(p,lang)));
-  document.getElementById('contributions').replaceChildren(...contributions.map(c=>node('li',{},node('a',{href:c.url,textContent:c.name}),`: ${c[lang]}`)));
+  document.getElementById('contributions').replaceChildren(...contributions.map(c=>node('li',{},node('a',{href:c.url,textContent:c.name}),node('span',{textContent:c[lang]}))));
 }
 
 document.getElementById('github').href=profile.github;

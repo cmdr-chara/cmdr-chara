@@ -48,7 +48,7 @@ export const profile = {
     {
       name: 'Synara',
       url: 'https://github.com/Emanuele-web04/synara',
-      images: [{file: 'synara.webp', width: 1280, height: 818}],
+      images: [{file: 'synara.webp', width: 2000, height: 1278}],
       links: [{it: 'Porting in Rust', en: 'Rust port', url: 'https://github.com/cmdr-chara/Rust-Synara'}],
       role: {it: 'Core maintainer. TypeScript e Rust', en: 'Core maintainer. TypeScript and Rust'},
       page: {
@@ -122,12 +122,12 @@ export const profile = {
     {
       name: 'BenchTale',
       url: 'https://github.com/cmdr-chara/BenchTale',
-      images: [{file: 'benchtale.webp', width: 960, height: 600}],
+      images: [{file: 'benchtale.webp', width: 280, height: 240}],
       links: [],
       role: {it: 'Autore. Python e C#', en: 'Author. Python and C#'},
       page: {
-        it: 'Un benchmark in cui un modello AI deve finire UNDERTALE giocando alla versione reale. Un ponte dentro il gioco trasmette lo stato e riceve i tasti. SWE-2.1 ha completato il finale True Pacifist in 116 ore, con circa 30 suggerimenti dell’operatore.',
-        en: 'A benchmark where an AI model has to finish UNDERTALE by playing the real game. A bridge inside the game sends its state and receives key presses. SWE-2.1 reached the True Pacifist ending in 116 hours, with about 30 operator hints.',
+        it: 'Un benchmark in cui un modello AI deve finire UNDERTALE giocando alla versione reale. Un ponte dentro il gioco trasmette lo stato e riceve i tasti. SWE‑2.1 ha completato il finale True Pacifist in 116 ore, con circa 30 suggerimenti dell’operatore.',
+        en: 'A benchmark where an AI model has to finish UNDERTALE by playing the real game. A bridge inside the game sends its state and receives key presses. SWE‑2.1 reached the True Pacifist ending in 116 hours, with about 30 operator hints.',
       },
       description: {
         it: 'Benchmark: un modello AI deve finire UNDERTALE giocando alla versione reale.',
@@ -188,7 +188,7 @@ export const profile = {
     {
       name: 'Speedtest-Cli',
       url: 'https://github.com/cmdr-chara/speedtest-cli',
-      images: [{file: 'speedtest.webp', width: 1248, height: 850}],
+      images: [{file: 'speedtest.webp', width: 1248, height: 408}],
       links: [{it: 'Scarica', en: 'Download', url: 'https://github.com/cmdr-chara/speedtest-cli/releases/latest'}],
       role: {it: 'Autore. Rust', en: 'Author. Rust'},
       page: {
