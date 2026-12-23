@@ -13,37 +13,45 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="bar">
-  <a href="../" data-t="play"></a>
-  <div role="group" data-t-label="language"><button data-lang="it" lang="it">IT</button><button data-lang="en" lang="en">EN</button></div>
-</header>
 <main>
   <section class="hero">
-    <div>
-      <h1>Chara</h1>
-      <p class="lead" data-t="lead"></p>
-      <p class="status" data-t="status"></p>
-      <p class="actions"><a class="button" id="email" data-t="write"></a><a id="github">GitHub</a></p>
+    <a class="scene" id="scene-link" href="../" data-t-label="play"><canvas id="hero"></canvas></a>
+    <div id="lang" role="group" data-t-label="language"><button data-lang="it" lang="it">IT</button><button data-lang="en" lang="en">EN</button></div>
+    <div class="box">
+      <div class="who">
+        <h1>Chara</h1>
+        <p class="lead" data-t="lead"></p>
+        <p class="status" data-t="status"></p>
+      </div>
+      <nav class="choices" data-t-label="choices">
+        <a href="#projects" data-t="seeProjects"></a>
+        <a href="../" id="play" data-t="play"></a>
+        <a id="email" data-t="write"></a>
+        <a id="github">GitHub</a>
+      </nav>
     </div>
-    <a class="game" href="../"><img src="images/game.webp" width="960" height="600" data-t-alt="gameAlt"></a>
   </section>
-  <section>
-    <h2 data-t="projects"></h2>
-    <div id="projects"></div>
+  <section class="wrap" id="projects">
+    <div class="rail" aria-hidden="true"><img id="companion" src="../game-assets/spr_maincharad_0.png" width="60" height="90" alt=""></div>
+    <h2><img src="../game-assets/spr_chestbox_0.png" width="60" height="60" alt=""><span data-t="projects"></span></h2>
+    <div id="project-list"></div>
   </section>
-  <section>
-    <h2 data-t="contributions"></h2>
+  <section class="wrap">
+    <h2><img src="../game-assets/spr_npc_sign_0.png" width="60" height="60" alt=""><span data-t="contributions"></span></h2>
     <p data-t="contributionsText"></p>
     <ul id="contributions"></ul>
     <p><a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Acmdr-chara+-user%3Acmdr-chara&amp;type=pullrequests" data-t="allPrs"></a></p>
   </section>
-  <section>
-    <h2 data-t="contact"></h2>
-    <p data-t="contactText"></p>
-    <p><a id="address"></a></p>
+  <section class="contact">
+    <div class="scene"><canvas id="statue" aria-hidden="true"></canvas></div>
+    <div class="box">
+      <h2 data-t="contact"></h2>
+      <p data-t="contactText"></p>
+      <p><a id="address"></a></p>
+    </div>
   </section>
 </main>
-<footer data-t="footer"></footer>
+<footer class="wrap" data-t="footer"></footer>
 <noscript><p>Enable JavaScript to read this page, or see <a href="https://github.com/cmdr-chara">my GitHub profile</a>.</p></noscript>
 <script type="module" src="projects.js"></script>
 </body>

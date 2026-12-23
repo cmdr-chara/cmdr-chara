@@ -1,12 +1,12 @@
 import {profile} from '../portfolio.js';
 import {LANGUAGE_KEY,LANGUAGES,detectLanguage} from '../i18n.js';
+import {mountCompanion,mountScenes} from './scene.js';
 
 const copy={
   it:{
     title:'Chara · Software engineer',language:'Lingua',play:'Gioca al portfolio',
     lead:'Software engineer. Sviluppo app desktop e strumenti per chi programma, soprattutto in Rust, TypeScript e Python.',
-    status:'Disponibile per lavoro da remoto, dall’Italia.',write:'Scrivimi',
-    gameAlt:'Il portfolio giocabile: Frisk davanti allo shop di Chara a Waterfall',
+    status:'Disponibile per lavoro da remoto, dall’Italia.',write:'Scrivimi',choices:'Scelte',seeProjects:'Vedi i progetti',
     projects:'Progetti',code:'Codice',screenshot:'Schermata di ',
     contributions:'Contributi open source',contributionsText:'Oltre a Synara, ho 30 pull request unite in progetti di altri. Alcuni esempi:',allPrs:'Tutte le pull request unite',
     contact:'Contatti',contactText:'Per lavoro o per parlare di un progetto, scrivimi via email.',
@@ -15,8 +15,7 @@ const copy={
   en:{
     title:'Chara · Software engineer',language:'Language',play:'Play the portfolio',
     lead:'Software engineer. I build desktop apps and developer tools, mostly in Rust, TypeScript and Python.',
-    status:'Open to remote work, from Italy.',write:'Email me',
-    gameAlt:'The playable portfolio: Frisk outside Chara’s shop in Waterfall',
+    status:'Open to remote work, from Italy.',write:'Email me',choices:'Choices',seeProjects:'See the projects',
     projects:'Projects',code:'Code',screenshot:'Screenshot of ',
     contributions:'Open source contributions',contributionsText:'Besides Synara, I have 30 merged pull requests in other people’s projects. Some examples:',allPrs:'All merged pull requests',
     contact:'Contact',contactText:'For work, or to talk about a project, send me an email.',
@@ -51,9 +50,8 @@ function render(lang){
   document.documentElement.lang=lang;document.title=t.title;
   for(const el of document.querySelectorAll('[data-t]'))el.textContent=t[el.dataset.t];
   for(const el of document.querySelectorAll('[data-t-label]'))el.setAttribute('aria-label',t[el.dataset.tLabel]);
-  for(const el of document.querySelectorAll('[data-t-alt]'))el.alt=t[el.dataset.tAlt];
   for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
-  document.getElementById('projects').replaceChildren(...profile.projects.map(p=>project(p,lang)));
+  document.getElementById('project-list').replaceChildren(...profile.projects.map(p=>project(p,lang)));
   document.getElementById('contributions').replaceChildren(...contributions.map(c=>node('li',{},node('a',{href:c.url,textContent:c.name}),`: ${c[lang]}`)));
 }
 
@@ -63,3 +61,7 @@ Object.assign(document.getElementById('address'),{href:`mailto:${profile.email}`
 for(const b of document.querySelectorAll('[data-lang]'))b.onclick=()=>{storage(s=>s.setItem(LANGUAGE_KEY,b.dataset.lang));render(b.dataset.lang);};
 const requested=new URLSearchParams(location.search).get('lang');
 render(LANGUAGES.includes(requested)?requested:detectLanguage(storage(s=>s.getItem(LANGUAGE_KEY)),navigator.languages));
+
+const $=id=>document.getElementById(id);
+mountCompanion($('companion'));
+mountScenes({hero:$('hero'),play:[$('play'),$('scene-link')],statue:$('statue'),email:$('address')}).catch(console.error);
