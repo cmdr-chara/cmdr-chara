@@ -44,12 +44,14 @@ export async function mountScenes({hero,play,statue,email}){
   mountStatue({canvas:statue,email,room:drawRoom(manifest,images,'statue'),prop:interactionObjects(manifest,'statue').find(o=>o.sprite==='spr_statue'),frame});
 }
 
+const engaged=el=>el.matches(':hover,:focus');
+
 function mountHero({canvas,play,room,props,frame}){
   const TOP=26,g=canvas.getContext('2d'),frisk={...START,facing:'d',frame:0};
-  let toDoor=false,ticks=0;
+  let ticks=0;
   const step=()=>{
     ticks++;
-    const goal=toDoor?SHOP_DOOR:START,column=frisk.x===goal.x;
+    const toDoor=play.some(engaged),goal=toDoor?SHOP_DOOR:START,column=frisk.x===goal.x;
     // The doorway is above the path: line up with it before going up, and come back down first.
     const target=!column&&frisk.y!==START.y?{x:frisk.x,y:START.y}:column?goal:{x:goal.x,y:START.y};
     const dx=target.x-frisk.x,dy=target.y-frisk.y;
@@ -67,19 +69,15 @@ function mountHero({canvas,play,room,props,frame}){
   };
   const resize=fit(canvas,176,room.width);
   addEventListener('resize',()=>{resize();draw();});
-  for(const el of play){
-    for(const e of ['pointerenter','focus'])el.addEventListener(e,()=>{toDoor=true;});
-    for(const e of ['pointerleave','blur'])el.addEventListener(e,()=>{toDoor=false;});
-  }
   animate(canvas,step,draw);draw();
 }
 
 function mountStatue({canvas,email,room,prop,frame}){
   const TOP=16,EDGE=20,WALL=36,g=canvas.getContext('2d');
-  let drops=[],umbrella=false,ticks=0;
+  let drops=[],ticks=0;
   const step=()=>{
     if(++ticks%3===0)drops.push({x:prop.x+2+Math.random()*34,y:-8,vy:2});
-    drops=drops.filter(d=>{d.vy+=.4;d.y+=d.vy;return d.y<prop.y+(umbrella?6:26);});
+    drops=drops.filter(d=>{d.vy+=.4;d.y+=d.vy;return d.y<prop.y+(engaged(email)?6:26);});
   };
   const draw=()=>{
     const left=Math.round((canvas.width-room.width)/2);
@@ -87,7 +85,7 @@ function mountStatue({canvas,email,room,prop,frame}){
     for(let x=left-EDGE;x>-EDGE;x-=EDGE)g.drawImage(room,0,0,EDGE,room.height,x,-TOP,EDGE,room.height);
     for(let x=left+room.width;x<canvas.width;x+=EDGE)g.drawImage(room,room.width-EDGE,0,EDGE,room.height,x,-TOP,EDGE,room.height);
     g.drawImage(room,left,-TOP);
-    g.drawImage(frame('spr_statue',umbrella?1:0),left+prop.x,prop.y-TOP);
+    g.drawImage(frame('spr_statue',engaged(email)?1:0),left+prop.x,prop.y-TOP);
     const shadow=frame('spr_statueshadow'),light=frame('spr_statuelight');
     g.globalAlpha=.4;g.drawImage(shadow,left,-TOP);
     if(left>0){g.drawImage(shadow,0,0,1,240,0,-TOP,left,240);g.drawImage(shadow,319,0,1,240,left+320,-TOP,canvas.width-left-320,240);}
@@ -98,8 +96,6 @@ function mountStatue({canvas,email,room,prop,frame}){
   };
   const resize=fit(canvas,176,Infinity);
   addEventListener('resize',()=>{resize();draw();});
-  for(const e of ['pointerenter','focus'])email.addEventListener(e,()=>{umbrella=true;});
-  for(const e of ['pointerleave','blur'])email.addEventListener(e,()=>{umbrella=false;});
   animate(canvas,step,draw);draw();
 }
 
