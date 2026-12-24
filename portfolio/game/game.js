@@ -540,7 +540,8 @@ function applyLanguage(next){
  if(mode==='shop')shopWriter(true);
  if(mode!=='loading'){syncButtons();announce(mode==='shop'&&shop.menu===4?shopAnnouncement():t('languageChanged'));}
 }
-setLanguage(detectLanguage(storage(st=>st.getItem(LANGUAGE_KEY)),navigator.languages??[navigator.language]));localizeDocument();
+const requestedLanguage=new URLSearchParams(location.search).get('lang');
+setLanguage(LANGUAGES.includes(requestedLanguage)?requestedLanguage:detectLanguage(storage(st=>st.getItem(LANGUAGE_KEY)),navigator.languages??[navigator.language]));localizeDocument();
 for(const b of document.querySelectorAll('#lang [data-lang]'))b.onclick=()=>applyLanguage(b.dataset.lang);
 
 const mapping={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down'};
