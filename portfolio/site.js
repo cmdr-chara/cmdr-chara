@@ -4,14 +4,34 @@
   const KEY='chara-waterfall-lang',LANGUAGES=['it','en'];
   const storage=fn=>{try{return fn(localStorage);}catch{return null;}};
   const texts=[...document.querySelectorAll('[data-en]')].map(el=>({el,it:el.textContent,en:el.dataset.en}));
+  let stopTyping;
   const show=lang=>{
     document.documentElement.lang=lang;
+    stopTyping?.();
     for(const t of texts)t.el.textContent=t[lang];
     for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
+    stopTyping=type(document.querySelector('main'));
   };
   for(const b of document.querySelectorAll('[data-lang]'))b.onclick=()=>{storage(s=>s.setItem(KEY,b.dataset.lang));show(b.dataset.lang);};
   const candidates=[new URLSearchParams(location.search).get('lang'),storage(s=>s.getItem(KEY)),...navigator.languages.map(l=>l.slice(0,2).toLowerCase())];
   show(candidates.find(l=>LANGUAGES.includes(l))??'it');
+}
+
+// Writes the page letter by letter, like the game's dialogue, then puts the plain text back.
+function type(root){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const DURATION=700,nodes=[],walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,n=>
+    n.data.trim()&&!n.parentElement.closest('.more')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT);
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  const total=nodes.reduce((sum,n)=>sum+n.length,0),started=performance.now();
+  // The hidden half keeps its space, so nothing moves while the text appears.
+  const parts=nodes.map(text=>{const rest=document.createElement('span'),full=text.data;rest.className='untyped';text.after(rest);return {text,rest,full};});
+  let request;
+  const write=count=>{for(const {text,rest,full} of parts){const n=Math.max(0,Math.min(full.length,count));text.data=full.slice(0,n);rest.textContent=full.slice(n);count-=full.length;}};
+  const stop=()=>{cancelAnimationFrame(request);write(Infinity);for(const {rest} of parts)rest.remove();};
+  const frame=now=>{const done=(now-started)/DURATION;if(done>=1)return stop();write(Math.floor(done*total));request=requestAnimationFrame(frame);};
+  write(0);request=requestAnimationFrame(frame);
+  return stop;
 }
 
 // A project's preview sits beside the list on wide screens and inside the open project on narrow ones.
@@ -34,7 +54,7 @@
       if(el.parentNode!==home)home.prepend(el);
       el.classList.toggle('on',key===name);
     }
-    document.body.classList.toggle('previewing',wide.matches&&!!name);
+  
     if(name===shown)return;
     if(shown)run(shown,false);
     shown=name;
@@ -49,12 +69,6 @@
   }
   wide.addEventListener('change',update);
   update();
-
-  const heart=document.getElementById('heart');
-  addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse'||reduced.matches)return;
-    heart.style.setProperty('--x',(e.clientX/innerWidth-.5).toFixed(3));heart.style.setProperty('--y',(e.clientY/innerHeight-.5).toFixed(3));
-  });
 }
 
 // Frisk walks around the leaves, with the key the model would be pressing.

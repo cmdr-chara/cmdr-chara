@@ -13,14 +13,15 @@
 <body>
 <main>
   <h1>Chara</h1>
-  <p class="bio"><span data-en="Software engineer. I build desktop apps and developer tools, mostly in Rust, TypeScript and Python. Open to remote work, from Italy.">Software engineer. Sviluppo app desktop e strumenti per chi programma, soprattutto in Rust, TypeScript e Python. Disponibile per lavoro da remoto, dall’Italia.</span><br><a id="bored" href="game/" data-en="I’m bored →">Mi annoio →</a></p>
+  <p class="bio"><span data-en="Software engineer. I build desktop apps and developer tools, mostly in Rust, TypeScript and Python. I’m a core maintainer of">Software engineer. Sviluppo app desktop e strumenti per chi programma, soprattutto in Rust, TypeScript e Python. Sono core maintainer di</span> <a href="https://github.com/Emanuele-web04/synara">Synara</a><span data-en=", with 164 merged pull requests. Open to remote work, from Italy.">, con 164 pull request unite. Disponibile per lavoro da remoto, dall’Italia.</span></p>
+  <p><a id="bored" class="row" href="game/"><b data-en="I’m bored →">Mi annoio →</b></a></p>
 
   <section id="projects">
     <h2 data-en="Projects">Progetti</h2>
     <details name="project" data-project="synara">
       <summary><b>Synara</b> <span data-en="workspace for coding agents">workspace per agenti di programmazione</span> <small>TypeScript, Rust</small></summary>
       <div class="more">
-        <p data-en="I’m a core maintainer, with 164 merged pull requests. My fixes include concurrent credential saves and recovery from connection errors. I’m now working on its Rust port.">Sono core maintainer, con 164 pull request unite. Fra le mie correzioni, i salvataggi concorrenti delle credenziali e la ripresa dopo gli errori di connessione. Ora lavoro al porting in Rust.</p>
+        <p data-en="My fixes include concurrent credential saves and recovery from connection errors. I’m now working on its Rust port.">Fra le mie correzioni, i salvataggi concorrenti delle credenziali e la ripresa dopo gli errori di connessione. Ora lavoro al porting in Rust.</p>
         <p class="links"><a href="https://github.com/Emanuele-web04/synara" data-en="Code">Codice</a><a href="https://github.com/cmdr-chara/Rust-Synara" data-en="Rust port">Porting in Rust</a></p>
       </div>
     </details>
@@ -71,7 +72,7 @@
   <p id="lang"><button type="button" data-lang="it" lang="it">Italiano</button><button type="button" data-lang="en" lang="en">English</button></p>
 </main>
 
-<div id="heart" aria-hidden="true"><img src="heart.svg" width="16" height="14" alt=""></div>
+<div id="heart" aria-hidden="true"><canvas></canvas><img src="heart.svg" width="16" height="14" alt=""></div>
 
 <aside id="stage" aria-hidden="true">
   <figure data-preview="synara"><div class="window"><img src="images/synara.webp" width="2000" height="1278" loading="lazy" alt=""></div></figure>
@@ -80,6 +81,7 @@
   <figure data-preview="girabrani"><div class="phones"><img src="images/girabrani-home.webp" width="520" height="1016" loading="lazy" alt=""><div><img src="images/girabrani-player.webp" width="520" height="1016" loading="lazy" alt=""><img src="images/girabrani-lyrics.webp" width="520" height="1016" loading="lazy" alt=""></div></div><figcaption data-en="Fictional artists, AI-generated covers">Artisti inventati, copertine generate con l’AI</figcaption></figure>
   <figure data-preview="speedtest"><video src="images/speedtest.mp4" poster="images/speedtest.webp" width="1128" height="720" preload="none" muted loop playsinline></video><figcaption data-en="Sample data">Dati di esempio</figcaption></figure>
 </aside>
+<script src="heart.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
