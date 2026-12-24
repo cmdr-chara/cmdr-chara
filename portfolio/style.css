@@ -30,7 +30,10 @@ nav a:hover{text-decoration:underline}
 #lang [aria-pressed=true]{opacity:1;font-weight:700}
 
 #projects h2{line-height:1}
-#projects button{--shift:.86em;position:relative;font-size:clamp(38px,12.8vw,104px);font-weight:600;line-height:1.02;letter-spacing:-.055em;white-space:nowrap;transition:translate .35s cubic-bezier(.2,.9,.2,1)}
+#projects button{--shift:.86em;position:relative;font-size:clamp(38px,12.8vw,104px);font-weight:600;line-height:1;letter-spacing:-.055em;white-space:nowrap;transition:translate .35s cubic-bezier(.2,.9,.2,1)}
+/* The glyphs are taller than their line and would react over the next name: only the box answers the pointer. */
+#projects button{pointer-events:none}
+#projects button::after{content:"";position:absolute;inset:0;pointer-events:auto}
 .js:not([data-theme]) article:first-child button,.js .on button{translate:var(--shift)}
 .tag{font-size:18px}
 .tag::first-letter,.what::first-letter{text-transform:uppercase}
@@ -73,7 +76,7 @@ canvas{image-rendering:pixelated}
   .tag{transition:opacity .2s}
   .js:not([data-theme]) article:first-child .tag{translate:calc(.86*min(9.4vw,15.2svh))}
   [data-theme] .tag{opacity:0}
-  [data-theme=benchtale] .on button{font-family:Determination;font-weight:400;letter-spacing:-.05em;line-height:.9}
+  [data-theme=benchtale] .on button{font-family:Determination;font-weight:400;letter-spacing:-.05em}
   .js .on .more{position:absolute;right:var(--pad);bottom:36px;width:min(400px,29vw);padding:20px 22px 12px;background:var(--page);animation:rise .4s .22s both cubic-bezier(.2,.9,.2,1)}
   @keyframes rise{from{opacity:0;translate:0 16px}}
   .media{position:absolute;top:0;right:0;height:100svh;overflow:hidden}

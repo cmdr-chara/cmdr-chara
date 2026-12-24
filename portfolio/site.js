@@ -66,7 +66,10 @@ function type(root){
     theme.content=getComputedStyle(root).getPropertyValue('--page').trim();
     for(const {el} of worlds.values())if(!el.classList.contains('on')||el.dataset.world===name)for(const a of el.getAnimations())a.cancel();
     const target=name&&worlds.get(name).el;
-    const settle=()=>{for(const {el} of worlds.values())if(el!==target)el.classList.remove('on');};
+    // The last complete world stays as the backdrop, so reopening it halfway through a change never shows the page behind.
+    const backdrop=document.getElementById('worlds').style;
+    if(!target)backdrop.background='';
+    const settle=()=>{if(target)backdrop.background=getComputedStyle(target).backgroundColor;for(const {el} of worlds.values())if(el!==target)el.classList.remove('on');};
     if(!target){
       const el=worlds.get(previous).el,from=origin(document.querySelector(`[data-project=${previous}]`));
       if(reduced.matches)return settle();
@@ -94,7 +97,7 @@ function type(root){
       const top=button.getBoundingClientRect().top,open=current!==name;
       choose(open?name:null);
       scrollBy({top:button.getBoundingClientRect().top-top,behavior:'instant'});
-      if(open)scrollBy({top:button.getBoundingClientRect().top-20,behavior:reduced.matches?'instant':'smooth'});
+      if(open)scrollBy({top:button.getBoundingClientRect().top-12,behavior:reduced.matches?'instant':'smooth'});
     });
   }
   document.querySelector('header').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&wide.matches)choose(null);});
