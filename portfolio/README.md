@@ -5,6 +5,7 @@ The home page presents five projects, open source contributions and contacts, in
 [Open the portfolio](https://cmdr-chara.github.io/cmdr-chara/) · [Play the game](https://cmdr-chara.github.io/cmdr-chara/game/) · [Read the profile](https://github.com/cmdr-chara)
 
 - `index.html`: home page text. Italian is in the page, English in `data-en`.
+- `site.js`: language switch and project previews.
 - `game/portfolio.js`: the shop's projects and stories.
 - `projects/`: redirects old links to the home page.
 

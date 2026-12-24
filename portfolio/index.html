@@ -3,115 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#171717">
 <meta name="description" content="Chara, software engineer. App desktop e strumenti per chi programma, in Rust, TypeScript e Python.">
 <title>Chara, software engineer</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="heart.svg">
 <link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="wrap top">
-  <a class="name" href="./">Chara</a>
-  <nav>
-    <a href="#projects" data-en="Projects">Progetti</a>
-    <a href="https://github.com/cmdr-chara">GitHub</a>
-    <span id="lang"><button type="button" data-lang="it" lang="it" aria-label="Italiano">IT</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></span>
-  </nav>
-</header>
 <main>
-  <section class="wrap intro">
-    <h1 data-en="I’m Chara. I have 164 merged pull requests in Synara.">Sono Chara. Ho 164 pull request unite in Synara.</h1>
-    <div>
-      <p data-en="Software engineer. I build desktop apps and developer tools, mostly in Rust, TypeScript and Python. Open to remote work, from Italy.">Software engineer. Sviluppo app desktop e strumenti per chi programma, soprattutto in Rust, TypeScript e Python. Disponibile per lavoro da remoto, dall’Italia.</p>
-      <p><a class="button" href="mailto:chara.fifth918@passinbox.com" data-en="Email me">Scrivimi</a></p>
-    </div>
-  </section>
+  <h1>Chara</h1>
+  <p class="bio"><span data-en="Software engineer. I build desktop apps and developer tools, mostly in Rust, TypeScript and Python. Open to remote work, from Italy.">Software engineer. Sviluppo app desktop e strumenti per chi programma, soprattutto in Rust, TypeScript e Python. Disponibile per lavoro da remoto, dall’Italia.</span><br><a id="bored" href="game/" data-en="I’m bored →">Mi annoio →</a></p>
 
-  <div id="projects">
-  <article class="wrap synara">
-    <picture><source media="(max-width:800px)" srcset="images/synara-phone.webp" width="1000" height="800"><img src="images/synara.webp" width="2000" height="1278" fetchpriority="high" alt="Synara con la lista delle chat, una conversazione e una pull request aperta" data-en-alt="Synara with the chat list, a conversation and an open pull request"></picture>
-    <div class="split">
-      <div><h2>Synara</h2><p class="role" data-en="Core maintainer. TypeScript and Rust">Core maintainer. TypeScript e Rust</p></div>
-      <div>
-        <p data-en="A desktop workspace for coding agents. My fixes include concurrent credential saves and recovery from connection errors. I’m now working on its Rust port.">Un workspace desktop per agenti di programmazione. Ho corretto i salvataggi concorrenti delle credenziali e la ripresa dopo gli errori di connessione. Ora lavoro al porting in Rust.</p>
-        <p class="links"><a href="https://github.com/Emanuele-web04/synara" data-en="Synara code">Codice di Synara</a><a href="https://github.com/cmdr-chara/Rust-Synara" data-en="Rust port">Porting in Rust</a></p>
+  <section id="projects">
+    <h2 data-en="Projects">Progetti</h2>
+    <details name="project" data-project="synara">
+      <summary><b>Synara</b> <span data-en="workspace for coding agents">workspace per agenti di programmazione</span> <small>TypeScript, Rust</small></summary>
+      <div class="more">
+        <p data-en="I’m a core maintainer, with 164 merged pull requests. My fixes include concurrent credential saves and recovery from connection errors. I’m now working on its Rust port.">Sono core maintainer, con 164 pull request unite. Fra le mie correzioni, i salvataggi concorrenti delle credenziali e la ripresa dopo gli errori di connessione. Ora lavoro al porting in Rust.</p>
+        <p class="links"><a href="https://github.com/Emanuele-web04/synara" data-en="Code">Codice</a><a href="https://github.com/cmdr-chara/Rust-Synara" data-en="Rust port">Porting in Rust</a></p>
       </div>
-    </div>
-  </article>
-
-  <article class="wrap deltamod">
-    <div>
-      <h2>Deltamod</h2><p class="role" data-en="Fork author. Rust, Tauri and JavaScript">Autore del fork. Rust, Tauri e JavaScript</p>
-      <p data-en="Installs mods for DELTARUNE, UNDERTALE and other GameMaker games. It checks the files before changing the game, and restores it if something goes wrong. Stable on Windows, experimental on Linux and macOS.">Installa mod per DELTARUNE, UNDERTALE e altri giochi GameMaker. Verifica i file prima di modificare il gioco e lo ripristina se qualcosa va storto. Stabile su Windows, sperimentale su Linux e macOS.</p>
-      <p class="links"><a href="https://github.com/cmdr-chara/deltamod-community/releases/latest" data-en="Download Deltamod">Scarica Deltamod</a><a href="https://github.com/cmdr-chara/deltamod-community" data-en="Deltamod code">Codice di Deltamod</a></p>
-    </div>
-    <img src="images/deltamod.webp" width="960" height="600" loading="lazy" alt="L’elenco delle mod in Deltamod" data-en-alt="The mod list in Deltamod">
-  </article>
-
-  <article class="benchtale">
-    <img src="images/benchtale.webp" width="280" height="240" loading="lazy" alt="La partita di BenchTale nelle Rovine di UNDERTALE, con Toriel" data-en-alt="The BenchTale run in the UNDERTALE Ruins, with Toriel">
-    <div class="copy">
-      <h2>BenchTale</h2><p class="role" data-en="Author. Python and C#">Autore. Python e C#</p>
-      <p class="fact" data-en="An AI took 116 hours to finish UNDERTALE.">Un’AI ci ha messo 116 ore a finire UNDERTALE.</p>
-      <p data-en="It played the real game: BenchTale sends it the game state and turns its answers into key presses. SWE‑2.1 reached the True Pacifist ending with about 30 operator hints.">Ha giocato alla versione reale: BenchTale le trasmette lo stato del gioco e trasforma le risposte in tasti. SWE‑2.1 è arrivata al finale True Pacifist con circa 30 suggerimenti dell’operatore.</p>
-      <p class="links"><a href="https://github.com/cmdr-chara/BenchTale" data-en="BenchTale code">Codice di BenchTale</a></p>
-    </div>
-  </article>
-
-  <article class="wrap girabrani">
-    <img src="images/girabrani-home.webp" width="860" height="1680" loading="lazy" alt="La schermata iniziale di Girabrani" data-en-alt="The Girabrani home screen">
-    <div>
-      <h2>Girabrani</h2><p class="role" data-en="Author. Rust and Rune">Autore. Rust e Rune</p>
-      <p data-en="A player for the music you already own, on desktop and Android, with synced lyrics. On the web you can invite friends and vote for the next track. The demo uses fictional artists and AI-generated covers.">Un lettore per la musica che hai già, su desktop e Android, con testi sincronizzati. Sul web puoi invitare amici e votare il brano successivo. La demo usa artisti inventati e copertine generate con l’AI.</p>
-      <p class="links"><a href="https://cautious-jay-922.convex.site" data-en="Try the web player">Prova il web player</a><a href="https://github.com/cmdr-chara/Girabrani" data-en="Girabrani code">Codice di Girabrani</a></p>
-    </div>
-    <img src="images/girabrani-player.webp" width="860" height="1680" loading="lazy" alt="Un brano in riproduzione in Girabrani" data-en-alt="A track playing in Girabrani">
-  </article>
-
-  <article class="speedtest">
-    <div class="wrap">
-      <img src="images/speedtest.webp" width="1248" height="408" loading="lazy" alt="Un risultato di Speedtest-Cli nel terminale" data-en-alt="A Speedtest-Cli result in the terminal">
-      <div class="split">
-        <div><h2>Speedtest-Cli</h2><p class="role" data-en="Author. Rust">Autore. Rust</p></div>
-        <div>
-          <p data-en="Shows how your connection behaves while you use it, not only how fast it is: latency under load, jitter, bufferbloat and DNS. History stays on your computer. The image shows sample data.">Mostra come si comporta la connessione mentre la usi, non solo quanto è veloce: latenza sotto carico, jitter, bufferbloat e DNS. Lo storico resta sul tuo computer. L’immagine mostra dati di esempio.</p>
-          <p class="links"><a href="https://github.com/cmdr-chara/speedtest-cli/releases/latest" data-en="Download Speedtest-Cli">Scarica Speedtest-Cli</a><a href="https://github.com/cmdr-chara/speedtest-cli" data-en="Speedtest-Cli code">Codice di Speedtest-Cli</a></p>
-        </div>
+    </details>
+    <details name="project" data-project="deltamod">
+      <summary><b>Deltamod</b> <span data-en="mod manager for GameMaker games">mod manager per giochi GameMaker</span> <small>Rust</small></summary>
+      <div class="more">
+        <p data-en="My fork installs mods for DELTARUNE, UNDERTALE and other games. It checks the files before changing the game, and restores it if something goes wrong. Stable on Windows, experimental on Linux and macOS.">Il mio fork installa mod per DELTARUNE, UNDERTALE e altri giochi. Verifica i file prima di modificare il gioco e lo ripristina se qualcosa va storto. Stabile su Windows, sperimentale su Linux e macOS.</p>
+        <p class="links"><a href="https://github.com/cmdr-chara/deltamod-community/releases/latest" data-en="Download">Scarica</a><a href="https://github.com/cmdr-chara/deltamod-community" data-en="Code">Codice</a></p>
       </div>
-    </div>
-  </article>
-  </div>
-
-  <section class="wrap split contributions">
-    <div>
-      <h2 data-en="Open source contributions">Contributi open source</h2>
-      <p data-en="Besides Synara, I have 30 merged pull requests in other people’s projects. These are four of them.">Oltre a Synara, ho 30 pull request unite in progetti di altri. Queste sono quattro.</p>
-      <p class="links"><a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Acmdr-chara+-user%3Acmdr-chara&amp;type=pullrequests" data-en="All merged pull requests">Tutte le pull request unite</a></p>
-    </div>
-    <ul>
-      <li><a href="https://github.com/zed-industries/zed/pull/63698">Zed</a><span data-en="Helix space-w window commands">Finestre con i comandi space-w di Helix</span></li>
-      <li><a href="https://github.com/obs-rust/obs-studio/pull/277">OBS Studio Rust</a><span data-en="Connections to IPv6 hosts">Connessioni a host IPv6</span></li>
-      <li><a href="https://github.com/obliqueco/elaris/pull/737">Elaris</a><span data-en="Batched browser session restore">Ripristino delle sessioni del browser in blocco</span></li>
-      <li><a href="https://github.com/TestSprite/testsprite-cli/pull/118">TestSprite CLI</a><span data-en="Input preserved between prompts">Input conservato fra una domanda e l’altra</span></li>
-    </ul>
+    </details>
+    <details name="project" data-project="benchtale">
+      <summary><b>BenchTale</b> <span data-en="an AI has to finish UNDERTALE">un’AI deve finire UNDERTALE</span> <small>Python, C#</small></summary>
+      <div class="more">
+        <p data-en="A benchmark on the real game: it sends the state to the model and turns its answers into key presses. SWE‑2.1 reached the True Pacifist ending in 116 hours, with about 30 operator hints.">Un benchmark sul gioco vero: trasmette lo stato al modello e trasforma le sue risposte in tasti. SWE‑2.1 è arrivata al finale True Pacifist in 116 ore, con circa 30 suggerimenti dell’operatore.</p>
+        <p class="links"><a href="https://github.com/cmdr-chara/BenchTale" data-en="Code">Codice</a></p>
+      </div>
+    </details>
+    <details name="project" data-project="girabrani">
+      <summary><b>Girabrani</b> <span data-en="player for the music you already own">lettore per la musica che hai già</span> <small>Rust</small></summary>
+      <div class="more">
+        <p data-en="It runs on desktop and Android, with synced lyrics. On the web you can invite friends and vote for the next track.">Funziona su desktop e Android, con testi sincronizzati. Sul web puoi invitare amici e votare il brano successivo.</p>
+        <p class="links"><a href="https://cautious-jay-922.convex.site" data-en="Try the web player">Prova il web player</a><a href="https://github.com/cmdr-chara/Girabrani" data-en="Code">Codice</a></p>
+      </div>
+    </details>
+    <details name="project" data-project="speedtest">
+      <summary><b>Speedtest-Cli</b> <span data-en="connection test for the terminal">test della connessione da terminale</span> <small>Rust</small></summary>
+      <div class="more">
+        <p data-en="Measures speed and how your connection behaves while you use it: latency under load, jitter, bufferbloat and DNS. History stays on your computer.">Misura la velocità e come si comporta la connessione mentre la usi: latenza sotto carico, jitter, bufferbloat e DNS. Lo storico resta sul tuo computer.</p>
+        <p class="links"><a href="https://github.com/cmdr-chara/speedtest-cli/releases/latest" data-en="Download">Scarica</a><a href="https://github.com/cmdr-chara/speedtest-cli" data-en="Code">Codice</a></p>
+      </div>
+    </details>
   </section>
 
-  <section class="wrap split game">
-    <div>
-      <h2 data-en="This portfolio is also a game">Questo portfolio è anche un gioco</h2>
-      <p data-en="You explore Waterfall from UNDERTALE and find my projects in a shop. It’s an independent fan project.">Esplori Waterfall di UNDERTALE e trovi i miei progetti in uno shop. È un progetto fan indipendente.</p>
-      <p class="links"><a href="game/" data-en="Play the portfolio">Gioca al portfolio</a></p>
-    </div>
-    <a href="game/" tabindex="-1" aria-hidden="true"><img src="images/game.webp" width="1160" height="720" loading="lazy" alt=""></a>
+  <section>
+    <h2 data-en="Open source contributions">Contributi open source</h2>
+    <a class="row" href="https://github.com/zed-industries/zed/pull/63698"><b>Zed</b> <span data-en="Helix space-w window commands">finestre con i comandi space-w di Helix</span> <small>#63698</small></a>
+    <a class="row" href="https://github.com/obs-rust/obs-studio/pull/277"><b>OBS Studio Rust</b> <span data-en="connections to IPv6 hosts">connessioni a host IPv6</span> <small>#277</small></a>
+    <a class="row" href="https://github.com/obliqueco/elaris/pull/737"><b>Elaris</b> <span data-en="browser session restore">ripristino delle sessioni del browser</span> <small>#737</small></a>
+    <a class="row" href="https://github.com/TestSprite/testsprite-cli/pull/118"><b>TestSprite CLI</b> <span data-en="input kept between prompts">input conservato fra le domande</span> <small>#118</small></a>
+    <a class="row" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Acmdr-chara+-user%3Acmdr-chara&amp;type=pullrequests"><b data-en="All merged pull requests">Tutte le pull request unite</b></a>
   </section>
 
-  <section class="wrap contact">
-    <h2 data-en="Have a job or a project in mind?">Hai un lavoro o un progetto in mente?</h2>
-    <a href="mailto:chara.fifth918@passinbox.com">chara.fifth918@passinbox.com</a>
+  <section>
+    <h2 data-en="Contact">Contatti</h2>
+    <p class="contact"><a href="mailto:chara.fifth918@passinbox.com">chara.fifth918@passinbox.com</a><a href="https://github.com/cmdr-chara">GitHub</a></p>
   </section>
+
+  <p id="lang"><button type="button" data-lang="it" lang="it">Italiano</button><button type="button" data-lang="en" lang="en">English</button></p>
 </main>
-<footer class="wrap" data-en="UNDERTALE and DELTARUNE belong to Toby Fox and their respective authors.">UNDERTALE e DELTARUNE sono di Toby Fox e dei rispettivi autori.</footer>
-<script src="language.js"></script>
+
+<div id="heart" aria-hidden="true"><img src="heart.svg" width="16" height="14" alt=""></div>
+
+<aside id="stage" aria-hidden="true">
+  <figure data-preview="synara"><div class="window"><img src="images/synara.webp" width="2000" height="1278" loading="lazy" alt=""></div></figure>
+  <figure data-preview="deltamod"><video src="images/deltamod.mp4" poster="images/deltamod.webp" width="960" height="600" preload="none" muted loop playsinline></video><figcaption data-en="Demo mods">Mod dimostrative</figcaption></figure>
+  <figure data-preview="benchtale"><canvas width="280" height="240"></canvas><figcaption data-en="Animated reconstruction. UNDERTALE is by Toby Fox">Ricostruzione animata. UNDERTALE è di Toby Fox</figcaption></figure>
+  <figure data-preview="girabrani"><div class="phones"><img src="images/girabrani-home.webp" width="520" height="1016" loading="lazy" alt=""><div><img src="images/girabrani-player.webp" width="520" height="1016" loading="lazy" alt=""><img src="images/girabrani-lyrics.webp" width="520" height="1016" loading="lazy" alt=""></div></div><figcaption data-en="Fictional artists, AI-generated covers">Artisti inventati, copertine generate con l’AI</figcaption></figure>
+  <figure data-preview="speedtest"><video src="images/speedtest.mp4" poster="images/speedtest.webp" width="1128" height="720" preload="none" muted loop playsinline></video><figcaption data-en="Sample data">Dati di esempio</figcaption></figure>
+</aside>
+<script src="site.js"></script>
 </body>
 </html>
