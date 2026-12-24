@@ -359,7 +359,7 @@ export const strings={
 export function detectLanguage(stored,navigatorLanguages=[]){
  if(LANGUAGES.includes(stored))return stored;
  for(const l of navigatorLanguages){const code=String(l).slice(0,2).toLowerCase();if(LANGUAGES.includes(code))return code;}
- return 'it';
+ return 'en';
 }
 let current='it';
 export function language(){return current;}

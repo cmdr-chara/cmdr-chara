@@ -16,7 +16,7 @@
   };
   for(const b of document.querySelectorAll('[data-lang]'))b.onclick=()=>{storage(s=>s.setItem(KEY,b.dataset.lang));show(b.dataset.lang);};
   const candidates=[new URLSearchParams(location.search).get('lang'),storage(s=>s.getItem(KEY)),...navigator.languages.map(l=>l.slice(0,2).toLowerCase())];
-  show(candidates.find(l=>LANGUAGES.includes(l))??'it');
+  show(candidates.find(l=>LANGUAGES.includes(l))??'en');
 }
 
 // Writes the introduction letter by letter, like the game's dialogue, then puts the plain text back.
