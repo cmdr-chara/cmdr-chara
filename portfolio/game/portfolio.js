@@ -1,4 +1,3 @@
-// `role`, `page`, `images` e `links` compaiono solo in projects/.
 // Contenuti del portfolio, in italiano e in inglese. Modifica questo file per
 // personalizzare testi e link: le due lingue devono dire le stesse cose.
 // `summary` compare nel riquadro dello shop: massimo 4 righe da 13 caratteri.
@@ -9,7 +8,6 @@ export const profile = {
   name: 'Chara',
   handle: 'cmdr-chara',
   github: 'https://github.com/cmdr-chara',
-  email: 'chara.fifth918@passinbox.com',
   // Personaggio giocabile. 'frisk': sprite originali del gioco, ombrello
   // compreso. 'chara': sprite della community (RynoTheGameGuy) e pose con
   // l'ombrello di tools/build-chara-umbrella.py, tenuti come riserva.
@@ -48,13 +46,6 @@ export const profile = {
     {
       name: 'Synara',
       url: 'https://github.com/Emanuele-web04/synara',
-      images: [{file: 'synara.webp', width: 2000, height: 1278}],
-      links: [{it: 'Porting in Rust', en: 'Rust port', url: 'https://github.com/cmdr-chara/Rust-Synara'}],
-      role: {it: 'Core maintainer. TypeScript e Rust', en: 'Core maintainer. TypeScript and Rust'},
-      page: {
-        it: 'Un workspace desktop per agenti di programmazione. Ho 164 pull request unite nel progetto e lavoro al porting in Rust. Fra le correzioni: salvataggi concorrenti delle credenziali e ripresa dopo gli errori di connessione.',
-        en: 'A desktop workspace for coding agents. I have 164 merged pull requests in the project and work on its Rust port. My fixes include concurrent credential saves and recovery from connection errors.',
-      },
       description: {
         it: 'I miei contributi a Synara: correzioni e verifiche per il workspace desktop di agenti di programmazione.',
         en: 'My contributions to Synara: fixes and verification for the desktop workspace for coding agents.',
@@ -84,13 +75,6 @@ export const profile = {
     {
       name: 'Deltamod',
       url: 'https://github.com/cmdr-chara/deltamod-community',
-      images: [{file: 'deltamod.webp', width: 960, height: 600}],
-      links: [{it: 'Scarica', en: 'Download', url: 'https://github.com/cmdr-chara/deltamod-community/releases/latest'}],
-      role: {it: 'Autore del fork. Rust, Tauri e JavaScript', en: 'Fork author. Rust, Tauri and JavaScript'},
-      page: {
-        it: 'Installa e organizza mod per DELTARUNE, UNDERTALE e altri giochi GameMaker. Prepara e verifica i file prima di modificare il gioco, con un ripristino se qualcosa va storto. Stabile su Windows, sperimentale su Linux e macOS.',
-        en: 'Installs and organizes mods for DELTARUNE, UNDERTALE and other GameMaker games. It stages and checks files before changing the game, with recovery if something goes wrong. Stable on Windows, experimental on Linux and macOS.',
-      },
       description: {
         it: 'Mod manager per giochi GameMaker come DELTARUNE e UNDERTALE, mantenuto dalla community.',
         en: 'A community mod manager for supported GameMaker games, including DELTARUNE and UNDERTALE.',
@@ -122,13 +106,6 @@ export const profile = {
     {
       name: 'BenchTale',
       url: 'https://github.com/cmdr-chara/BenchTale',
-      images: [{file: 'benchtale.webp', width: 280, height: 240}],
-      links: [],
-      role: {it: 'Autore. Python e C#', en: 'Author. Python and C#'},
-      page: {
-        it: 'Un benchmark in cui un modello AI deve finire UNDERTALE giocando alla versione reale. Un ponte dentro il gioco trasmette lo stato e riceve i tasti. SWE‑2.1 ha completato il finale True Pacifist in 116 ore, con circa 30 suggerimenti dell’operatore.',
-        en: 'A benchmark where an AI model has to finish UNDERTALE by playing the real game. A bridge inside the game sends its state and receives key presses. SWE‑2.1 reached the True Pacifist ending in 116 hours, with about 30 operator hints.',
-      },
       description: {
         it: 'Benchmark: un modello AI deve finire UNDERTALE giocando alla versione reale.',
         en: 'A benchmark: an AI model has to finish UNDERTALE by playing the real game.',
@@ -156,13 +133,6 @@ export const profile = {
     {
       name: 'Girabrani',
       url: 'https://github.com/cmdr-chara/Girabrani',
-      images: [{file: 'girabrani-home.webp', width: 860, height: 1680}, {file: 'girabrani-player.webp', width: 860, height: 1680}],
-      links: [{it: 'Prova il web player', en: 'Try the web player', url: 'https://cautious-jay-922.convex.site'}],
-      role: {it: 'Autore. Rust e Rune', en: 'Author. Rust and Rune'},
-      page: {
-        it: 'Un lettore per la musica che hai già, su desktop e Android, con testi sincronizzati e tre stili grafici. Nel web player puoi invitare amici e votare il brano successivo. La demo usa artisti inventati e copertine generate con l’AI.',
-        en: 'A player for music you already own, on desktop and Android, with synced lyrics and three visual styles. In the web player you can invite friends and vote for the next track. The demo uses fictional artists and AI-generated covers.',
-      },
       description: {
         it: 'Lettore musicale locale in Rust, con testi sincronizzati e tre stili grafici.',
         en: 'A local music player in Rust, with synced lyrics and three visual styles.',
@@ -188,13 +158,6 @@ export const profile = {
     {
       name: 'Speedtest-Cli',
       url: 'https://github.com/cmdr-chara/speedtest-cli',
-      images: [{file: 'speedtest.webp', width: 1248, height: 408}],
-      links: [{it: 'Scarica', en: 'Download', url: 'https://github.com/cmdr-chara/speedtest-cli/releases/latest'}],
-      role: {it: 'Autore. Rust', en: 'Author. Rust'},
-      page: {
-        it: 'Misura velocità, latenza sotto carico, jitter, bufferbloat e DNS dal terminale. Tiene lo storico sul computer ed esporta JSON, CSV e JSONL per gli script. L’immagine mostra dati di esempio.',
-        en: 'Measures speed, latency under load, jitter, bufferbloat and DNS from the terminal. It keeps history on your computer and exports JSON, CSV and JSONL for scripts. The image shows sample data.',
-      },
       description: {
         it: 'Laboratorio di rete da terminale in Rust: misura la connessione che usi davvero.',
         en: 'A terminal network lab in Rust: it measures the connection you actually use.',

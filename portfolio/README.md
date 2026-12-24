@@ -1,10 +1,14 @@
-# Chara · Waterfall
+# Portfolio
 
-A small playable portfolio with Frisk exploring Waterfall and Chara presenting projects in a shop. English and Italian are available throughout the game. You can switch language while reading a conversation.
+The home page presents five projects, open source contributions and contacts, in English and Italian. The playable version lives in `game/`: Frisk explores Waterfall and Chara presents the same projects in a shop.
 
-[Open the portfolio](https://cmdr-chara.github.io/cmdr-chara/) · [Read the profile](https://github.com/cmdr-chara)
+[Open the portfolio](https://cmdr-chara.github.io/cmdr-chara/) · [Play the game](https://cmdr-chara.github.io/cmdr-chara/game/) · [Read the profile](https://github.com/cmdr-chara)
 
-## Controls
+- `index.html`: home page text. Italian is in the page, English in `data-en`.
+- `game/portfolio.js`: the shop's projects and stories.
+- `projects/`: redirects old links to the home page.
+
+## Game controls
 
 - Arrow keys or WASD: move.
 - Z or Enter: interact and advance completed text.
@@ -12,7 +16,7 @@ A small playable portfolio with Frisk exploring Waterfall and Chara presenting p
 - C: inventory and stats. L or IT / EN: language.
 - M: audio. F: fullscreen. Phones have touch controls.
 
-The shop's Projects menu opens project stories and repository links. Talk includes the presentation, tools, contact link and conversations about the shop. The profile README also lists projects and contributions directly, so playing is optional.
+The shop's Projects menu opens project stories and repository links. Talk includes the presentation, tools, contact link and conversations about the shop.
 
 ## Run locally
 
@@ -28,4 +32,4 @@ Open http://localhost:8000. The site is static and needs no installation or buil
 
 Gameplay progress, language and audio preferences are stored in the visitor's browser. The portfolio has no contact form, analytics script or application backend. External project and credit links open their respective sites.
 
-This is an independent fan portfolio. Original game assets, the shop illustration and music belong to their respective authors; see [credits](CREDITS.md). This directory contains only the standalone overworld and its required media.
+This is an independent fan portfolio. Original game assets, the shop illustration and music belong to their respective authors; see [credits](game/CREDITS.md). The home page uses Instrument Sans under the [SIL Open Font License](OFL.txt).
