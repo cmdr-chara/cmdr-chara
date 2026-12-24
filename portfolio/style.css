@@ -70,6 +70,7 @@ canvas{image-rendering:pixelated}
 #heart canvas{width:100%;height:100%}
 
 @media(min-width:1000px){
+  .who{max-width:min(640px,47vw)}
   #projects{position:relative;display:flex;flex-direction:column;justify-content:end;min-height:max(520px,calc(100svh - 145px));padding:24px var(--pad) 28px}
   #projects button{font-size:min(9.4vw,15.2svh)}
   #projects article{display:flex;align-items:baseline;gap:28px}
@@ -81,10 +82,13 @@ canvas{image-rendering:pixelated}
   @keyframes rise{from{opacity:0;translate:0 16px}}
   .media{position:absolute;top:0;right:0;height:100svh;overflow:hidden}
   .media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--fill),transparent 46%),linear-gradient(0deg,var(--fill),transparent 16%),linear-gradient(var(--fill),transparent 15%)}
-  [data-world=synara] .media{left:46vw;top:150px;height:calc(100svh - 150px)}
-  [data-world=synara] img{width:86vw;max-width:none}
-  [data-world=deltamod] .media{left:48vw;top:120px;height:calc(100svh - 120px)}
-  [data-world=deltamod] video{height:100%;object-fit:cover;object-position:0 0}
+  /* App windows stay whole and sharp: right of the names, above the text. */
+  [data-world=synara],[data-world=deltamod]{--name:min(9.4vw,15.2svh)}
+  [data-world=synara] .media,[data-world=deltamod] .media{top:100px;right:var(--pad);width:min(100vw - 2*var(--pad) - 5.1*var(--name) - 28px,(100svh - 400px)*1.6);height:auto;aspect-ratio:1.6;border-radius:10px;box-shadow:0 0 0 1px #8886,0 18px 50px #0003}
+  [data-world=synara] .media::after,[data-world=deltamod] .media::after{content:none}
+  [data-world=synara] img{width:168%;max-width:none;margin:-.5% 0 0 -.5%}
+  [data-world=deltamod] video{height:100%;object-fit:cover}
+  .js [data-project=synara].on .more,.js [data-project=deltamod].on .more{width:min(400px,36.5vw);padding:0}
   [data-world=benchtale] canvas{height:100%;width:auto}
   [data-world=girabrani] .media{left:24vw}
   [data-world=girabrani] img{height:100%;object-fit:cover}
