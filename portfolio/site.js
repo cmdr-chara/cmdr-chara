@@ -101,8 +101,9 @@ function followScroll(marker, reduced) {
     const ease = progress * progress * (3 - 2 * progress);
     const scale = 1 + (endSize / size - 1) * (1 - (1 - progress) ** 3);
     const fade = Math.min(1, (1 - progress) * 6);
+    // Cross the caption near the middle, then curve left towards the project.
     art.style.setProperty('--travel',
-      `translate(${dx * ease}px, ${dy * ease}px) scale(${scale}) rotate(${ease * 15}deg)`);
+      `translate(${dx * ease ** 3}px, ${dy * ease}px) scale(${scale}) rotate(${ease * 15}deg)`);
     art.style.opacity = fade;
     marker.style.opacity = 1 - fade;
   }

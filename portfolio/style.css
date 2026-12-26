@@ -320,6 +320,15 @@ footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wr
   .game { width: 32% }
   .role { font-size: 1.25rem }
 }
+@media (max-width: 680px) and (max-height: 739px) {
+  .cover {
+    --cover-height: max(100svh, 568px);
+    --bar: max(56px, 9svh);
+    --art-size: min(76vw, var(--cover-height) * .65 - 186px);
+  }
+  .caption { padding-block: 12px }
+  .mail { margin-top: 12px }
+}
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
   .js .on .more { animation: reveal .5s cubic-bezier(.16,.85,.25,1) }
