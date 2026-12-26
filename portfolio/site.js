@@ -161,14 +161,7 @@ function typeBio(root) {
     }
     moveMarker((current ?? projects[0]).querySelector('.title'));
     if (!current) return;
-    const media = current.querySelector('.media');
-    visible.observe(media);
-    if (!reduced.matches) {
-      media.animate(
-        [{ opacity: .35, transform: 'scale(.98)' }, { opacity: 1, transform: 'scale(1)' }],
-        { duration: 260, easing: 'ease-out' }
-      );
-    }
+    visible.observe(current.querySelector('.media'));
   }
 
   // Let the pointer cross other rows on its way to a link in the preview.

@@ -6,7 +6,7 @@ The home page presents five projects, open source contributions and contacts, in
 
 - `index.html`: home page text. Italian is in the page, English in `data-en`.
 - `site.js`: language switch, project selection and media previews.
-- `heart.js`: the WebGL heart that marks the chosen project.
+- `heart.js`: the project cursor and pointer-driven lighting on the chrome heart. The RGB channels of `images/heart-reflection.webp` encode reflection vectors. Touch devices and reduced motion use the still render.
 - `game/portfolio.js`: the shop's projects and stories.
 - `projects/`: redirects old links to the home page.
 

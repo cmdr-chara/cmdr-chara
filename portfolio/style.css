@@ -57,7 +57,7 @@ a svg { fill: none; stroke: currentColor; stroke-width: 1.8 }
 header, nav, #lang, nav a, .who { display: flex; align-items: center }
 header { justify-content: space-between; align-items: start; gap: 24px; padding-block: 28px 0 }
 .who { flex-wrap: wrap; align-items: baseline; gap: 8px 16px; max-width: 56ch }
-h1 { font: 700 clamp(36px, 3.25vw, 64px)/1 var(--display); letter-spacing: -.055em }
+h1 { font: 400 clamp(48px, 4.4vw, 88px)/.78 Determination, monospace; margin-left: -.06em }
 .role { font-weight: 600; letter-spacing: -.02em }
 .bio { flex-basis: 100%; text-wrap: pretty }
 .untyped { visibility: hidden }
@@ -71,13 +71,41 @@ nav a { min-height: 44px; gap: 6px; text-decoration: none }
 
 #projects { position: relative; padding-block: 36px 64px }
 #projects-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-.art { position: absolute; pointer-events: none; transition: opacity .24s, scale .4s }
-.art img { width: 100%; filter: drop-shadow(8px 18px 14px #66001442) }
-[data-theme] .art { opacity: 0; scale: .8 }
-.cube { position: absolute; aspect-ratio: 1; background: url(images/cube.webp) center/contain }
-.cube:first-of-type { left: 14%; top: -3%; width: 8%; rotate: -32deg }
-.cube:nth-of-type(2) { right: 0; top: 62%; width: 11% }
-.cube:last-of-type { left: 3%; top: 72%; width: 6%; rotate: 38deg }
+.art {
+  --x: 0;
+  --y: 0;
+  position: absolute;
+  pointer-events: none;
+  transition: opacity .3s, scale .65s cubic-bezier(.18,1,.3,1), rotate .65s;
+}
+.art img, .art canvas { width: 100% }
+.art canvas { position: absolute; inset: 0; display: none }
+.art::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 30%;
+  width: 50%;
+  height: 7%;
+  background: radial-gradient(ellipse, #63021869, transparent 70%);
+}
+[data-theme] .art { opacity: 0; scale: .48; rotate: 16deg; transition-duration: .22s, .4s, .4s }
+.cube {
+  position: absolute;
+  aspect-ratio: 1;
+  background: url(images/cube.webp) center/contain;
+  translate: calc(var(--x) * var(--drift)) calc(var(--y) * var(--drift));
+}
+.cube:first-of-type { left: 16%; top: 0; width: 8%; rotate: -32deg; --drift: -18% }
+.cube:nth-of-type(2) { right: 2%; top: 60%; width: 12%; --drift: 28% }
+.cube:last-of-type { left: 6%; top: 68%; width: 6%; rotate: 38deg; --drift: 42% }
+@media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .art canvas {
+    display: block;
+    transform: perspective(900px) rotateY(calc(var(--x) * 9deg)) rotateX(calc(var(--y) * -8deg));
+  }
+  .art canvas + img { visibility: hidden }
+}
 
 h2 { font: 625 clamp(42px, 4.5vw, 72px)/1.08 var(--display); letter-spacing: -.055em }
 h3 { font: inherit }
@@ -89,7 +117,7 @@ h3 button { position: relative; scroll-margin-top: 12px }
   letter-spacing: -.055em;
   transition: padding-left .32s cubic-bezier(.2,.9,.2,1);
 }
-.tag { display: block; text-wrap: balance; line-height: 1.18 }
+.tag { display: block; text-wrap: balance; line-height: 1.18; letter-spacing: -.015em }
 .tag::first-letter { text-transform: uppercase }
 [data-project=benchtale].on .title { font-family: Determination, monospace; font-weight: 400 }
 .title:has(#heart) { padding-left: .86em }
@@ -128,9 +156,13 @@ html:not(.js) h3 button { cursor: auto }
 .row:first-child { padding-top: 0 }
 .row b { font-size: 1.5rem; letter-spacing: -.035em; font-weight: 600 }
 .row span { color: var(--muted) }
+.row::after { content: "↗"; margin-left: auto; font-size: 1.25rem; transition: translate .24s }
+.row:hover { text-decoration: none }
+.row:is(:hover, :focus-visible) b { text-decoration: underline; text-decoration-thickness: 2px }
+.row:is(:hover, :focus-visible)::after { translate: 3px -3px }
 .all { margin-top: 16px }
 .contact p { margin-top: 16px; font-size: 1.125rem }
-.contact a { display: inline-block; font: 575 min(5.4vw, 84px)/1.15 var(--display); letter-spacing: -.04em; margin-top: 12px; text-decoration: none }
+.contact a { display: inline-block; font: 575 min(6.4vw, 138px)/1.15 var(--display); letter-spacing: -.05em; margin-top: 12px; text-decoration: none }
 .contact a:hover { text-decoration: underline; text-decoration-thickness: 3px }
 footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wrap: pretty }
 
@@ -155,7 +187,10 @@ footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wr
   .tag { max-width: min(16vw, 360px); flex: none; margin-bottom: calc(var(--size) * .11) }
   [data-theme] .tag { display: none }
   .js .more { grid-area: 1 / 2 / span 5; align-self: center; padding: 0; max-width: none }
-  .art { width: min(41vw, 68svh, 890px); top: 42%; right: 0; translate: 0 -50% }
+  .art { width: min(43vw, 70svh, 930px); top: 43%; right: -.8%; translate: 0 -50% }
+  .open-source h2, .contact h2 { font-size: min(6vw, 130px) }
+  .row { padding-block: 24px }
+  .row b { font-size: clamp(1.5rem, 2.5vw, 3.5rem) }
 }
 @media (max-width: 899px) {
   header { flex-direction: column-reverse; gap: 18px; padding-top: 8px; position: relative }
@@ -180,13 +215,14 @@ footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wr
   .open-source, .contact { padding-block: 36px 64px }
   .open-source { display: block }
   .open-source p { max-width: none; margin-bottom: 32px }
-  .row { flex-direction: column; gap: 4px }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px }
+  .row::after { grid-area: 1 / 2 }
 }
 @media (max-width: 440px) {
   nav { gap: 12px }
   .github svg { display: none }
   .who { padding-right: 0 }
-  .who::after { width: 78px; top: -6px }
+  .who::after { width: 86px; top: -6px }
   h1, .role { max-width: calc(100% - 84px) }
   .role { flex-basis: 100% }
   #projects { padding-top: 20px }
@@ -205,6 +241,19 @@ footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wr
 @media (max-width: 360px) {
   nav { gap: 8px }
   .game svg { display: none }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js h3 { animation: enter .6s cubic-bezier(.18,.8,.2,1) backwards }
+  article:nth-of-type(2) h3 { animation-delay: 45ms }
+  article:nth-of-type(3) h3 { animation-delay: 90ms }
+  article:nth-of-type(4) h3 { animation-delay: 135ms }
+  article:nth-of-type(5) h3 { animation-delay: 180ms }
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(35px); clip-path: inset(0 -20% 100% 0) }
+    to { opacity: 1; transform: none; clip-path: inset(0 -20% -12% 0) }
+  }
+  .js .on .more { animation: reveal .5s cubic-bezier(.16,.85,.25,1) }
+  @keyframes reveal { from { opacity: 0; transform: translateY(20px) } }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important }
