@@ -99,6 +99,9 @@
         if (current !== project) choose(project);
         return;
       }
+      // Safari can leave focus on the document after a tap. Keep Escape
+      // and subsequent keyboard navigation tied to the opened project.
+      button.focus({ preventScroll: true });
       // Hold the tapped heading in place when a preceding panel closes.
       const top = button.getBoundingClientRect().top;
       choose(current === project ? null : project);
@@ -108,7 +111,9 @@
   }
 
   addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !current || !current.contains(document.activeElement)) return;
+    if (event.key !== 'Escape' || !current) return;
+    const focusInProject = current.contains(document.activeElement);
+    if (!focusInProject && (wide.matches || document.activeElement !== document.body)) return;
     const button = current.querySelector('button');
     if (!wide.matches) choose(null);
     button.focus();
