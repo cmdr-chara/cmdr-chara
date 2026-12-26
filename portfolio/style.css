@@ -10,133 +10,98 @@
   font-display: swap;
   src: url(bricolage-grotesque.woff2) format("woff2");
 }
+@font-face {
+  font-family: Determination;
+  src: url(game/game-assets/determination.ttf) format("truetype");
+  font-display: swap;
+}
 :root {
-  --paper: #faf9f6;
-  --ink: #181816;
-  --muted: #5f5d59;
-  --accent: #ce1027;
-  --edge: #dcdad5;
-  --gutter: clamp(24px, 6vw, 108px);
+  --page: #d90d26;
+  --ink: white;
+  --muted: color-mix(in srgb, var(--ink) 86%, var(--page));
+  --edge: color-mix(in srgb, var(--ink) 32%, var(--page));
+  --gutter: clamp(20px, 3.4vw, 72px);
   --display: "Bricolage Grotesque", "Instrument Sans", sans-serif;
-  background: var(--paper);
+  background: var(--page);
   color: var(--ink);
-  font: 400 100%/1.5 "Instrument Sans", system-ui, sans-serif;
+  font: 400 100%/1.4 "Instrument Sans", system-ui, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
+[data-theme=synara] { --page: #f3f3f1; --ink: #141414 }
+[data-theme=deltamod] { --page: #17100a }
+[data-theme=benchtale] { --page: #2b0c33 }
+[data-theme=girabrani] { --page: #04123f }
+[data-theme=speedtest] { --page: #101720 }
 * { box-sizing: border-box }
 body, h1, h2, h3, p { margin: 0 }
+body { isolation: isolate; overflow-wrap: anywhere }
+#world {
+  position: fixed;
+  width: 16px;
+  height: 14px;
+  transform: scale(0);
+  transform-origin: 8px 6px;
+  z-index: -1;
+  pointer-events: none;
+}
 a, button { color: inherit; font: inherit }
 a { text-underline-offset: .2em; text-decoration-thickness: 1px }
-a:hover { color: var(--accent) }
+a:hover { text-decoration: underline; text-decoration-thickness: 2px }
 button { padding: 0; border: 0; background: none; text-align: left; cursor: pointer }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
 img, canvas, video { display: block; max-width: 100%; height: auto }
 a svg { fill: none; stroke: currentColor; stroke-width: 1.8 }
-.wrap { width: min(100% - 2 * var(--gutter), 1344px); margin-inline: auto }
+.wrap { width: min(100% - 2 * var(--gutter), 2048px); margin-inline: auto }
 
-header, nav, #lang, header a, .actions, .actions a {
-  display: flex;
-  align-items: center;
-}
-header { justify-content: space-between; padding-block: 28px; font-weight: 550 }
-header a, .actions a { min-height: 44px; gap: 10px; text-decoration: none }
-.brand { font: 700 1.375rem/1 var(--display); letter-spacing: -.04em }
-nav { gap: clamp(20px, 2.5vw, 40px); flex-wrap: wrap; justify-content: flex-end }
-.github { gap: 6px }
-.game { border: 1px solid var(--ink); padding: 0 18px; border-radius: 24px }
+header, nav, #lang, nav a, .who { display: flex; align-items: center }
+header { justify-content: space-between; align-items: start; gap: 24px; padding-block: 28px 0 }
+.who { flex-wrap: wrap; align-items: baseline; gap: 8px 16px; max-width: 56ch }
+h1 { font: 700 clamp(36px, 3.25vw, 64px)/1 var(--display); letter-spacing: -.055em }
+.role { font-weight: 600; letter-spacing: -.02em }
+.bio { flex-basis: 100%; text-wrap: pretty }
+.untyped { visibility: hidden }
+nav { gap: clamp(16px, 2.2vw, 44px); flex-wrap: wrap; font-weight: 550 }
+nav a { min-height: 44px; gap: 6px; text-decoration: none }
 .game svg { stroke-width: 2 }
-.game:hover { background: var(--ink); color: var(--paper) }
-#lang { margin-right: -10px }
+#lang { margin-inline-end: -10px }
 #lang button { min-width: 44px; min-height: 44px; text-align: center; color: var(--muted) }
-#lang button + button { position: relative }
-#lang button + button::before {
-  content: "/";
-  position: absolute;
-  left: 0;
-  translate: -50%;
-  color: #99968f;
-  font-weight: 400;
-}
-#lang [aria-pressed=true] { font-weight: 750; color: var(--ink) }
-#lang button:hover { color: var(--accent) }
+#lang [aria-pressed=true] { font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: .24em }
+#lang button:hover { text-decoration: underline; text-underline-offset: .24em }
 
-.intro {
-  display: grid;
-  grid-template-columns: 52% 48%;
-  align-items: center;
-  padding-block: clamp(32px, 3vw, 56px) clamp(64px, 6vw, 104px);
-}
-h1 {
-  margin-left: -.04em;
-  font: 650 min(14.5vw, 222px)/.94 var(--display);
-  letter-spacing: -.052em;
-}
-.role {
-  font: 550 clamp(32px, 3.4vw, 52px)/1.1 var(--display);
-  letter-spacing: -.04em;
-  margin: 12px 0 20px;
-}
-.bio { max-width: 38ch; color: #4e4c49; font-size: clamp(18px, 1.5vw, 23px); text-wrap: pretty }
-.bio a { color: var(--ink); font-weight: 600 }
-.bio a:hover { color: var(--accent) }
-.actions { flex-wrap: wrap; gap: 12px 32px; margin-top: 32px; font-size: 1.0625rem; font-weight: 600 }
-.actions .primary {
-  gap: 20px;
-  padding: 0 24px;
-  min-height: 54px;
-  border-radius: 32px;
-  background: var(--ink);
-  color: white;
-}
-.actions .primary:hover { background: var(--accent) }
-.art { position: relative; isolation: isolate }
-.art::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -8% -10%;
-  background: radial-gradient(circle, #25211940 1px, transparent 1.2px) center / 18px 18px;
-  mask-image: radial-gradient(ellipse, black 31%, transparent 71%);
-}
-.art::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 26%;
-  width: 56%;
-  height: 8%;
-  background: radial-gradient(ellipse, #58061038, transparent 68%);
-  filter: blur(6px);
-}
-.art img { width: 86%; margin: 0 auto 4% }
+#projects { position: relative; padding-block: 36px 64px }
+#projects-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.art { position: absolute; pointer-events: none; transition: opacity .24s, scale .4s }
+.art img { width: 100%; filter: drop-shadow(8px 18px 14px #66001442) }
+[data-theme] .art { opacity: 0; scale: .8 }
 .cube { position: absolute; aspect-ratio: 1; background: url(images/cube.webp) center/contain }
-.cube:first-of-type { left: 16%; top: 0; width: 7%; rotate: -32deg }
+.cube:first-of-type { left: 14%; top: -3%; width: 8%; rotate: -32deg }
 .cube:nth-of-type(2) { right: 0; top: 62%; width: 11% }
-.cube:last-of-type { left: 3%; top: 69%; width: 5%; rotate: 38deg }
+.cube:last-of-type { left: 3%; top: 72%; width: 6%; rotate: 38deg }
 
-#projects, .open-source, .contact { border-top: 1px solid var(--edge); padding-block: 48px 96px }
 h2 { font: 625 clamp(42px, 4.5vw, 72px)/1.08 var(--display); letter-spacing: -.055em }
-#projects h2 { margin-bottom: 36px }
 h3 { font: inherit }
-h3 button { width: 100%; position: relative; min-height: 80px; padding-block: 12px }
+h3 button { position: relative; scroll-margin-top: 12px }
 .title {
   position: relative;
   display: block;
-  font: 575 clamp(32px, 3.3vw, 52px)/1.12 var(--display);
-  letter-spacing: -.04em;
+  font: 600 min(12.4vw, 100px)/1 "Instrument Sans", sans-serif;
+  letter-spacing: -.055em;
+  transition: padding-left .32s cubic-bezier(.2,.9,.2,1);
 }
-.tag { display: block; margin-top: 5px; color: var(--muted) }
+.tag { display: block; text-wrap: balance; line-height: 1.18 }
 .tag::first-letter { text-transform: uppercase }
-.on .title { color: var(--accent); padding-left: 1.05em }
+[data-project=benchtale].on .title { font-family: Determination, monospace; font-weight: 400 }
+.title:has(#heart) { padding-left: .86em }
 #heart {
   position: absolute;
   left: 0;
   top: 0;
-  width: 1em;
-  height: 1.12em;
+  width: .86em;
+  height: 1em;
   background: url(heart.svg) left center / 74% auto no-repeat;
   pointer-events: none;
 }
+:root:not([data-theme]) #heart { filter: brightness(0) invert(1) }
 #heart canvas { width: 100%; height: 100% }
 #heart.ready { background: none }
 .more { max-width: 720px; padding-bottom: 28px; font-size: 1.125rem }
@@ -144,7 +109,7 @@ h3 button { width: 100%; position: relative; min-height: 80px; padding-block: 12
 .links { display: flex; gap: 0 20px; align-items: baseline; flex-wrap: wrap; margin-top: 10px }
 .links small { margin-left: auto; color: var(--muted); font-size: 1rem }
 .links a, .all { display: inline-block; padding: 10px 0; font-weight: 600 }
-.media { overflow: hidden; position: relative; aspect-ratio: 1.6; border-radius: 14px }
+.media { overflow: hidden; position: relative; aspect-ratio: 1.6; border-radius: 6px }
 .media > :first-child { width: 100%; height: 100%; object-fit: contain }
 [data-project=benchtale] .media { background: #28182e }
 .media canvas { image-rendering: pixelated }
@@ -154,6 +119,7 @@ html:not(.js) #heart, html:not(.js) #lang { display: none }
 html:not(.js) h3 button { cursor: auto }
 .js article:not(.on) .more { visibility: hidden }
 
+.open-source, .contact { padding-block: 64px 96px; border-top: 1px solid var(--edge) }
 .open-source { display: grid; grid-template: auto 1fr / 44% 1fr; align-items: start }
 .open-source p { font-size: 1.25rem; max-width: 28ch; color: var(--muted); margin-top: 16px }
 .open-source div { grid-area: 1 / 2 / 3; align-self: start }
@@ -163,72 +129,80 @@ html:not(.js) h3 button { cursor: auto }
 .row span { color: var(--muted) }
 .all { margin-top: 16px }
 .contact p { margin-top: 16px; font-size: 1.125rem }
-.contact a { color: var(--accent); display: inline-block; font: 575 min(5.4vw, 84px)/1.15 var(--display); letter-spacing: -.04em; margin-top: 12px; text-decoration: none }
+.contact a { display: inline-block; font: 575 min(5.4vw, 84px)/1.15 var(--display); letter-spacing: -.04em; margin-top: 12px; text-decoration: none }
 .contact a:hover { text-decoration: underline; text-decoration-thickness: 3px }
 footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wrap: pretty }
 
 @media (min-width: 900px) {
-  /* The previews share a grid area so switching between them never moves a button. */
-  .js #projects { display: grid; grid-template-columns: 44% 56%; grid-template-rows: auto repeat(5, 1fr) }
-  .js #projects h2 { grid-column: 1 / -1 }
+  body { font-size: clamp(1rem, 1.25vw, 1.375rem) }
+  nav { justify-content: end }
+  .who { max-width: min(56ch, 50%) }
+  #projects {
+    --size: min(8.15vw, 15svh, 178px);
+    padding-block: 32px;
+  }
+  .js #projects {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    grid-template-rows: repeat(5, minmax(var(--size), 1fr));
+    min-height: calc(100svh - 152px);
+  }
   .js article { display: contents }
-  .js h3 { grid-column: 1; border-bottom: 1px solid var(--edge); margin-right: 12% }
-  .js h3 button { height: 100% }
-  .js article:last-of-type h3 { border-bottom: 0 }
-  .js .more { grid-area: 2 / 2 / span 5; max-width: none; padding: 0 }
+  .js h3 { grid-column: 1; align-self: center; min-width: 0 }
+  h3 button { display: flex; gap: 1.6vw; align-items: end }
+  .title { font-size: var(--size); flex: none }
+  .tag { width: min(16vw, 360px); flex: none; margin-bottom: calc(var(--size) * .11) }
+  [data-project=speedtest] .tag { width: min(14vw, 300px) }
+  [data-theme] .tag { display: none }
+  .js .more { grid-area: 1 / 2 / span 5; align-self: center; padding: 0; max-width: none }
+  .art { width: min(41vw, 68svh, 890px); top: 42%; right: 0; translate: 0 -50% }
 }
 @media (max-width: 899px) {
-  #projects, .open-source, .contact { padding-block: 36px 64px }
-  #projects h2 { margin-bottom: 16px }
-  article + article { border-top: 1px solid var(--edge) }
-  .js h3 button { padding: 18px 32px 18px 0; scroll-margin-top: 8px }
-  .js h3 button::after { content: "+"; position: absolute; right: 4px; top: 18px; font: 400 28px/36px var(--display) }
-  .js .on h3 button::after { content: "−" }
+  header { flex-direction: column-reverse; gap: 18px; padding-top: 8px; position: relative }
+  nav { align-self: stretch }
+  #lang { margin-left: auto }
+  .who { position: relative; width: 100%; gap: 4px 12px; max-width: none; padding-right: 30% }
+  .who::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(28%, 148px);
+    aspect-ratio: 1;
+    background: url(images/heart.webp) center/contain no-repeat;
+  }
+  .bio { margin-top: 6px }
+  .art { display: none }
+  h3 button { padding-block: 10px; width: 100% }
+  .tag { margin-top: 6px }
   .js article:not(.on) .more { display: none }
+  .js .more { padding-top: 12px }
+  .open-source, .contact { padding-block: 36px 64px }
   .open-source { display: block }
   .open-source p { max-width: none; margin-bottom: 32px }
+  .row { flex-direction: column; gap: 4px }
 }
-@media (max-width: 740px) {
-  header { padding-block: 14px }
-  .brand { font-size: 1.125rem; gap: 8px }
-  .brand img { width: 20px }
+@media (max-width: 440px) {
   nav { gap: 12px }
-  .game { padding: 0 12px; gap: 6px }
-  .intro { grid-template-columns: 1fr; padding-block: 28px 44px }
-  h1 { font-size: min(29vw, 150px) }
-  .role { font-size: clamp(28px, 8vw, 38px); margin-block: 8px 16px }
-  .actions { margin-top: 24px; gap: 12px 24px; font-size: 1rem }
-  .actions .primary { min-height: 48px; gap: 12px; padding-inline: 20px }
-  .art { width: min(82%, 340px); margin: 36px auto 0 }
-  .links small { margin-left: 0; width: 100% }
-  .more { font-size: 1.0625rem }
-  .row { flex-direction: column; gap: 0 }
-  .contact a { font-size: 6.25vw }
-}
-@media (max-width: 540px) {
-  .brand { font-size: 0; gap: 0; min-width: 40px }
-  .brand img { width: 24px }
-  nav { gap: clamp(8px, 4vw, 20px); font-size: .9375rem }
-  .tag { font-size: .9375rem }
-  .links { gap: 0 16px }
-  .game { border: 0; padding: 0 }
-}
-@media (max-width: 370px) {
-  :root { --gutter: 16px }
-  .actions { gap: 16px }
-  .title { font-size: 30px }
-  .actions .primary { padding-inline: 16px }
-}
-@media (max-width: 18rem) {
   .github svg { display: none }
-  nav { gap: 8px }
+  .who { padding-right: 0 }
+  .who::after { width: 78px; top: -6px }
+  h1, .role { max-width: calc(100% - 84px) }
+  .role { flex-basis: 100% }
+  #projects { padding-top: 20px }
+  .js h3 button::after {
+    position: absolute;
+    right: 0;
+    top: 10px;
+    content: "+";
+    font: 400 7vw/12.4vw var(--display);
+  }
+  .js .on h3 button::after { content: "−" }
 }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth }
-  .art img { transition: transform .6s cubic-bezier(.2,.9,.2,1) }
-  .art:hover img { transform: translateY(-2%) rotate(3deg) }
-  .cube { transition: translate .6s ease-out }
-  .art:hover .cube { translate: 0 -25% }
-  .title { transition: padding .22s ease-out }
-  a { transition: color .16s, background-color .16s }
+@media (max-width: 360px) {
+  nav { gap: 8px }
+  .game svg { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important }
 }

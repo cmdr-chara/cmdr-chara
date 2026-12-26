@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#faf9f6">
+<meta name="theme-color" content="#d90d26">
 <meta name="description" content="Chara, software engineer. Desktop apps and developer tools in Rust, TypeScript and Python.">
 <title>Chara, software engineer</title>
 <link rel="icon" href="heart.svg">
@@ -12,9 +12,15 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="world" aria-hidden="true"></div>
 <header class="wrap">
-  <a class="brand" href="./"><img src="heart.svg" alt="" width="24" height="21">cmdr-chara</a>
+  <div class="who">
+    <h1>Chara</h1>
+    <p class="role">Software engineer</p>
+    <p class="bio"><span data-en="I build desktop apps and developer tools in Rust, TypeScript and Python. I’m a core maintainer of">Sviluppo app desktop e strumenti per chi programma in Rust, TypeScript e Python. Sono core maintainer di</span> <a href="https://github.com/Emanuele-web04/synara">Synara</a>.</p>
+  </div>
   <nav>
+    <a href="mailto:chara.fifth918@passinbox.com">Email</a>
     <a class="github" href="https://github.com/cmdr-chara">GitHub<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
     <a class="game" href="game/">
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M3 10V7h2V5h14v2h2v3h1v9h-4v-2h-2v-2H8v2H6v2H2v-9zM5 10h6M8 7v6M14 11h2M17 9h2"/></svg>
@@ -27,23 +33,12 @@
   </nav>
 </header>
 <main>
-  <section class="intro wrap" aria-labelledby="name">
-    <div class="who">
-      <h1 id="name">Chara</h1>
-      <p class="role">Software engineer</p>
-      <p class="bio"><span data-en="I build desktop apps and developer tools in Rust, TypeScript and Python. I’m a core maintainer of">Sviluppo app desktop e strumenti per chi programma in Rust, TypeScript e Python. Sono core maintainer di</span> <a href="https://github.com/Emanuele-web04/synara">Synara</a>.</p>
-      <div class="actions">
-        <a class="primary" href="#projects"><span data-en="View projects">Vedi i progetti</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M10 2v15M3 10l7 7 7-7"/></svg></a>
-        <a href="mailto:chara.fifth918@passinbox.com"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 4h16v12H2zM2 5l8 6 8-6"/></svg><span data-en="Email me">Scrivimi</span></a>
-      </div>
-    </div>
+  <section id="projects" class="wrap" aria-labelledby="projects-title">
+    <h2 id="projects-title" data-en="Projects">Progetti</h2>
     <div class="art" aria-hidden="true">
       <img src="images/heart.webp" width="1400" height="1400" fetchpriority="high" alt="">
       <i class="cube"></i><i class="cube"></i><i class="cube"></i>
     </div>
-  </section>
-  <section id="projects" class="wrap" aria-labelledby="projects-title">
-    <h2 id="projects-title" data-en="Projects">Progetti</h2>
     <article data-project="synara">
       <h3>
         <button type="button" aria-controls="synara-details">

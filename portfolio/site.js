@@ -9,12 +9,15 @@
     el, it: el.textContent, en: el.dataset.en
   }));
   const languages = document.querySelectorAll('[data-lang]');
+  let finishTyping;
   const show = lang => {
+    finishTyping?.();
     document.documentElement.lang = lang;
     for (const t of texts) t.el.textContent = t[lang];
     for (const button of languages) {
       button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
     }
+    finishTyping = typeBio(document.querySelector('.bio'));
   };
   for (const button of languages) {
     button.addEventListener('click', () => {
@@ -30,15 +33,90 @@
   show(candidates.find(lang => lang === 'it' || lang === 'en') ?? 'en');
 }
 
+// Reveal the introduction like dialogue in the game, reserving the full line lengths.
+function typeBio(root) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const parts = [];
+  let length = 0;
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    parts.push({ node, text: node.data, start: length, rest: document.createElement('span') });
+    length += node.length;
+  }
+  for (const { node, rest } of parts) {
+    rest.className = 'untyped';
+    node.after(rest);
+  }
+  const start = performance.now();
+  let frame;
+  function finish() {
+    cancelAnimationFrame(frame);
+    for (const { node, text, rest } of parts) {
+      node.data = text;
+      rest.remove();
+    }
+  }
+  function write(now) {
+    const count = Math.floor(length * (now - start) / 600);
+    if (count >= length || reduced.matches) return finish();
+    for (const { node, text, start, rest } of parts) {
+      const visible = Math.max(0, count - start);
+      node.data = text.slice(0, visible);
+      rest.textContent = text.slice(visible);
+    }
+    frame = requestAnimationFrame(write);
+  }
+  write(start);
+  return finish;
+}
+
 // The same details sit beside the list on desktop and under their button on phones.
 {
   const wide = matchMedia('(min-width: 900px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const projects = [...document.querySelectorAll('[data-project]')];
   const marker = document.getElementById('heart');
+  const root = document.documentElement;
+  const world = document.getElementById('world');
+  const theme = document.querySelector('meta[name=theme-color]');
   const walk = ruins(document.querySelector('[data-project=benchtale] canvas'));
   let current = null;
-  document.documentElement.classList.add('js');
+  root.classList.add('js');
+
+  // Mirror half of the 16 × 14 cursor around its vertical axis.
+  const half = [[0,2],[1,2],[1,1],[2,1],[2,0],[6,0],[6,1],[7,1],[7,2],[8,2],[8,7],
+    [7,7],[7,8],[6,8],[6,9],[5,9],[5,10],[4,10],[4,11],[3,11],[3,12],[2,12],[2,13],[1,13],[1,14],[0,14]];
+  const outline = [...half, ...half.slice(1,-1).reverse().map(([x,y]) => [-x,y])];
+  const heartShape = 'polygon(' + outline.map(([x,y]) => (x + 8) + 'px ' + y + 'px').join() + ')';
+  world.style.clipPath = heartShape;
+
+  function changeWorld(project, origin) {
+    const previous = theme.content;
+    if (project) root.dataset.theme = project.dataset.project;
+    else delete root.dataset.theme;
+    const next = getComputedStyle(root).getPropertyValue('--page').trim();
+    theme.content = next;
+    for (const animation of world.getAnimations()) animation.cancel();
+    root.style.backgroundColor = next;
+    if (reduced.matches || next === previous) return;
+
+    // Expand the new colour from the cursor, or fold the old one back into it.
+    const { left, top, height } = origin.getBoundingClientRect();
+    const x = left + height * .35;
+    const y = top + height / 2;
+    const scale = Math.max(innerWidth, innerHeight, Math.abs(y), innerHeight - y) / 3;
+    world.style.left = (x - 8) + 'px';
+    world.style.top = (y - 6) + 'px';
+    world.style.background = project ? next : previous;
+    if (project) root.style.backgroundColor = previous;
+    const animation = world.animate(
+      { transform: ['scale(0)', 'scale(' + scale + ')'] },
+      { duration: 520, direction: project ? 'normal' : 'reverse', easing: 'cubic-bezier(.6,0,.3,1)' }
+    );
+    animation.onfinish = () => { root.style.backgroundColor = theme.content; };
+  }
 
   function play(project, active) {
     const video = project.querySelector('video');
@@ -55,24 +133,40 @@
     }
   });
 
+  function moveMarker(title) {
+    if (marker.parentElement === title) return;
+    const from = marker.getBoundingClientRect();
+    title.prepend(marker);
+    marker.hidden = false;
+    for (const animation of marker.getAnimations()) animation.cancel();
+    if (!wide.matches || reduced.matches || !from.width) return;
+    const to = marker.getBoundingClientRect();
+    marker.animate([
+      { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) rotateY(-180deg)` },
+      { transform: 'none' }
+    ], { duration: 340, easing: 'cubic-bezier(.2,.9,.2,1)' });
+  }
+
   function choose(project) {
+    clearTimeout(hoverTimer);
     visible.disconnect();
     if (current) play(current, false);
+    const origin = (project ?? current ?? projects[0]).querySelector('.title');
+    changeWorld(project, origin);
     current = project;
     for (const item of projects) {
       const selected = item === current;
       item.classList.toggle('on', selected);
       item.querySelector('button').setAttribute('aria-expanded', String(selected));
     }
-    marker.hidden = !current;
+    moveMarker((current ?? projects[0]).querySelector('.title'));
     if (!current) return;
-    current.querySelector('.title').prepend(marker);
     const media = current.querySelector('.media');
     visible.observe(media);
     if (!reduced.matches) {
       media.animate(
         [{ opacity: .35, transform: 'scale(.98)' }, { opacity: 1, transform: 'scale(1)' }],
-        { duration: 220, easing: 'ease-out' }
+        { duration: 260, easing: 'ease-out' }
       );
     }
   }
@@ -92,11 +186,12 @@
     button.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
     button.addEventListener('focus', () => {
       clearTimeout(hoverTimer);
-      if (wide.matches && current !== project) choose(project);
+      if (wide.matches && current !== project && button.matches(':focus-visible')) choose(project);
     });
-    button.addEventListener('click', () => {
+    button.addEventListener('click', event => {
       if (wide.matches) {
         if (current !== project) choose(project);
+        else if (event.detail === 0 || event.pointerType === 'touch') choose(null);
         return;
       }
       // Safari can leave focus on the document after a tap. Keep Escape
@@ -110,24 +205,29 @@
     });
   }
 
+  document.querySelector('header').addEventListener('pointerenter', event => {
+    if (wide.matches && current && event.pointerType === 'mouse' && !current.querySelector('.more:focus-within')) {
+      choose(null);
+    }
+  });
   addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !current) return;
-    const focusInProject = current.contains(document.activeElement);
-    if (!focusInProject && (wide.matches || document.activeElement !== document.body)) return;
     const button = current.querySelector('button');
-    if (!wide.matches) choose(null);
-    button.focus();
-  });
-  wide.addEventListener('change', () => {
-    if (wide.matches && !current) choose(projects[0]);
+    if (current.contains(document.activeElement) || document.activeElement === document.body) {
+      button.focus({ preventScroll: true });
+    }
+    choose(null);
   });
   reduced.addEventListener('change', () => {
+    if (reduced.matches) {
+      for (const animation of world.getAnimations()) animation.finish();
+    }
     if (current) {
       visible.disconnect();
       visible.observe(current.querySelector('.media'));
     }
   });
-  choose(wide.matches ? projects[0] : null);
+  choose(null);
 }
 
 // Frisk walks around the leaves, with the key the model would be pressing.
