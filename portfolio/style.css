@@ -90,6 +90,8 @@ nav { gap: clamp(20px, 3vw, 64px) }
 #lang [aria-pressed=true], #lang button:hover { text-decoration: underline; text-underline-offset: .28em }
 h1 {
   position: relative;
+  /* Anton's glyph bounds extend into the navigation above the visible letters. */
+  pointer-events: none;
   container-type: inline-size;
   text-transform: uppercase;
   font: 400 1em/.88 Anton, Impact, sans-serif;
