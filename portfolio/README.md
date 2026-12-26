@@ -34,4 +34,4 @@ Open http://localhost:8000. The site is static and needs no installation or buil
 
 Gameplay progress, language and audio preferences are stored in the visitor's browser. The portfolio has no contact form, analytics script or application backend. External project and credit links open their respective sites.
 
-This is an independent fan portfolio. Original game assets, the shop illustration and music belong to their respective authors; see [credits](game/CREDITS.md). The home page uses [Instrument Sans](OFL.txt) and [Bricolage Grotesque](OFL-bricolage.txt) under the SIL Open Font License.
+This is an independent fan portfolio. Original game assets, the shop illustration and music belong to their respective authors. See [credits](game/CREDITS.md). The home page uses [Instrument Sans](OFL.txt), [Bricolage Grotesque](OFL-bricolage.txt) and [Anton](OFL-anton.txt) under the SIL Open Font License.

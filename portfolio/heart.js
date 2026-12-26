@@ -157,7 +157,7 @@ function lightHeart(art, map, motion) {
 
   function draw() {
     frame = null;
-    if (!motion.matches || !visible || document.documentElement.dataset.theme) return;
+    if (!motion.matches || !visible) return;
     x += (targetX - x) * .14;
     y += (targetY - y) * .14;
     gl.uniform2f(tilt, x * .16, -y * .14);
@@ -171,7 +171,7 @@ function lightHeart(art, map, motion) {
   function aim(event) {
     targetX = event ? 2 * event.clientX / innerWidth - 1 : 0;
     targetY = event ? 2 * event.clientY / innerHeight - 1 : 0;
-    if (!frame && visible && motion.matches && !document.documentElement.dataset.theme) {
+    if (!frame && visible && motion.matches) {
       frame = requestAnimationFrame(draw);
     }
   }

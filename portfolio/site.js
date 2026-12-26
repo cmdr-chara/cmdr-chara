@@ -72,6 +72,47 @@ function typeBio(root) {
   return finish;
 }
 
+// Fit the wordmark to its grid row. The width follows the type's native proportions.
+{
+  const title = document.querySelector('h1');
+  const word = title.firstElementChild;
+  new ResizeObserver(() => {
+    title.style.setProperty('--stretch', title.clientHeight / word.offsetHeight);
+  }).observe(title);
+}
+
+// Move the cover artwork in document coordinates, then hand it off to the live cursor.
+function followScroll(marker, reduced) {
+  const cover = document.querySelector('.cover');
+  const art = cover.querySelector('.art');
+  function update() {
+    const progress = reduced.matches ? 0 : Math.min(1, Math.max(0, scrollY / (cover.offsetHeight * .91)));
+    if (progress === 0 || progress === 1) {
+      art.style.removeProperty('--travel');
+      art.style.opacity = 1 - progress;
+      marker.style.opacity = reduced.matches ? 1 : progress;
+      return;
+    }
+    const target = marker.getBoundingClientRect();
+    const size = art.offsetWidth;
+    const endSize = target.width * .94;
+    const dx = target.left + target.width * .4 - art.offsetLeft - size / 2;
+    const dy = target.top + scrollY + target.height / 2 - art.offsetTop - size / 2;
+    const ease = progress * progress * (3 - 2 * progress);
+    const scale = 1 + (endSize / size - 1) * (1 - (1 - progress) ** 3);
+    const fade = Math.min(1, (1 - progress) * 6);
+    art.style.setProperty('--travel',
+      `translate(${dx * ease}px, ${dy * ease}px) scale(${scale}) rotate(${ease * 15}deg)`);
+    art.style.opacity = fade;
+    marker.style.opacity = 1 - fade;
+  }
+  addEventListener('scroll', update, { passive: true });
+  reduced.addEventListener('change', update);
+  new ResizeObserver(update).observe(cover);
+  new MutationObserver(update).observe(document.getElementById('projects'), { childList: true, subtree: true });
+  update();
+}
+
 // The same details sit beside the list on desktop and under their button on phones.
 {
   const wide = matchMedia('(min-width: 900px)');
@@ -149,6 +190,7 @@ function typeBio(root) {
 
   function choose(project) {
     clearTimeout(hoverTimer);
+    hoverTimer = null;
     visible.disconnect();
     if (current) play(current, false);
     const origin = (project ?? current ?? projects[0]).querySelector('.title');
@@ -168,17 +210,23 @@ function typeBio(root) {
   let hoverTimer;
   for (const project of projects) {
     const button = project.querySelector('button');
-    button.addEventListener('pointerenter', event => {
-      if (!wide.matches || event.pointerType !== 'mouse') return;
+    // Scrolling the cover away under a stationary pointer must preserve the chosen project.
+    button.addEventListener('pointermove', event => {
+      if (!wide.matches || event.pointerType !== 'mouse' || hoverTimer || current === project) return;
       hoverTimer = setTimeout(() => {
+        hoverTimer = null;
         if (wide.matches && current !== project && !current?.querySelector('.more:focus-within')) {
           choose(project);
         }
       }, 160);
     });
-    button.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+    button.addEventListener('pointerleave', () => {
+      clearTimeout(hoverTimer);
+      hoverTimer = null;
+    });
     button.addEventListener('focus', () => {
       clearTimeout(hoverTimer);
+      hoverTimer = null;
       if (wide.matches && current !== project && button.matches(':focus-visible')) choose(project);
     });
     button.addEventListener('click', event => {
@@ -198,7 +246,7 @@ function typeBio(root) {
     });
   }
 
-  document.querySelector('header').addEventListener('pointerenter', event => {
+  document.querySelector('header').addEventListener('pointermove', event => {
     if (wide.matches && current && event.pointerType === 'mouse' && !current.querySelector('.more:focus-within')) {
       choose(null);
     }
@@ -220,7 +268,24 @@ function typeBio(root) {
       visible.observe(current.querySelector('.media'));
     }
   });
-  choose(null);
+  function openProject(link) {
+    const project = projects.find(item => '#' + item.id === link.hash);
+    choose(project ?? null);
+    if (!project) return;
+    const button = project.querySelector('button');
+    button.focus({ preventScroll: true });
+    const destination = wide.matches ? document.getElementById('projects') : button;
+    destination.scrollIntoView({ block: 'start' });
+  }
+  for (const link of document.querySelectorAll('.index a:not(:last-child)')) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openProject(link);
+    });
+  }
+  openProject(location);
+  followScroll(marker, reduced);
 }
 
 // Frisk walks around the leaves, with the key the model would be pressing.

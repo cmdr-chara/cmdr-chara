@@ -8,39 +8,61 @@
 <title>Chara, software engineer</title>
 <link rel="icon" href="heart.svg">
 <link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="game/game-assets/determination.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images/valley.webp" as="image" media="(min-width: 900px)">
+<link rel="preload" href="images/valley-tall.webp" as="image" media="(max-width: 899px)">
 <link rel="preload" href="bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="world" aria-hidden="true"></div>
-<header class="wrap">
-  <div class="who">
-    <h1>Chara</h1>
-    <p class="role">Software engineer</p>
-    <p class="bio"><span data-en="I build desktop apps and developer tools in Rust, TypeScript and Python. I’m a core maintainer of">Sviluppo app desktop e strumenti per chi programma in Rust, TypeScript e Python. Sono core maintainer di</span> <a href="https://github.com/Emanuele-web04/synara">Synara</a>.</p>
+<header class="cover">
+  <div class="wrap mast">
+    <a class="home" href="./" aria-label="Chara"><img src="heart.svg" alt="" width="36" height="32"></a>
+    <nav>
+      <a href="#projects" data-en="Projects">Progetti</a>
+      <a href="#open-source">Open source</a>
+      <a href="#contact" data-en="Contact">Contatti</a>
+    </nav>
+    <div class="tools">
+      <a class="github" href="https://github.com/cmdr-chara">GitHub<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+      <span id="lang">
+        <button type="button" data-lang="it" lang="it" aria-label="Italiano">IT</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </span>
+    </div>
   </div>
-  <nav>
-    <a href="mailto:chara.fifth918@passinbox.com">Email</a>
-    <a class="github" href="https://github.com/cmdr-chara">GitHub<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+  <h1 class="wrap"><span>Chara</span></h1>
+  <div class="wrap caption">
+    <div class="who">
+      <p class="role">Software engineer</p>
+      <p class="bio"><span data-en="I build desktop apps and developer tools. Core maintainer of">Sviluppo app desktop e strumenti per chi programma. Core maintainer di</span> <a href="https://github.com/Emanuele-web04/synara">Synara</a>.</p>
+      <a class="mail" href="mailto:chara.fifth918@passinbox.com"><span data-en="Email me">Scrivimi</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+    </div>
     <a class="game" href="game/">
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M3 10V7h2V5h14v2h2v3h1v9h-4v-2h-2v-2H8v2H6v2H2v-9zM5 10h6M8 7v6M14 11h2M17 9h2"/></svg>
-      <span data-en="Game">Gioco</span>
+      <span class="preview"><img src="images/night.webp" width="384" height="216" alt="">
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24"><path d="M3 10V7h2V5h14v2h2v3h1v9h-4v-2h-2v-2H8v2H6v2H2v-9zM5 10h6M8 7v6M14 11h2M17 9h2"/></svg>
+      </span>
+      <span class="play"><span data-en="Play">Gioca</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
     </a>
-    <span id="lang">
-      <button type="button" data-lang="it" lang="it" aria-label="Italiano">IT</button>
-      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
-    </span>
-  </nav>
+  </div>
+  <div class="wrap index">
+    <a href="#synara">Synara</a>
+    <a href="#deltamod">Deltamod</a>
+    <a href="#benchtale">BenchTale</a>
+    <a href="#girabrani">Girabrani</a>
+    <a href="#speedtest">Speedtest-Cli</a>
+    <a href="#projects" data-en="View projects">Vedi i progetti</a>
+  </div>
+  <div class="art" aria-hidden="true">
+    <img src="images/heart.webp" width="1400" height="1400" fetchpriority="high" alt="">
+    <i class="cube"></i><i class="cube"></i><i class="cube"></i>
+  </div>
 </header>
 <main>
   <section id="projects" class="wrap" aria-labelledby="projects-title">
     <h2 id="projects-title" data-en="Projects">Progetti</h2>
-    <div class="art" aria-hidden="true">
-      <img src="images/heart.webp" width="1400" height="1400" fetchpriority="high" alt="">
-      <i class="cube"></i><i class="cube"></i><i class="cube"></i>
-    </div>
-    <article data-project="synara">
+    <article data-project="synara" id="synara">
       <h3>
         <button type="button" aria-controls="synara-details">
           <span class="title">Synara</span>
@@ -57,7 +79,7 @@
         </p>
       </div>
     </article>
-    <article data-project="deltamod">
+    <article data-project="deltamod" id="deltamod">
       <h3>
         <button type="button" aria-controls="deltamod-details">
           <span class="title">Deltamod</span>
@@ -74,7 +96,7 @@
         </p>
       </div>
     </article>
-    <article data-project="benchtale">
+    <article data-project="benchtale" id="benchtale">
       <h3>
         <button type="button" aria-controls="benchtale-details">
           <span class="title">BenchTale</span>
@@ -90,7 +112,7 @@
         </p>
       </div>
     </article>
-    <article data-project="girabrani">
+    <article data-project="girabrani" id="girabrani">
       <h3>
         <button type="button" aria-controls="girabrani-details">
           <span class="title">Girabrani</span>
@@ -108,7 +130,7 @@
         </p>
       </div>
     </article>
-    <article data-project="speedtest">
+    <article data-project="speedtest" id="speedtest">
       <h3>
         <button type="button" aria-controls="speedtest-details">
           <span class="title">Speedtest-Cli</span>
@@ -127,7 +149,7 @@
     </article>
   </section>
 
-  <section class="open-source wrap">
+  <section class="open-source wrap" id="open-source">
     <h2>Open source</h2>
     <p data-en="30 more pull requests merged across other projects.">Altre 30 pull request integrate in progetti di altri.</p>
     <div>
@@ -139,7 +161,7 @@
     </div>
   </section>
 
-  <section class="contact wrap">
+  <section class="contact wrap" id="contact">
     <h2 data-en="Contact">Contatti</h2>
     <p data-en="Based in Italy, open to remote work.">Vivo in Italia e sono disponibile per lavoro da remoto.</p>
     <a href="mailto:chara.fifth918@passinbox.com">chara.fifth918@passinbox.com</a>
