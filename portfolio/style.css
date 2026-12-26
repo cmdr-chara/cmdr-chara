@@ -41,7 +41,7 @@ header, nav, #lang, header a, .actions, .actions a {
 header { justify-content: space-between; padding-block: 28px; font-weight: 550 }
 header a, .actions a { min-height: 44px; gap: 10px; text-decoration: none }
 .brand { font: 700 1.375rem/1 var(--display); letter-spacing: -.04em }
-nav { gap: clamp(20px, 2.5vw, 40px) }
+nav { gap: clamp(20px, 2.5vw, 40px); flex-wrap: wrap; justify-content: flex-end }
 .github { gap: 6px }
 .game { border: 1px solid var(--ink); padding: 0 18px; border-radius: 24px }
 .game svg { stroke-width: 2 }
@@ -159,10 +159,10 @@ html:not(.js) h3 button { cursor: auto }
 .open-source div { grid-area: 1 / 2 / 3; align-self: start }
 .row { display: flex; gap: 16px; align-items: baseline; padding: 16px 0; text-decoration: none; border-bottom: 1px solid var(--edge) }
 .row:first-child { padding-top: 0 }
-.row b { font-size: 1.5rem; letter-spacing: -.035em; font-weight: 600; white-space: nowrap }
+.row b { font-size: 1.5rem; letter-spacing: -.035em; font-weight: 600 }
 .row span { color: var(--muted) }
 .all { margin-top: 16px }
-.contact p { margin-bottom: 20px; font-size: 1.125rem }
+.contact p { margin-top: 16px; font-size: 1.125rem }
 .contact a { color: var(--accent); display: inline-block; font: 575 min(5.4vw, 84px)/1.15 var(--display); letter-spacing: -.04em; margin-top: 12px; text-decoration: none }
 .contact a:hover { text-decoration: underline; text-decoration-thickness: 3px }
 footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wrap: pretty }
@@ -218,6 +218,10 @@ footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wr
   .actions { gap: 16px }
   .title { font-size: 30px }
   .actions .primary { padding-inline: 16px }
+}
+@media (max-width: 18rem) {
+  .github svg { display: none }
+  nav { gap: 8px }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
