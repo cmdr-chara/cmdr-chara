@@ -82,7 +82,7 @@ function typeBio(root) {
 }
 
 // Move the cover artwork in document coordinates, then hand it off to the live cursor.
-function followScroll(marker, reduced) {
+function followScroll(marker, reduced, wide) {
   const cover = document.querySelector('.cover');
   const art = cover.querySelector('.art');
   function update() {
@@ -91,6 +91,14 @@ function followScroll(marker, reduced) {
       art.style.removeProperty('--travel');
       art.style.opacity = 1 - progress;
       marker.style.opacity = reduced.matches ? 1 : progress;
+      return;
+    }
+    // On narrow screens the bio spans the flight path. Shrink in place above it.
+    if (!wide.matches) {
+      const shrink = Math.min(1, progress * 3);
+      art.style.setProperty('--travel', `scale(${1 - shrink * .85}) rotate(${shrink * 15}deg)`);
+      art.style.opacity = 1 - shrink;
+      marker.style.opacity = shrink;
       return;
     }
     const target = marker.getBoundingClientRect();
@@ -286,7 +294,7 @@ function followScroll(marker, reduced) {
     });
   }
   openProject(location);
-  followScroll(marker, reduced);
+  followScroll(marker, reduced, wide);
 }
 
 // Frisk walks around the leaves, with the key the model would be pressing.
