@@ -27,7 +27,8 @@
   font: 400 100%/1.4 "Instrument Sans", system-ui, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
-[data-theme=synara] { --page: #f3f3f1; --ink: #141414 }
+/* The heart wipe shows both backgrounds behind the same white text. */
+[data-theme=synara] { --page: #064444 }
 [data-theme=deltamod] { --page: #17100a }
 [data-theme=benchtale] { --page: #2b0c33 }
 [data-theme=girabrani] { --page: #04123f }
@@ -138,12 +139,12 @@ footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wr
   nav { justify-content: end }
   .who { max-width: min(56ch, 50%) }
   #projects {
-    --size: min(8.15vw, 15svh, 178px);
+    --size: clamp(56px, min(8.15vw, 15svh), 178px);
     padding-block: 32px;
   }
   .js #projects {
     display: grid;
-    grid-template-columns: 60% 40%;
+    grid-template-columns: 61.5% 38.5%;
     grid-template-rows: repeat(5, minmax(var(--size), 1fr));
     min-height: calc(100svh - 152px);
   }
@@ -151,8 +152,7 @@ footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wr
   .js h3 { grid-column: 1; align-self: center; min-width: 0 }
   h3 button { display: flex; gap: 1.6vw; align-items: end }
   .title { font-size: var(--size); flex: none }
-  .tag { width: min(16vw, 360px); flex: none; margin-bottom: calc(var(--size) * .11) }
-  [data-project=speedtest] .tag { width: min(14vw, 300px) }
+  .tag { max-width: min(16vw, 360px); flex: none; margin-bottom: calc(var(--size) * .11) }
   [data-theme] .tag { display: none }
   .js .more { grid-area: 1 / 2 / span 5; align-self: center; padding: 0; max-width: none }
   .art { width: min(41vw, 68svh, 890px); top: 42%; right: 0; translate: 0 -50% }
@@ -190,12 +190,15 @@ footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wr
   h1, .role { max-width: calc(100% - 84px) }
   .role { flex-basis: 100% }
   #projects { padding-top: 20px }
+  /* Leave room for the toggle even on the longest title with its heart. */
+  h3 { --size: min(12.4vw, (100vw - 2 * var(--gutter) - 32px) / 6.75) }
+  .title { font-size: var(--size) }
   .js h3 button::after {
     position: absolute;
     right: 0;
     top: 10px;
     content: "+";
-    font: 400 7vw/12.4vw var(--display);
+    font: 400 7vw/var(--size) var(--display);
   }
   .js .on h3 button::after { content: "−" }
 }
