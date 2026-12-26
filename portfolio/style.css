@@ -316,9 +316,12 @@ footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wr
   }
   .js .on h3 button::after { content: "−" }
 }
+@media (max-width: 389px) {
+  .mast { font-size: .875rem }
+  .tools { gap: 4px }
+}
 @media (max-width: 379px) {
   .studio span span { display: none }
-  .tools { gap: 4px }
 }
 @media (max-width: 360px) {
   .cover { --art-size: 74vw }
