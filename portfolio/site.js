@@ -81,6 +81,62 @@ function typeBio(root) {
   }).observe(title);
 }
 
+// Ease wheel steps, leaving touch and small, continuous trackpad deltas to the browser.
+{
+  const smooth = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let frame, previousTime, position, target, lastPosition;
+
+  function cancel() {
+    cancelAnimationFrame(frame);
+    frame = null;
+  }
+
+  function advance(now) {
+    frame = null;
+    // A scrollbar drag or a navigation may have moved the document independently.
+    if (scrollY !== lastPosition) return;
+    const elapsed = Math.max(0, now - previousTime);
+    previousTime = now;
+    position += (target - position) * (1 - Math.exp(-elapsed / 55));
+    if (Math.abs(target - position) < .5) position = target;
+    scrollTo({ top: position, behavior: 'instant' });
+    lastPosition = scrollY;
+    if (position !== target) frame = requestAnimationFrame(advance);
+  }
+
+  function wheel(event) {
+    const { deltaMode, deltaY } = event;
+    const continuing = frame && scrollY === lastPosition && (target - scrollY) * deltaY > 0;
+    if (event.defaultPrevented || !event.cancelable || event.ctrlKey || event.metaKey ||
+        event.shiftKey || Math.abs(event.deltaX) >= Math.abs(deltaY) ||
+        (!continuing && deltaMode === WheelEvent.DOM_DELTA_PIXEL && Math.abs(deltaY) < 40)) {
+      cancel();
+      return;
+    }
+    let distance = deltaY;
+    if (deltaMode === WheelEvent.DOM_DELTA_LINE) distance *= parseFloat(getComputedStyle(document.body).lineHeight);
+    if (deltaMode === WheelEvent.DOM_DELTA_PAGE) distance *= innerHeight;
+    const limit = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if (!continuing) {
+      position = lastPosition = target = scrollY;
+      previousTime = performance.now();
+    }
+    target = Math.max(0, Math.min(limit, target + distance));
+    if (target === scrollY) return cancel();
+    event.preventDefault();
+    if (!frame) frame = requestAnimationFrame(advance);
+  }
+
+  function configure() {
+    cancel();
+    if (smooth.matches) addEventListener('wheel', wheel, { passive: false });
+    else removeEventListener('wheel', wheel);
+  }
+  for (const type of ['pointerdown', 'keydown', 'resize', 'pagehide']) addEventListener(type, cancel);
+  smooth.addEventListener('change', configure);
+  configure();
+}
+
 // Move the cover artwork in document coordinates, then hand it off to the live cursor.
 function followScroll(marker, reduced, wide) {
   const cover = document.querySelector('.cover');

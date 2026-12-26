@@ -22,6 +22,7 @@
 }
 :root {
   --page: #d90d26;
+  --cream: #fff6e3;
   --ink: white;
   --muted: color-mix(in srgb, var(--ink) 86%, var(--page));
   --edge: color-mix(in srgb, var(--ink) 32%, var(--page));
@@ -31,6 +32,22 @@
   color: var(--ink);
   font: 400 100%/1.4 "Instrument Sans", system-ui, sans-serif;
   -webkit-text-size-adjust: 100%;
+}
+@media (forced-colors: none) {
+  :root { scrollbar-color: var(--cream) #200708 }
+  @supports selector(::-webkit-scrollbar) {
+    @media (min-width: 681px) and (pointer: fine) {
+      :root { scrollbar-color: auto }
+      :root::-webkit-scrollbar { width: 12px; background: #200708 }
+      :root::-webkit-scrollbar-thumb {
+        background: var(--cream);
+        border: 3px solid #200708;
+        border-radius: 12px;
+      }
+      :root::-webkit-scrollbar-thumb:hover { background: #ff8579; border-width: 2px }
+      :root::-webkit-scrollbar-thumb:active { background: #ff4354 }
+    }
+  }
 }
 /* The heart wipe shows both backgrounds behind the same white text. */
 [data-theme=synara] { --page: #064444 }
@@ -60,7 +77,6 @@ a svg { fill: none; stroke: currentColor; stroke-width: 1.8 }
 .wrap { width: min(100% - 2 * var(--gutter), 2048px); margin-inline: auto }
 
 .cover {
-  --cream: #fff6e3;
   --landscape: url(images/valley.webp);
   --bar: max(76px, 11svh);
   --cover-height: max(100svh, 660px);
