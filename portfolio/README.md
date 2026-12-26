@@ -5,7 +5,7 @@ The home page presents five projects, open source contributions and contacts, in
 [Open the portfolio](https://cmdr-chara.github.io/cmdr-chara/) · [Play the game](https://cmdr-chara.github.io/cmdr-chara/game/) · [Read the profile](https://github.com/cmdr-chara)
 
 - `index.html`: home page text. Italian is in the page, English in `data-en`.
-- `site.js`: language switch, typed introduction and the worlds each project opens.
+- `site.js`: language switch, project selection and media previews.
 - `heart.js`: the WebGL heart that marks the chosen project.
 - `game/portfolio.js`: the shop's projects and stories.
 - `projects/`: redirects old links to the home page.
@@ -34,4 +34,4 @@ Open http://localhost:8000. The site is static and needs no installation or buil
 
 Gameplay progress, language and audio preferences are stored in the visitor's browser. The portfolio has no contact form, analytics script or application backend. External project and credit links open their respective sites.
 
-This is an independent fan portfolio. Original game assets, the shop illustration and music belong to their respective authors; see [credits](game/CREDITS.md). The home page uses Instrument Sans under the [SIL Open Font License](OFL.txt).
+This is an independent fan portfolio. Original game assets, the shop illustration and music belong to their respective authors; see [credits](game/CREDITS.md). The home page uses [Instrument Sans](OFL.txt) and [Bricolage Grotesque](OFL-bricolage.txt) under the SIL Open Font License.

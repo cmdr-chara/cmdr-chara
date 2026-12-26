@@ -3,74 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#d90d26">
+<meta name="theme-color" content="#faf9f6">
 <meta name="description" content="Chara, software engineer. Desktop apps and developer tools in Rust, TypeScript and Python.">
 <title>Chara, software engineer</title>
 <link rel="icon" href="heart.svg">
 <link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="who"><h1>Chara</h1><p class="bio"><span data-en="Software engineer. I build desktop apps and developer tools, mostly in Rust, TypeScript and Python. I’m a core maintainer of">Software engineer. Sviluppo app desktop e strumenti per chi programma, soprattutto in Rust, TypeScript e Python. Sono core maintainer di</span> <a href="https://github.com/Emanuele-web04/synara">Synara</a><span data-en=", with 164 merged pull requests. Open to remote work, from Italy.">, con 164 pull request unite. Disponibile per lavoro da remoto, dall’Italia.</span></p></div>
+<header class="wrap">
+  <a class="brand" href="./"><img src="heart.svg" alt="" width="24" height="21">cmdr-chara</a>
   <nav>
-    <a href="mailto:chara.fifth918@passinbox.com">Email</a>
-    <a href="https://github.com/cmdr-chara">GitHub</a>
-    <a href="game/" data-en="Game">Gioco</a>
-    <span id="lang"><button type="button" data-lang="it" lang="it" aria-label="Italiano">IT</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></span>
+    <a class="github" href="https://github.com/cmdr-chara">GitHub<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+    <a class="game" href="game/">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M3 10V7h2V5h14v2h2v3h1v9h-4v-2h-2v-2H8v2H6v2H2v-9zM5 10h6M8 7v6M14 11h2M17 9h2"/></svg>
+      <span data-en="Game">Gioco</span>
+    </a>
+    <span id="lang">
+      <button type="button" data-lang="it" lang="it" aria-label="Italiano">IT</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    </span>
   </nav>
 </header>
 <main>
-  <section id="projects" data-en-label="Projects" aria-label="Progetti">
+  <section class="intro wrap" aria-labelledby="name">
+    <div class="who">
+      <h1 id="name">Chara</h1>
+      <p class="role">Software engineer</p>
+      <p class="bio"><span data-en="I build desktop apps and developer tools in Rust, TypeScript and Python. I’m a core maintainer of">Sviluppo app desktop e strumenti per chi programma in Rust, TypeScript e Python. Sono core maintainer di</span> <a href="https://github.com/Emanuele-web04/synara">Synara</a>.</p>
+      <div class="actions">
+        <a class="primary" href="#projects"><span data-en="View projects">Vedi i progetti</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M10 2v15M3 10l7 7 7-7"/></svg></a>
+        <a href="mailto:chara.fifth918@passinbox.com"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 4h16v12H2zM2 5l8 6 8-6"/></svg><span data-en="Email me">Scrivimi</span></a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <img src="images/heart.webp" width="1400" height="1400" fetchpriority="high" alt="">
+      <i class="cube"></i><i class="cube"></i><i class="cube"></i>
+    </div>
+  </section>
+  <section id="projects" class="wrap" aria-labelledby="projects-title">
+    <h2 id="projects-title" data-en="Projects">Progetti</h2>
     <article data-project="synara">
-      <h2><button type="button">Synara</button></h2>
-      <p class="tag" data-en="workspace for coding agents">workspace per agenti di programmazione</p>
-      <div class="more">
-        <p class="what"><span data-en="workspace for coding agents">workspace per agenti di programmazione</span><small>TypeScript, Rust</small></p>
-        <p data-en="My fixes include concurrent credential saves and recovery from connection errors. I’m now working on its Rust port.">Fra le mie correzioni, i salvataggi concorrenti delle credenziali e la ripresa dopo gli errori di connessione. Ora lavoro al porting in Rust.</p>
-        <p class="links"><a href="https://github.com/Emanuele-web04/synara" data-en="Code">Codice</a><a href="https://github.com/cmdr-chara/Rust-Synara" data-en="Rust port">Porting in Rust</a></p>
+      <h3>
+        <button type="button" aria-controls="synara-details">
+          <span class="title">Synara</span>
+          <span class="tag" data-en="workspace for coding agents">workspace per agenti di programmazione</span>
+        </button>
+      </h3>
+      <div class="more" id="synara-details">
+        <div class="media" aria-hidden="true"><img src="images/synara.webp" width="1280" height="803" loading="lazy" alt=""></div>
+        <p data-en="My 164 merged pull requests include fixes for concurrent credential saves and connection recovery. I’m now working on its Rust port.">Ho contribuito con 164 pull request, tra cui alcune correzioni al salvataggio simultaneo delle credenziali e alla riconnessione. Ora lavoro al porting in Rust.</p>
+        <p class="links">
+          <a href="https://github.com/Emanuele-web04/synara" data-en="Code">Codice</a>
+          <a href="https://github.com/cmdr-chara/Rust-Synara" data-en="Rust port">Porting in Rust</a>
+          <small>TypeScript, Rust</small>
+        </p>
       </div>
     </article>
     <article data-project="deltamod">
-      <h2><button type="button">Deltamod</button></h2>
-      <p class="tag" data-en="mod manager for GameMaker games">mod manager per giochi GameMaker</p>
-      <div class="more">
-        <p class="what"><span data-en="mod manager for GameMaker games">mod manager per giochi GameMaker</span><small>Rust</small></p>
+      <h3>
+        <button type="button" aria-controls="deltamod-details">
+          <span class="title">Deltamod</span>
+          <span class="tag" data-en="mod manager for GameMaker games">mod manager per giochi GameMaker</span>
+        </button>
+      </h3>
+      <div class="more" id="deltamod-details">
+        <div class="media" aria-hidden="true"><video src="images/deltamod.mp4" poster="images/deltamod.webp" width="960" height="600" preload="none" muted loop playsinline></video></div>
         <p data-en="My fork installs mods for DELTARUNE, UNDERTALE and other games. It checks the files before changing the game, and restores it if something goes wrong. Stable on Windows, experimental on Linux and macOS.">Il mio fork installa mod per DELTARUNE, UNDERTALE e altri giochi. Verifica i file prima di modificare il gioco e lo ripristina se qualcosa va storto. Stabile su Windows, sperimentale su Linux e macOS.</p>
-        <p class="links"><a href="https://github.com/cmdr-chara/deltamod-community/releases/latest" data-en="Download">Scarica</a><a href="https://github.com/cmdr-chara/deltamod-community" data-en="Code">Codice</a></p>
+        <p class="links">
+          <a href="https://github.com/cmdr-chara/deltamod-community/releases/latest" data-en="Download">Scarica</a>
+          <a href="https://github.com/cmdr-chara/deltamod-community" data-en="Code">Codice</a>
+          <small>Rust</small>
+        </p>
       </div>
     </article>
     <article data-project="benchtale">
-      <h2><button type="button">BenchTale</button></h2>
-      <p class="tag" data-en="an AI has to finish UNDERTALE">un’AI deve finire UNDERTALE</p>
-      <div class="more">
-        <p class="what"><span data-en="an AI has to finish UNDERTALE">un’AI deve finire UNDERTALE</span><small>Python, C#</small></p>
+      <h3>
+        <button type="button" aria-controls="benchtale-details">
+          <span class="title">BenchTale</span>
+          <span class="tag" data-en="an AI has to finish UNDERTALE">un’AI deve finire UNDERTALE</span>
+        </button>
+      </h3>
+      <div class="more" id="benchtale-details">
+        <div class="media" aria-hidden="true"><canvas width="280" height="240"></canvas></div>
         <p data-en="A benchmark on the real game: it sends the state to the model and turns its answers into key presses. SWE‑2.1 reached the True Pacifist ending in 116 hours, with about 30 operator hints.">Un benchmark sul gioco vero: trasmette lo stato al modello e trasforma le sue risposte in tasti. SWE‑2.1 è arrivata al finale True Pacifist in 116 ore, con circa 30 suggerimenti dell’operatore.</p>
-        <p class="links"><a href="https://github.com/cmdr-chara/BenchTale" data-en="Code">Codice</a></p>
+        <p class="links">
+          <a href="https://github.com/cmdr-chara/BenchTale" data-en="Code">Codice</a>
+          <small>Python, C#</small>
+        </p>
       </div>
     </article>
     <article data-project="girabrani">
-      <h2><button type="button">Girabrani</button></h2>
-      <p class="tag" data-en="player for the music you already own">lettore per la musica che hai già</p>
-      <div class="more">
-        <p class="what"><span data-en="player for the music you already own">lettore per la musica che hai già</span><small>Rust</small></p>
-        <p data-en="It runs on desktop and Android, with synced lyrics. On the web you can invite friends and vote for the next track.">Funziona su desktop e Android, con testi sincronizzati. Sul web puoi invitare amici e votare il brano successivo.</p>
-        <p class="links"><a href="https://cautious-jay-922.convex.site" data-en="Try the web player">Prova il web player</a><a href="https://github.com/cmdr-chara/Girabrani" data-en="Code">Codice</a></p>
+      <h3>
+        <button type="button" aria-controls="girabrani-details">
+          <span class="title">Girabrani</span>
+          <span class="tag" data-en="player for the music you already own">lettore per la musica che hai già</span>
+        </button>
+      </h3>
+      <div class="more" id="girabrani-details">
+        <div class="media" aria-hidden="true"><img src="images/girabrani.webp" width="1920" height="1080" loading="lazy" alt=""></div>
+        <p data-en="On desktop and Android you can follow the lyrics or move the needle to jump to a different part of the song. On the web you can invite friends and vote for the next track.">Su desktop e Android puoi seguire il testo sincronizzato o spostare la puntina del giradischi per saltare a un altro punto del brano. Sul web puoi invitare amici e votare il brano successivo.</p>
+        <p class="links">
+          <a href="https://github.com/cmdr-chara/Girabrani/releases/latest" data-en="Download">Scarica</a>
+          <a href="https://cautious-jay-922.convex.site" data-en="Try the web player">Prova il web player</a>
+          <a href="https://github.com/cmdr-chara/Girabrani" data-en="Code">Codice</a>
+          <small>Rust</small>
+        </p>
       </div>
     </article>
     <article data-project="speedtest">
-      <h2><button type="button">Speedtest-Cli</button></h2>
-      <p class="tag" data-en="connection test for the terminal">test della connessione da terminale</p>
-      <div class="more">
-        <p class="what"><span data-en="connection test for the terminal">test della connessione da terminale</span><small>Rust</small></p>
+      <h3>
+        <button type="button" aria-controls="speedtest-details">
+          <span class="title">Speedtest-Cli</span>
+          <span class="tag" data-en="connection test for the terminal">test della connessione da terminale</span>
+        </button>
+      </h3>
+      <div class="more" id="speedtest-details">
+        <div class="media" aria-hidden="true"><video src="images/speedtest.mp4" poster="images/speedtest.webp" width="1128" height="720" preload="none" muted loop playsinline></video></div>
         <p data-en="Measures speed and how your connection behaves while you use it: latency under load, jitter, bufferbloat and DNS. History stays on your computer.">Misura la velocità e come si comporta la connessione mentre la usi: latenza sotto carico, jitter, bufferbloat e DNS. Lo storico resta sul tuo computer.</p>
-        <p class="links"><a href="https://github.com/cmdr-chara/speedtest-cli/releases/latest" data-en="Download">Scarica</a><a href="https://github.com/cmdr-chara/speedtest-cli" data-en="Code">Codice</a></p>
+        <p class="links">
+          <a href="https://github.com/cmdr-chara/speedtest-cli/releases/latest" data-en="Download">Scarica</a>
+          <a href="https://github.com/cmdr-chara/speedtest-cli" data-en="Code">Codice</a>
+          <small>Rust</small>
+        </p>
       </div>
     </article>
   </section>
 
-  <section class="open-source">
-    <h2 data-en="30 more pull requests merged in other people’s projects">Altre 30 pull request unite in progetti di altri</h2>
+  <section class="open-source wrap">
+    <h2>Open source</h2>
+    <p data-en="30 more pull requests merged across other projects.">Altre 30 pull request integrate in progetti di altri.</p>
     <div>
     <a class="row" href="https://github.com/zed-industries/zed/pull/63698"><b>Zed</b> <span data-en="Helix space-w window commands">finestre con i comandi space-w di Helix</span></a>
     <a class="row" href="https://github.com/obs-rust/obs-studio/pull/277"><b>OBS Studio Rust</b> <span data-en="connections to IPv6 hosts">connessioni a host IPv6</span></a>
@@ -80,21 +143,15 @@
     </div>
   </section>
 
-  <section class="contact">
+  <section class="contact wrap">
+    <p data-en="Based in Italy, open to remote work.">Vivo in Italia e sono disponibile per lavoro da remoto.</p>
     <h2 data-en="Have a job or a project in mind?">Hai un lavoro o un progetto in mente?</h2>
     <a href="mailto:chara.fifth918@passinbox.com">chara.fifth918@passinbox.com</a>
   </section>
 </main>
-<footer data-en="The BenchTale scene is an animated reconstruction. Deltamod and Speedtest-Cli show sample data, Girabrani an AI-generated cover. UNDERTALE is by Toby Fox.">La scena di BenchTale è una ricostruzione animata. Deltamod e Speedtest-Cli mostrano dati di esempio, Girabrani una copertina generata con l’AI. UNDERTALE è di Toby Fox.</footer>
+<footer class="wrap" data-en="The BenchTale scene is an animated reconstruction. Deltamod and Speedtest-Cli show sample data, Girabrani an AI-generated cover. UNDERTALE is by Toby Fox.">La scena di BenchTale è una ricostruzione animata. Deltamod e Speedtest-Cli mostrano dati di esempio, Girabrani una copertina generata con l’AI. UNDERTALE è di Toby Fox.</footer>
 
-<div id="worlds" aria-hidden="true">
-  <div data-world="synara"><div class="media"><img src="images/synara.webp" width="1280" height="803" loading="lazy" alt=""></div></div>
-  <div data-world="deltamod"><div class="media"><video src="images/deltamod.mp4" poster="images/deltamod.webp" width="960" height="600" preload="none" muted loop playsinline></video></div></div>
-  <div data-world="benchtale"><div class="media"><canvas width="280" height="240"></canvas></div></div>
-  <div data-world="girabrani"><div class="media"><img src="images/blue-hour.webp" width="384" height="384" loading="lazy" alt=""><svg viewBox="0 0 600 24"><path d="M0 12q7.5 -14 15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0"/></svg></div></div>
-  <div data-world="speedtest"><div class="media"><video src="images/speedtest.mp4" poster="images/speedtest.webp" width="1128" height="720" preload="none" muted loop playsinline></video></div></div>
-</div>
-<div id="heart" aria-hidden="true"><canvas></canvas></div>
+<span id="heart" aria-hidden="true" hidden><canvas></canvas></span>
 <script src="heart.js"></script>
 <script src="site.js"></script>
 </body>

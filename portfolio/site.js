@@ -1,108 +1,128 @@
 // Italian is written in the page; `data-en` holds the English.
 // The storage key is shared with the game, so the choice carries over.
 {
-  const KEY='chara-waterfall-lang',LANGUAGES=['it','en'];
-  const storage=fn=>{try{return fn(localStorage);}catch{return null;}};
-  const texts=[...document.querySelectorAll('[data-en]')].map(el=>({el,it:el.textContent,en:el.dataset.en}));
-  const projectsLabel=document.getElementById('projects').getAttribute('aria-label');
-  let stopTyping;
-  const show=lang=>{
-    document.documentElement.lang=lang;
-    stopTyping?.();
-    for(const t of texts)t.el.textContent=t[lang];
-    for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
-    const projects=document.getElementById('projects');projects.setAttribute('aria-label',lang==='en'?projects.dataset.enLabel:projectsLabel);
-    stopTyping=type(document.querySelector('.bio'));
+  const key = 'chara-waterfall-lang';
+  const storage = fn => {
+    try { return fn(localStorage); } catch { return null; }
   };
-  for(const b of document.querySelectorAll('[data-lang]'))b.onclick=()=>{storage(s=>s.setItem(KEY,b.dataset.lang));show(b.dataset.lang);};
-  const candidates=[new URLSearchParams(location.search).get('lang'),storage(s=>s.getItem(KEY)),...navigator.languages.map(l=>l.slice(0,2).toLowerCase())];
-  show(candidates.find(l=>LANGUAGES.includes(l))??'en');
-}
-
-// Writes the introduction letter by letter, like the game's dialogue, then puts the plain text back.
-function type(root){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const DURATION=600,nodes=[],walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,n=>
-    n.data.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT);
-  while(walker.nextNode())nodes.push(walker.currentNode);
-  const total=nodes.reduce((sum,n)=>sum+n.length,0),started=performance.now();
-  // The hidden half keeps its space, so nothing moves while the text appears.
-  const parts=nodes.map(text=>{const rest=document.createElement('span'),full=text.data;rest.className='untyped';text.after(rest);return {text,rest,full};});
-  let request;
-  const write=count=>{for(const {text,rest,full} of parts){const n=Math.max(0,Math.min(full.length,count));text.data=full.slice(0,n);rest.textContent=full.slice(n);count-=full.length;}};
-  const stop=()=>{cancelAnimationFrame(request);write(Infinity);for(const {rest} of parts)rest.remove();};
-  const frame=now=>{const done=(now-started)/DURATION;if(done>=1)return stop();write(Math.floor(done*total));request=requestAnimationFrame(frame);};
-  write(0);request=requestAnimationFrame(frame);
-  return stop;
-}
-
-// Choosing a project turns the whole page into it: its world opens from the heart cursor, in the shape of a heart.
-{
-  const wide=matchMedia('(min-width:1000px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
-  const projects=[...document.querySelectorAll('[data-project]')],root=document.documentElement,theme=document.querySelector('meta[name=theme-color]');
-  const worlds=new Map([...document.querySelectorAll('[data-world]')].map(el=>[el.dataset.world,{el,media:el.querySelector('.media')}]));
-  const walk=ruins(worlds.get('benchtale').el.querySelector('canvas'));
-  let current=null,layer=0;
-  root.classList.add('js');
-
-  // Half of the outline from the notch down to the tip, mirrored, on the 16 x 14 grid of the heart.
-  const half=[[0,2],[1,2],[1,1],[2,1],[2,0],[6,0],[6,1],[7,1],[7,2],[8,2],[8,7],[7,7],[7,8],[6,8],[6,9],[5,9],[5,10],[4,10],[4,11],[3,11],[3,12],[2,12],[2,13],[1,13],[1,14],[0,14]];
-  const outline=[...half,...half.slice(1,-1).reverse().map(([x,y])=>[-x,y])];
-  const clip=(x,y,unit)=>`polygon(${outline.map(([a,b])=>`${(x+a*unit).toFixed(1)}px ${(y+(b-6)*unit).toFixed(1)}px`).join()})`;
-
-  const play=(name,on)=>{
-    const video=worlds.get(name).media.querySelector('video');
-    if(video){if(on&&!reduced.matches){video.currentTime=0;video.play().catch(()=>{});}else video.pause();}
-    if(name==='benchtale')walk(on);
-  };
-  const place=()=>{for(const [name,{el,media}] of worlds){const home=wide.matches||name!==current?el:document.querySelector(`[data-project=${name}] .more`);if(media.parentNode!==home)home.prepend(media);}};
-  const choose=name=>{
-    if(name===current)return;
-    const previous=current;current=name;
-    for(const p of projects){const on=p.dataset.project===name;p.classList.toggle('on',on);p.querySelector('button').setAttribute('aria-expanded',String(on));}
-    if(name)root.dataset.theme=name;else delete root.dataset.theme;
-    if(previous)play(previous,false);
-    place();
-    theme.content=getComputedStyle(root).getPropertyValue('--page').trim();
-    for(const {el} of worlds.values())if(!el.classList.contains('on')||el.dataset.world===name)for(const a of el.getAnimations())a.cancel();
-    const target=name&&worlds.get(name).el;
-    // The last complete world stays as the backdrop, so reopening it halfway through a change never shows the page behind.
-    const backdrop=document.getElementById('worlds').style;
-    if(!target)backdrop.background='';
-    const settle=()=>{if(target)backdrop.background=getComputedStyle(target).backgroundColor;for(const {el} of worlds.values())if(el!==target)el.classList.remove('on');};
-    if(!target){
-      const el=worlds.get(previous).el,from=origin(document.querySelector(`[data-project=${previous}]`));
-      if(reduced.matches)return settle();
-      for(const w of worlds.values())if(w.el!==el)w.el.classList.remove('on');
-      el.animate({clipPath:[clip(...from,reach(from)),clip(...from,0)]},{duration:420,easing:'cubic-bezier(.5,0,.8,.4)'}).finished.then(()=>{if(current===null)settle();},()=>{});
-      return;
+  const texts = [...document.querySelectorAll('[data-en]')].map(el => ({
+    el, it: el.textContent, en: el.dataset.en
+  }));
+  const languages = document.querySelectorAll('[data-lang]');
+  const show = lang => {
+    document.documentElement.lang = lang;
+    for (const t of texts) t.el.textContent = t[lang];
+    for (const button of languages) {
+      button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
     }
-    target.style.zIndex=++layer;target.classList.add('on');
-    play(name,true);
-    if(reduced.matches)return settle();
-    const at=origin(document.querySelector(`[data-project=${name}]`));
-    target.animate({clipPath:[clip(...at,0),clip(...at,reach(at))]},{duration:620,easing:'cubic-bezier(.6,0,.3,1)'}).finished.then(()=>{if(current===name)settle();},()=>{});
   };
-  const origin=project=>{const r=project.querySelector('button').getBoundingClientRect(),w=document.getElementById('worlds').getBoundingClientRect();return [r.left-w.left-r.height*.2,r.top-w.top+r.height/2];};
-  // Large enough for the heart's straight-sided middle to cover the visible page.
-  const reach=([x,y])=>{const w=document.getElementById('worlds').getBoundingClientRect();const top=-w.top,bottom=top+innerHeight;return Math.max(x,innerWidth-x)/3+Math.max(y-top,bottom-y)/3;};
-
-  for(const p of projects){
-    const name=p.dataset.project,button=p.querySelector('button');
-    button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&wide.matches)choose(name);});
-    button.addEventListener('focus',()=>{if(wide.matches&&button.matches(':focus-visible'))choose(name);});
-    button.addEventListener('click',()=>{
-      if(wide.matches)return choose(name);
-      // Closing the project above moves this one: hold it in place, then bring it to the top.
-      const top=button.getBoundingClientRect().top,open=current!==name;
-      choose(open?name:null);
-      scrollBy({top:button.getBoundingClientRect().top-top,behavior:'instant'});
-      if(open)scrollBy({top:button.getBoundingClientRect().top-12,behavior:reduced.matches?'instant':'smooth'});
+  for (const button of languages) {
+    button.addEventListener('click', () => {
+      storage(s => s.setItem(key, button.dataset.lang));
+      show(button.dataset.lang);
     });
   }
-  document.querySelector('header').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&wide.matches)choose(null);});
-  addEventListener('keydown',e=>{if(e.key==='Escape')choose(null);});
-  wide.addEventListener('change',place);
+  const candidates = [
+    new URLSearchParams(location.search).get('lang'),
+    storage(s => s.getItem(key)),
+    ...navigator.languages.map(lang => lang.slice(0, 2).toLowerCase())
+  ];
+  show(candidates.find(lang => lang === 'it' || lang === 'en') ?? 'en');
+}
+
+// The same details sit beside the list on desktop and under their button on phones.
+{
+  const wide = matchMedia('(min-width: 900px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const projects = [...document.querySelectorAll('[data-project]')];
+  const marker = document.getElementById('heart');
+  const walk = ruins(document.querySelector('[data-project=benchtale] canvas'));
+  let current = null;
+  document.documentElement.classList.add('js');
+
+  function play(project, active) {
+    const video = project.querySelector('video');
+    if (video) {
+      if (active && !reduced.matches) video.play().catch(() => {});
+      else video.pause();
+    }
+    if (project.dataset.project === 'benchtale') walk(active);
+  }
+
+  const visible = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target.closest('article') === current) play(current, entry.isIntersecting);
+    }
+  });
+
+  function choose(project) {
+    visible.disconnect();
+    if (current) play(current, false);
+    current = project;
+    for (const item of projects) {
+      const selected = item === current;
+      item.classList.toggle('on', selected);
+      item.querySelector('button').setAttribute('aria-expanded', String(selected));
+    }
+    marker.hidden = !current;
+    if (!current) return;
+    current.querySelector('.title').prepend(marker);
+    const media = current.querySelector('.media');
+    visible.observe(media);
+    if (!reduced.matches) {
+      media.animate(
+        [{ opacity: .35, transform: 'scale(.98)' }, { opacity: 1, transform: 'scale(1)' }],
+        { duration: 220, easing: 'ease-out' }
+      );
+    }
+  }
+
+  // Let the pointer cross other rows on its way to a link in the preview.
+  let hoverTimer;
+  for (const project of projects) {
+    const button = project.querySelector('button');
+    button.addEventListener('pointerenter', event => {
+      if (!wide.matches || event.pointerType !== 'mouse') return;
+      hoverTimer = setTimeout(() => {
+        if (wide.matches && current !== project && !current?.querySelector('.more:focus-within')) {
+          choose(project);
+        }
+      }, 160);
+    });
+    button.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+    button.addEventListener('focus', () => {
+      clearTimeout(hoverTimer);
+      if (wide.matches && current !== project) choose(project);
+    });
+    button.addEventListener('click', () => {
+      if (wide.matches) {
+        if (current !== project) choose(project);
+        return;
+      }
+      // Hold the tapped heading in place when a preceding panel closes.
+      const top = button.getBoundingClientRect().top;
+      choose(current === project ? null : project);
+      scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
+      if (current) button.scrollIntoView({ block: 'start' });
+    });
+  }
+
+  addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !current || !current.contains(document.activeElement)) return;
+    const button = current.querySelector('button');
+    if (!wide.matches) choose(null);
+    button.focus();
+  });
+  wide.addEventListener('change', () => {
+    if (wide.matches && !current) choose(projects[0]);
+  });
+  reduced.addEventListener('change', () => {
+    if (current) {
+      visible.disconnect();
+      visible.observe(current.querySelector('.media'));
+    }
+  });
+  choose(wide.matches ? projects[0] : null);
 }
 
 // Frisk walks around the leaves, with the key the model would be pressing.
