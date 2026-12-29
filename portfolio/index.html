@@ -52,6 +52,8 @@
   </div>
   <div class="wrap index">
     <a href="#synara">Synara</a>
+    <a href="#revin">Revin</a>
+    <a href="#blood-anything">Blood Anything</a>
     <a href="#deltamod">Deltamod</a>
     <a href="#benchtale">BenchTale</a>
     <a href="#girabrani">Girabrani</a>
@@ -75,11 +77,45 @@
       </h3>
       <div class="more" id="synara-details">
         <div class="media" aria-hidden="true"><img src="images/synara.webp" width="1280" height="803" loading="lazy" alt=""></div>
-        <p data-en="My 164 merged pull requests include fixes for concurrent credential saves and connection recovery. I’m now working on its Rust port.">Ho contribuito con 164 pull request, tra cui alcune correzioni al salvataggio simultaneo delle credenziali e alla riconnessione. Ora lavoro al porting in Rust.</p>
+        <p data-en="My 165 merged pull requests include replay-safe session handoffs, recovery of MCP capacity after restart and safe concurrent credential saves. I also work on a Rust port.">Ho contribuito con 165 pull request integrate: passaggi di sessione senza ripetizioni, recupero della capacità MCP dopo il riavvio e salvataggi concorrenti sicuri delle credenziali. Lavoro anche a un porting in Rust.</p>
         <p class="links">
           <a href="https://github.com/Emanuele-web04/synara" data-en="Code">Codice</a>
           <a href="https://github.com/cmdr-chara/Rust-Synara" data-en="Rust port">Porting in Rust</a>
           <small>TypeScript, Rust</small>
+        </p>
+      </div>
+    </article>
+    <article data-project="revin" id="revin">
+      <h3>
+        <button type="button" aria-controls="revin-details">
+          <span class="title">Revin</span>
+          <span class="tag" data-en="desktop client for coding agents">client desktop per agenti di programmazione</span>
+        </button>
+      </h3>
+      <div class="more" id="revin-details">
+        <div class="media" aria-hidden="true"><img src="images/revin.webp" width="1484" height="991" loading="lazy" alt=""></div>
+        <p data-en="Built with Haydern. An unofficial Rust desktop client for coding agents, with ACP v2 support. My contributions include session recovery, transcript handling and reliable queued work.">Sviluppato con Haydern. Un client desktop non ufficiale in Rust per agenti di programmazione, con supporto ACP v2. I miei contributi includono il recupero delle sessioni, la gestione delle trascrizioni e delle attività in coda.</p>
+        <p class="links">
+          <a href="https://github.com/HaydernCenterpoint/Revin" data-en="Code">Codice</a>
+          <a href="https://github.com/HaydernCenterpoint/Revin/pull/17" data-en="Merged PR">PR integrata</a>
+          <small>Rust</small>
+        </p>
+      </div>
+    </article>
+    <article data-project="blood-anything" id="blood-anything">
+      <h3>
+        <button type="button" aria-controls="blood-anything-details">
+          <span class="title">Blood Anything</span>
+          <span class="tag" data-en="compiler tooling in preview">strumenti per compilatori in anteprima</span>
+        </button>
+      </h3>
+      <div class="more" id="blood-anything-details">
+        <div class="media" aria-hidden="true"><img src="images/blood-anything.webp" width="1280" height="600" loading="lazy" alt=""></div>
+        <p data-en="Tooling for building in Blood and migrating Rust code. The preview includes compiler-backed translation, an MCP server, FFI bridging and differential tests. It marks unsupported code rather than claiming universal translation.">Strumenti per sviluppare in Blood e migrare codice Rust. L’anteprima include traduzione assistita dal compilatore, un server MCP, bridge FFI e test differenziali. Segnala il codice non supportato anziché promettere una traduzione universale.</p>
+        <p class="links">
+          <a href="https://github.com/cmdr-chara/blood-anything" data-en="Code">Codice</a>
+          <a href="https://github.com/cmdr-chara/blood-anything/pull/11" data-en="Workspace preview">Anteprima workspace</a>
+          <small>Rust, Python, Blood</small>
         </p>
       </div>
     </article>
@@ -155,8 +191,12 @@
 
   <section class="open-source wrap" id="open-source">
     <h2>Open source</h2>
-    <p data-en="30 more pull requests merged across other projects.">Altre 30 pull request integrate in progetti di altri.</p>
+    <p data-en="200+ merged pull requests across 18 external repositories, including 165 in Synara and 14 in Revin.">Oltre 200 pull request integrate in 18 repository esterni, di cui 165 su Synara e 14 su Revin.</p>
     <div>
+    <a class="row" href="https://github.com/Emanuele-web04/synara/pull/1842"><b>Synara</b> <span data-en="session handoff without replay">passaggio di sessione senza ripetizione</span></a>
+    <a class="row" href="https://github.com/Emanuele-web04/synara/pull/1729"><b>Synara</b> <span data-en="MCP capacity after restart">capacità MCP dopo il riavvio</span></a>
+    <a class="row" href="https://github.com/HaydernCenterpoint/Revin/pull/17"><b>Revin</b> <span data-en="ACP session recovery">recupero delle sessioni ACP</span></a>
+    <a class="row" href="https://github.com/mosaico-labs/mosaico/security/advisories/GHSA-f2xg-qgq6-pgx7"><b>Mosaico</b> <span data-en="credited CVSS 9.8 vulnerability report">segnalazione di vulnerabilità CVSS 9.8 con riconoscimento pubblico</span></a>
     <a class="row" href="https://github.com/zed-industries/zed/pull/63698"><b>Zed</b> <span data-en="Helix space-w window commands">finestre con i comandi space-w di Helix</span></a>
     <a class="row" href="https://github.com/obs-rust/obs-studio/pull/277"><b>OBS Studio Rust</b> <span data-en="connections to IPv6 hosts">connessioni a host IPv6</span></a>
     <a class="row" href="https://github.com/obliqueco/elaris/pull/737"><b>Elaris</b> <span data-en="browser session restore">ripristino delle sessioni del browser</span></a>

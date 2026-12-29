@@ -1,6 +1,6 @@
 # Portfolio
 
-The home page presents five projects, open source contributions and contacts, in English and Italian. The playable version lives in `game/`: Frisk explores Waterfall and Chara presents the same projects in a shop.
+The home page presents seven projects, open source contributions and contacts, in English and Italian. The playable version lives in `game/`: Frisk explores Waterfall and Chara presents the same projects in a shop.
 
 [Open the portfolio](https://cmdr-chara.github.io/cmdr-chara/) · [Play the game](https://cmdr-chara.github.io/cmdr-chara/game/) · [Read the profile](https://github.com/cmdr-chara)
 
@@ -9,6 +9,11 @@ The home page presents five projects, open source contributions and contacts, in
 - `heart.js`: the project cursor and pointer-driven lighting on the chrome heart. The RGB channels of `images/heart-reflection.webp` encode reflection vectors. Touch devices and reduced motion use the still render.
 - `game/portfolio.js`: the shop's projects and stories.
 - `projects/`: redirects old links to the home page.
+
+## Project images
+
+- Revin: screenshot from `assets/readme/home.webp` in the upstream repository at revision `8ad838c`.
+- Blood Anything: static screenshot from `docs/assets/translate.png` at revision `c70a383`, converted to WebP.
 
 ## Game controls
 

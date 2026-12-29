@@ -51,6 +51,8 @@
 }
 /* The heart wipe shows both backgrounds behind the same white text. */
 [data-theme=synara] { --page: #064444 }
+[data-theme=revin] { --page: #20202d }
+[data-theme=blood-anything] { --page: #3a0c17 }
 [data-theme=deltamod] { --page: #17100a }
 [data-theme=benchtale] { --page: #2b0c33 }
 [data-theme=girabrani] { --page: #04123f }
@@ -148,7 +150,7 @@ h1 span {
 .preview img { width: 100%; transition: transform .5s }
 .game:hover img { transform: scale(1.1) }
 .play { justify-content: space-between; margin-top: 6px; font-weight: 600 }
-.index { justify-content: space-between; padding-block: 12px; border-top: 1px solid #fff6e354 }
+.index { justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; padding-block: 12px; border-top: 1px solid #fff6e354 }
 .index a { min-height: 44px; font-weight: 550; text-decoration: none; gap: 12px }
 .index a::after { content: "↘"; transition: transform .2s }
 .index a:hover::after { transform: translate(2px, 2px) }
@@ -231,6 +233,9 @@ h3 button { position: relative; scroll-margin-top: 12px }
 [data-project=benchtale] .media { background: #28182e }
 .media canvas { image-rendering: pixelated }
 [data-project=girabrani] .media { aspect-ratio: 16 / 9 }
+[data-project=revin] .media { aspect-ratio: 1484 / 991 }
+[data-project=blood-anything] .media { aspect-ratio: 1280 / 600 }
+[data-project=blood-anything] .title { font-size: min(10vw, 82px) }
 [data-project=speedtest] .media { aspect-ratio: 1128 / 720 }
 html:not(.js) #heart, html:not(.js) #lang { display: none }
 html:not(.js) h3 button { cursor: auto }
@@ -257,22 +262,23 @@ footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wr
 @media (min-width: 900px) {
   body { font-size: clamp(1rem, 1.25vw, 1.375rem) }
   #projects {
-    --size: clamp(56px, min(8.15vw, 15svh), 178px);
+    --size: clamp(50px, min(7.5vw, 11.8svh), 150px);
     padding-block: 32px;
   }
   .js #projects {
     display: grid;
     grid-template-columns: 61.5% 38.5%;
-    grid-template-rows: repeat(5, minmax(var(--size), 1fr));
+    grid-template-rows: repeat(7, minmax(var(--size), 1fr));
     min-height: max(650px, 100svh);
   }
   .js article { display: contents }
   .js h3 { grid-column: 1; align-self: center; min-width: 0 }
-  h3 button { display: flex; gap: 1.6vw; align-items: end }
+  h3 button { display: flex; gap: 1.6vw; align-items: end; max-width: 100% }
   .title { font-size: var(--size); flex: none }
-  .tag { max-width: min(28vw, 460px); flex: none; margin-bottom: calc(var(--size) * .11) }
+  .tag { max-width: min(28vw, 460px); flex: 0 1 auto; min-width: 0; margin-bottom: calc(var(--size) * .11) }
+  [data-project=blood-anything] .title { font-size: calc(var(--size) * .78) }
   [data-theme] .tag { display: none }
-  .js .more { grid-area: 1 / 2 / span 5; align-self: center; padding: 0; max-width: none }
+  .js .more { grid-area: 1 / 2 / span 7; align-self: center; padding: 0; max-width: none }
   .open-source h2, .contact h2 { font-size: min(6vw, 130px) }
   .row { padding-block: 24px }
   .row b { font-size: clamp(1.5rem, 2.5vw, 3.5rem) }

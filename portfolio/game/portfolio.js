@@ -16,14 +16,14 @@ export const profile = {
     it: [
       'Mi chiamo Chara. Se mi cerchi su GitHub, il nome è cmdr-chara.',
       'Sviluppo app desktop e strumenti per chi programma. Qui si passa dalle mod dei giochi ai workspace per agenti.',
-      'Lavoro anche su progetti altrui: sul mio profilo trovi contributi a Synara, Zed e TestSprite CLI.',
+      'Oltre 200 pull request integrate in 18 repository esterni, tra cui 165 su Synara e 14 su Revin.',
       'In Synara ho corretto anche un problema di salvataggi concorrenti: due aggiornamenti delle credenziali potevano intralciarsi.',
       'Scegli pure qualcosa dallo scaffale. Ti racconto cosa fa, poi puoi aprire il repository e guardare il codice.',
     ],
     en: [
       'My name is Chara. If you look for me on GitHub, the handle is cmdr-chara.',
       'I build desktop apps and tools for developers. This shelf goes from game mods to workspaces for coding agents.',
-      'I also contribute to other projects: my profile links to work on Synara, Zed and TestSprite CLI.',
+      '200+ merged pull requests across 18 external repositories, including 165 in Synara and 14 in Revin.',
       'In Synara, I also fixed concurrent saves: two credential updates could interfere with each other.',
       'Pick something from the shelf. I will explain what it does, then you can open the repository and look at the code.',
     ],
@@ -59,6 +59,7 @@ export const profile = {
           'Ho aggiunto un test che forza scritture contemporanee, controlla il risultato finale e cerca eventuali file temporanei rimasti.',
           'Ho curato anche integrazione e verifiche di una modifica alle schede browser: testo nei moduli e posizione della pagina restano durante il cambio scheda.',
           'Un\'altra continuazione su cui ho lavorato recupera errori di connessione senza reinviare automaticamente richieste dal risultato incerto.',
+          'Ho corretto anche la ripetizione del lavoro nei passaggi fra provider dopo errori di scrittura SQL e la capacità MCP dopo il riavvio.',
           'Nelle relative pull request trovi i problemi di partenza, i test e i limiti delle verifiche. Puoi seguire il lavoro fino al codice integrato.',
         ],
         en: [
@@ -68,7 +69,52 @@ export const profile = {
           'I added a test that forces concurrent writes, checks the final result and looks for temporary files left behind.',
           'I also handled integration and verification of a browser tab change: form input and page position survive ordinary tab switching.',
           'Another continuation I worked on recovers connection failures without automatically resending requests whose outcome is uncertain.',
+          'I also fixed native work replay after provider handoff SQL write failures and MCP capacity after restart.',
           'The related pull requests show the original problems, tests and verification limits. You can follow the work through to the merged code.',
+        ],
+      },
+    },
+    {
+      name: 'Revin',
+      url: 'https://github.com/HaydernCenterpoint/Revin',
+      description: {
+        it: 'Client desktop in Rust per agenti di programmazione con supporto ACP v2.',
+        en: 'Rust desktop client for coding agents with ACP v2 support.',
+      },
+      summary: {it: ['Client Rust', 'per agenti', 'con ACP v2.', ''], en: ['Rust client', 'for agents', 'with ACP v2.', '']},
+      story: {
+        it: [
+          'Revin è un progetto sviluppato con Haydern. È un client desktop in Rust per agenti di programmazione.',
+          'Supporta ACP v2 per collegarsi ad agenti diversi. Non è un prodotto ufficiale di Devin.',
+          'Ho contribuito al recupero delle sessioni, alla gestione delle trascrizioni e delle attività in coda.',
+          'La pull request 17 è integrata nel repository originale, dove trovi anche il resto del lavoro.',
+        ],
+        en: [
+          'Revin is a project built with Haydern. It is a Rust desktop client for coding agents.',
+          'It supports ACP v2 to connect different agents. It is not an official Devin product.',
+          'I contributed to session recovery, transcript handling and queued work.',
+          'Pull request 17 is merged in the original repository, where you can find the rest of the work.',
+        ],
+      },
+    },
+    {
+      name: 'Blood Anything',
+      url: 'https://github.com/cmdr-chara/blood-anything',
+      description: {
+        it: 'Strumenti in anteprima per sviluppare in Blood e migrare Rust, con test e bridge FFI.',
+        en: 'Preview tooling for building in Blood and migrating Rust, with tests and FFI bridging.',
+      },
+      summary: {it: ['Tool Blood', 'e Rust:', 'anteprima.', ''], en: ['Blood / Rust', 'tooling:', 'preview.', '']},
+      story: {
+        it: [
+          'Blood Anything fornisce strumenti per sviluppare in Blood e migrare codice Rust.',
+          'Il progetto include traduzione assistita dal compilatore, un server MCP e bridge FFI.',
+          'I test differenziali confrontano il comportamento del codice. Il progetto è in anteprima, non è un traduttore Rust universale.',
+        ],
+        en: [
+          'Blood Anything provides tools for building in Blood and migrating Rust code.',
+          'The project includes compiler-backed translation, an MCP server and FFI bridging.',
+          'Differential tests compare code behavior. The project is in preview, not a universal Rust translator.',
         ],
       },
     },

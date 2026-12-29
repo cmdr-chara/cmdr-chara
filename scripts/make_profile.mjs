@@ -17,7 +17,16 @@ const CACHE = path.join(HERE, '.cache');
 fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(CACHE, { recursive: true });
 
-const STATS = { synara: '2.4k', synaraPrs: '164', upstreamPrs: '30', deltamod: '3' };
+// Public upstream PR snapshot, 2026-12-29: 204 merged across 18 repositories.
+// Use a rounded total on the hero and keep the two most relevant project counts.
+const STATS = { mergedPrs: '200+', repos: '18', synaraPrs: '165', revinPrs: '14', deltamod: '3' };
+const TARGETS = ['hero', 'synara', 'revin', 'blood-anything', 'benchtale', 'speedtest', 'deltamod', 'open-job-scout', 'girabrani'];
+const args = process.argv.slice(2);
+const only = args.length === 0 ? TARGETS : args[0] === '--only' ? args.slice(1) : [];
+if (!only.length || only.some((name) => !TARGETS.includes(name))) {
+  throw new Error(`Usage: node make_profile.mjs [--only ${TARGETS.join(' | ')}]`);
+}
+const wanted = (name) => only.includes(name);
 const RAW = 'https://raw.githubusercontent.com';
 
 const font = (pkg, file) => {
@@ -108,9 +117,9 @@ function hero() {
   // Headline and line under it.
   const track = -46 * 0.042;
   const h1 = `<g class="${show(0.2)}">${mid(BOLD, 'Software engineer and', 96, 46, 'url(#sheen)', { track })}</g><g class="${show(0.28)}">${mid(BOLD, 'Synara core maintainer', 144, 46, 'url(#sheen)', { track })}</g>`;
-  const subA = `and ${STATS.upstreamPrs} more upstream. `, subB = 'Open to work, remote from Italy.';
+  const subA = `${STATS.synaraPrs} Synara · ${STATS.revinPrs} Revin · `, subB = 'Open to work, remote from Italy.';
   const subX = M - (width(SANS, subA, 15.5) + width(BOLD, subB, 15.5)) / 2;
-  const sub = `<g class="${show(0.42)}">${mid(SANS, `I build CLIs, mod tools and native apps. ${STATS.synaraPrs} PRs merged in Synara (${STATS.synara} stars)`, 182, 15.5, '#c3cbe6')}${text(SANS, subA, subX, 204, 15.5, '#c3cbe6')}${text(BOLD, subB, subX + width(SANS, subA, 15.5), 204, 15.5, '#ffffff')}</g>`;
+  const sub = `<g class="${show(0.42)}">${mid(SANS, `I build CLIs, AI tooling and native apps. ${STATS.mergedPrs} PRs merged across ${STATS.repos} repos.`, 182, 15.5, '#c3cbe6')}${text(SANS, subA, subX, 204, 15.5, '#c3cbe6')}${text(BOLD, subB, subX + width(SANS, subA, 15.5), 204, 15.5, '#ffffff')}</g>`;
 
   // The command and the button beside it.
   const cmd = 'git clone cmdr-chara/Rust-Synara';
@@ -187,7 +196,7 @@ ${far.css}${mid2.css}${near.css}
 ${c.css()}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Commander Chara. Software engineer and Synara core maintainer. I build CLIs, mod tools and native apps. ${STATS.synaraPrs} PRs merged in Synara (${STATS.synara} stars) and ${STATS.upstreamPrs} more upstream. Open to work, remote from Italy. Stack: Rust, TypeScript, Python, Kotlin, Go. Below, a snowy Snowdin forest with a knife and a gold heart locket in the snow.">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Commander Chara. Software engineer and Synara core maintainer. I build CLIs, AI tooling and native apps. ${STATS.mergedPrs} PRs merged across ${STATS.repos} repositories, including ${STATS.synaraPrs} in Synara and ${STATS.revinPrs} in Revin. Open to work, remote from Italy. Stack: Rust, TypeScript, Python, Kotlin, Go. Below, a snowy Snowdin forest with a knife and a gold heart locket in the snow.">
 <title>Commander Chara</title>
 <defs>
 <clipPath id="card"><rect x="${L}" y="0" width="${R - L}" height="${H - 4}" rx="16"/></clipPath>
@@ -309,7 +318,7 @@ const write = (name, svg) => {
   console.log(name.padEnd(28), `${(Buffer.byteLength(clean) / 1024).toFixed(0)} KB`);
 };
 
-write('hero.svg', hero());
+if (wanted('hero')) write('hero.svg', hero());
 
 const BIG = { w: 423, h: 270, plate: 60, big: true };
 const SMALL = { w: 211, h: 196, plate: 54, big: false };
@@ -319,7 +328,7 @@ const IMG_SMALL = inner(SMALL);
 const shows = (s) => ({ css: s.css, art: () => s.out });
 
 // Synara: the app as its own README and site show it, light and dark, dissolving.
-{
+if (wanted('synara')) {
   const P = `${RAW}/Emanuele-web04/synara/main`;
   const frames = await Promise.all([
     still({ url: `${P}/assets/prod/synara-hero.jpeg`, pos: 'top' }, ...IMG_BIG, 78),
@@ -327,11 +336,28 @@ const shows = (s) => ({ css: s.css, art: () => s.out });
     still({ url: `${P}/assets/prod/readme-split-view-dark.png`, pos: 'top' }, ...IMG_BIG, 78),
   ]);
   const s = slideshow(frames, ...IMG_BIG, { hold: 3 });
-  write('tile-synara.svg', tile({ ...BIG, name: 'Synara', desc: 'Core maintainer, porting it to Rust', stars: STATS.synara, langs: ['TypeScript', 'Rust'], title: `Synara, the AI workspace I co-maintain and am porting to Rust. ${STATS.synara} stars.` })(shows(s)));
+  write('tile-synara.svg', tile({ ...BIG, name: 'Synara', desc: `${STATS.synaraPrs} merged PRs · Rust port`, langs: ['TypeScript', 'Rust'], title: `Synara, AI workspace with ${STATS.synaraPrs} merged contributions and an experimental Rust port.` })(shows(s)));
+}
+
+// Revin: native coding-agent client's real home and tool-session screenshots.
+if (wanted('revin')) {
+  const P = `${RAW}/HaydernCenterpoint/Revin/8ad838c82befd61058a245dd4e23fec0b0574fd7/assets/readme`;
+  const frames = await Promise.all([
+    still({ url: `${P}/home.webp`, pos: 'top' }, ...IMG_BIG, 78),
+    still({ url: `${P}/tools.webp`, pos: 'top' }, ...IMG_BIG, 78),
+  ]);
+  write('tile-revin.svg', tile({ ...BIG, name: 'Revin', desc: `${STATS.revinPrs} merged PRs · ACP and agents`, langs: ['Rust'], title: `Revin, an unofficial native Rust coding-agent client. ${STATS.revinPrs} merged contributions, including ACP v2 integration.` })(shows(slideshow(frames, ...IMG_BIG, { hold: 3 }))));
+}
+
+// Blood Anything: its documented translation-and-verification demo, not a mockup.
+if (wanted('blood-anything')) {
+  const url = `${RAW}/cmdr-chara/blood-anything/c70a38330ad91433c527a973975352e99c4ad9f1/docs/assets/translate.png`;
+  const img = await still({ url, pos: 'centre' }, ...IMG_BIG, 82);
+  write('tile-blood-anything.svg', tile({ ...BIG, name: 'Blood Anything', desc: 'Rust to Blood, with verification', langs: ['Rust', 'Python'], title: 'Blood Anything, experimental Rust-to-Blood translation and agent tooling with a documented comparison harness.' })({ art: (iw, ih) => `<image href="${img}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid slice"/>` }));
 }
 
 // BenchTale: Toriel's "YOU WON" from the Undertale Wiki, scaled up on whole pixels so it stays sharp.
-{
+if (wanted('benchtale')) {
   const px = await sharp(await raw('https://undertale.wiki/images/Toriel_screenshot_glaring_at_Froggit.png'))
     .extract({ left: 0, top: 40, width: 640, height: 438 }).resize(1920, 1314, { kernel: 'nearest' }).png().toBuffer();
   const img = await encode(sharp(px).resize(IMG_SMALL[0] * 2, IMG_SMALL[1] * 2, { fit: 'cover' }), 82);
@@ -339,27 +365,27 @@ const shows = (s) => ({ css: s.css, art: () => s.out });
 }
 
 // Speedtest-Cli: the cockpit's home screen, with the last result.
-{
+if (wanted('speedtest')) {
   const img = await still({ url: `${RAW}/cmdr-chara/Speedtest-Cli/main/docs/images/readme/home.png`, crop: [0, 40, 1248, 855] }, ...IMG_SMALL, 80);
   write('tile-speedtest.svg', tile({ ...SMALL, name: 'Speedtest-Cli', desc: 'Terminal network lab', langs: ['Rust'], title: 'Speedtest-Cli, a terminal network lab in Rust for speed, latency, bufferbloat and DNS.' })({ art: (iw, ih) => `<image href="${img}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid slice"/>` }));
 }
 
 // deltamod: its theme picker, played back.
-{
+if (wanted('deltamod')) {
   const step = 520;
   const frames = await gif({ url: `${RAW}/cmdr-chara/deltamod-community/DeltaMaster/docs/assets/readme/deltamod-personalization.gif` }, ...IMG_BIG, { step, quality: 58 });
   write('tile-deltamod.svg', tile({ ...BIG, name: 'deltamod', desc: 'GameMaker-compatible mod manager', langs: ['Rust'], title: `deltamod-community, a GameMaker-compatible mod manager in Rust. ${STATS.deltamod} stars.` })(shows(film(frames, ...IMG_BIG, step))));
 }
 
 // open-job-scout: the pitch from its social card.
-{
+if (wanted('open-job-scout')) {
   const url = `${RAW}/cmdr-chara/open-job-scout/main/docs/assets/openjobscout-social-preview.png`;
   const img = await still({ url, crop: [30, 14, 556, 381] }, ...IMG_SMALL, 82);
   write('tile-open-job-scout.svg', tile({ ...SMALL, name: 'open-job-scout', desc: 'Local-first job search', langs: ['Rust'], title: 'open-job-scout, local-first job discovery, verification and ranking.' })({ art: (iw, ih) => `<image href="${img}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid slice"/>` }));
 }
 
 // Girabrani: home, player and lyrics, whole screens.
-{
+if (wanted('girabrani')) {
   const P = `${RAW}/cmdr-chara/Girabrani/determination/docs/images`;
   const [w, h] = IMG_SMALL;
   const gap = 6, pw = Math.floor((w * 2 - gap * 4) / 3), ph = h * 2 - gap * 2;
