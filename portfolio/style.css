@@ -414,3 +414,5 @@ footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wr
 .legacy-project { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; padding: 4px 0 18px }
 .legacy-project a { font-weight: 600 }
 .legacy-project > span:last-child { color: var(--muted) }
+
+.legacy-case-grid { padding-top: 12px; padding-bottom: 20px }

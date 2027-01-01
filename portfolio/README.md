@@ -1,6 +1,6 @@
 # Portfolio
 
-The home page presents seven interactive projects, six engineering and product case studies, open source contributions and contacts, in English and Italian. The playable version lives in `game/`: Frisk explores Waterfall and Chara presents the original seven projects in a shop.
+The home page presents seven interactive projects, four current engineering and product case studies plus two legacy case studies, open source contributions and contacts, in English and Italian. The playable version lives in `game/`: Frisk explores Waterfall and Chara presents the original seven projects in a shop.
 
 [Open the portfolio](https://cmdr-chara.github.io/cmdr-chara/) · [Play the game](https://cmdr-chara.github.io/cmdr-chara/game/) · [Read the profile](https://github.com/cmdr-chara)
 
@@ -41,4 +41,4 @@ Gameplay progress, language and audio preferences are stored in the visitor's br
 
 This is an independent fan portfolio. Original game assets, the shop illustration and music belong to their respective authors. See [credits](game/CREDITS.md). The home page uses [Instrument Sans](OFL.txt), [Bricolage Grotesque](OFL-bricolage.txt) and [Anton](OFL-anton.txt) under the SIL Open Font License.
 
-The case study section uses screenshots from the actual projects: EvidenceForge, Last Call and Blood Glass from their repository documentation; CoolPath Live and Chara Studio from their public websites; PulseDock from a locally built dashboard monitoring four test services, including a degraded and an unavailable endpoint. See linked documentation for evidence and demo limitations. Songlass is listed separately as a legacy project.
+The case study section uses screenshots from the actual projects: EvidenceForge, Last Call and Blood Glass from their repository documentation; CoolPath Live and Chara Studio from their public websites; PulseDock from a locally built dashboard monitoring four test services, including a degraded and an unavailable endpoint. See linked documentation for evidence and demo limitations. EvidenceForge, CoolPath Live and Songlass are grouped in the collapsed legacy selector.
