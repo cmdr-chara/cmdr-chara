@@ -271,8 +271,8 @@ footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wr
     grid-template-rows: repeat(7, minmax(var(--size), 1fr));
     min-height: max(650px, 100svh);
   }
-  .js article { display: contents }
-  .js h3 { grid-column: 1; align-self: center; min-width: 0 }
+  .js #projects article { display: contents }
+  .js #projects h3 { grid-column: 1; align-self: center; min-width: 0 }
   h3 button { display: flex; gap: 1.6vw; align-items: end; max-width: 100% }
   .title { font-size: var(--size); flex: none }
   .tag { max-width: min(28vw, 460px); flex: 0 1 auto; min-width: 0; margin-bottom: calc(var(--size) * .11) }
@@ -366,4 +366,47 @@ footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wr
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important }
+}
+
+
+/* Additional engineering work; integrated with the site's type and theme. */
+.case-studies { padding-block: 64px 96px; border-top: 1px solid var(--edge); scroll-margin-top: 12px }
+.case-intro { display: grid; grid-template-columns: 44% 1fr; gap: 20px; align-items: end; margin-bottom: 32px }
+.case-intro h2 { font-size: min(6vw, 130px) }
+.case-intro p { font-size: 1.25rem; color: var(--muted); max-width: 48ch; text-wrap: pretty; padding-bottom: 8px }
+.case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px }
+.case-card { min-width: 0; overflow: hidden; border-top: 1px solid var(--edge); scroll-margin-top: 12px }
+.case-visual { position: relative; aspect-ratio: 16 / 9; background: #101518; overflow: hidden; border-radius: 0 0 6px 6px }
+.case-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block }
+.case-blood-glass img { object-fit: contain; background: #20232c }
+.case-body { display: flex; flex-direction: column; gap: 10px; padding-block: 22px 10px }
+.case-stack { color: var(--muted); font-size: .85em; font-weight: 600 }
+.case-card h3 { font: 600 clamp(32px, 4vw, 60px)/1 var(--display); letter-spacing: -.055em; overflow-wrap: anywhere }
+.case-body p { font-size: 1.05rem; text-wrap: pretty; max-width: 65ch }
+.case-proof { color: var(--muted); font-size: .95rem !important; border-left: 2px solid currentColor; padding-left: 12px }
+.case-links { display: flex; gap: 4px 20px; flex-wrap: wrap; align-items: baseline }
+.case-links a { font-weight: 600; padding-block: 8px }
+.case-links a::after { content: " ↗"; font-size: .85em }
+.case-diagram { display: grid; align-content: center; justify-items: start; gap: 12px; height: 100%; padding: 8%; color: #d3f0e2; background: radial-gradient(ellipse at 75% 30%, #1b433e, transparent 70%), #0b191c }
+.case-diagram strong { font: 650 clamp(20px, 3.2vw, 48px)/1.08 var(--display); letter-spacing: -.04em }
+.diagram-eyebrow { font-size: clamp(10px, 1vw, 15px); letter-spacing: .14em; color: #9dc6b5 }
+.diagram-line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: clamp(10px, 1.15vw, 16px) }
+.diagram-line span { border: 1px solid #649788; padding: 5px 10px; border-radius: 4px }
+.diagram-line i { font-style: normal; opacity: .8 }
+.studio-diagram { color: #fff1e0; background: radial-gradient(ellipse at 85% 15%, #92252a, transparent 70%), #2b0d13 }
+.studio-diagram .diagram-eyebrow { color: #edb8aa }
+.studio-diagram .diagram-line span { border-color: #b66b63 }
+@media (max-width: 899px) {
+  .index a.case-jump { display: flex }
+  .index a:last-child { width: auto; margin-left: auto }
+  .case-studies { padding-block: 36px 64px }
+  .case-intro { display: block; margin-bottom: 20px }
+  .case-intro h2 { font-size: clamp(42px, 8vw, 72px); margin-bottom: 14px }
+  .case-intro p { font-size: 1.125rem }
+  .case-grid { grid-template-columns: 1fr; gap: 24px }
+  .case-diagram strong { font-size: clamp(24px, 6vw, 48px) }
+  .diagram-line { font-size: clamp(12px, 3vw, 16px) }
+}
+@media (max-width: 440px) {
+  .case-card h3 { font-size: clamp(32px, 8vw, 44px) }
 }

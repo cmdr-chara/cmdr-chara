@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#d90d26">
-<meta name="description" content="Chara, software engineer. Desktop apps and developer tools in Rust, TypeScript and Python.">
+<meta name="description" content="Chara, software engineer. Developer tools, AI systems, backend services and native apps in Rust, TypeScript, Go and Python.">
 <title>Chara, software engineer</title>
 <link rel="icon" href="heart.svg">
 <link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
   <div class="wrap caption">
     <div class="who">
       <p class="role">Software engineer</p>
-      <p class="bio"><span data-en="I build desktop apps and developer tools. Core maintainer of">Sviluppo app desktop e strumenti per chi programma. Core maintainer di</span> <a href="https://github.com/Emanuele-web04/synara">Synara</a>.</p>
+      <p class="bio"><span data-en="I build AI tooling, backend services and native apps. Core maintainer of">Sviluppo strumenti AI, servizi backend e app native. Core maintainer di</span> <a href="https://github.com/Emanuele-web04/synara">Synara</a>.</p>
       <a class="mail" href="mailto:chara.fifth918@passinbox.com"><span data-en="Email me">Scrivimi</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
     </div>
     <a class="game" href="game/">
@@ -51,6 +51,7 @@
     </a>
   </div>
   <div class="wrap index">
+    <a class="case-jump" href="#case-studies" data-en="Case studies">Casi studio</a>
     <a href="#synara">Synara</a>
     <a href="#revin">Revin</a>
     <a href="#blood-anything">Blood Anything</a>
@@ -163,6 +164,7 @@
         <div class="media" aria-hidden="true"><img src="images/girabrani.webp" width="1920" height="1080" loading="lazy" alt=""></div>
         <p data-en="On desktop and Android you can follow the lyrics or move the needle to jump to a different part of the song. On the web you can invite friends and vote for the next track.">Su desktop e Android puoi seguire il testo sincronizzato o spostare la puntina del giradischi per saltare a un altro punto del brano. Sul web puoi invitare amici e votare il brano successivo.</p>
         <p class="links">
+          <a href="https://cmdr-chara.github.io/Girabrani/" data-en="Website">Sito</a>
           <a href="https://github.com/cmdr-chara/Girabrani/releases/latest" data-en="Download">Scarica</a>
           <a href="https://cautious-jay-922.convex.site" data-en="Try the web player">Prova il web player</a>
           <a href="https://github.com/cmdr-chara/Girabrani" data-en="Code">Codice</a>
@@ -189,6 +191,75 @@
     </article>
   </section>
 
+  <section class="case-studies wrap" id="case-studies" aria-labelledby="case-studies-title">
+    <div class="case-intro">
+      <h2 id="case-studies-title" data-en="Case studies">Casi studio</h2>
+      <p data-en="A closer look at AI systems, backend engineering and product design. Code, demos and documented technical results.">Uno sguardo più da vicino a sistemi AI, backend e design di prodotto. Codice, demo e risultati tecnici documentati.</p>
+    </div>
+    <div class="case-grid">
+      <article class="case-card" id="case-evidenceforge">
+        <div class="case-visual case-evidenceforge" aria-hidden="true"><img src="images/evidenceforge.webp" alt="" loading="lazy"></div>
+        <div class="case-body">
+          <span class="case-stack">AI · CI / TypeScript</span>
+          <h3>EvidenceForge</h3>
+          <p data-en="AI agents for CI incidents: sandbox reproduction, independent review and human approval before opening a PR.">Agenti per incidenti CI: riproduzione in sandbox, revisione indipendente e approvazione umana prima di aprire una PR.</p>
+          <p class="case-proof" data-en="10/10 gates in the documented run">10/10 controlli verificati nel caso documentato</p>
+          <div class="case-links"><a href="https://cmdr-chara.github.io/evidenceforge/" data-en="Interactive fixture">Demo interattiva</a><a href="https://github.com/cmdr-chara/evidenceforge" data-en="Code">Codice</a><a href="https://github.com/cmdr-chara/evidenceforge/blob/determination/docs/live-external-write-proof.md" data-en="Technical evidence">Prova tecnica</a></div>
+        </div>
+      </article>
+      <article class="case-card" id="case-coolpath-live">
+        <div class="case-visual case-coolpath-live" aria-hidden="true"><div class="case-diagram"><span class="diagram-eyebrow">DATA PIPELINE</span><strong>Evidence → Publish</strong><div class="diagram-line"><span>Collect</span><i>→</i><span>Validate</span><i>→</i><span>Publish</span></div><div class="diagram-line"><span>23 locations</span><span>Trusted snapshot</span></div></div></div>
+        <div class="case-body">
+          <span class="case-stack">Backend · Fastify / TypeScript / SQLite</span>
+          <h3>CoolPath Live</h3>
+          <p data-en="Bright Data integration: normalization, validation, quarantine and atomic data publication.">Integrazione con Bright Data: normalizzazione, validazione, quarantena e pubblicazione atomica dei dati.</p>
+          <p class="case-proof" data-en="23 validated locations; historical read-only demo">23 località validate; demo storica in sola lettura</p>
+          <div class="case-links"><a href="https://cmdr-chara.github.io/coolpath-live/" data-en="Demo">Demo</a><a href="https://github.com/cmdr-chara/coolpath-live" data-en="Code">Codice</a><a href="https://github.com/cmdr-chara/coolpath-live/blob/main/docs/bright-data-reproduction.md" data-en="Technical evidence">Prova tecnica</a></div>
+        </div>
+      </article>
+      <article class="case-card" id="case-pulsedock">
+        <div class="case-visual case-pulsedock" aria-hidden="true"><div class="case-diagram"><span class="diagram-eyebrow">GO / HTTP 2</span><strong>Worker pool</strong><div class="diagram-line"><span>Targets</span><i>→</i><span>HTTP/2</span><i>→</i><span>Checks</span></div><div class="diagram-line"><span>REST API</span><span>Prometheus</span></div></div></div>
+        <div class="case-body">
+          <span class="case-stack">Infra · Go / HTTP/2 / Prometheus</span>
+          <h3>PulseDock</h3>
+          <p data-en="HTTP service monitor with a bounded worker pool, connection reuse, API and metrics.">Monitor di servizi HTTP con worker pool a concorrenza limitata, connessioni riutilizzate, API e metriche.</p>
+          <p class="case-proof" data-en="Race tests and reproducible benchmarks">Test di concorrenza e benchmark riproducibili</p>
+          <div class="case-links"><a href="https://github.com/cmdr-chara/PulseDock#quick-start-with-docker" data-en="Docker quick start">Avvio con Docker</a><a href="https://github.com/cmdr-chara/PulseDock" data-en="Code">Codice</a></div>
+        </div>
+      </article>
+      <article class="case-card" id="case-last-call">
+        <div class="case-visual case-last-call" aria-hidden="true"><img src="images/last-call.webp" alt="" loading="lazy"></div>
+        <div class="case-body">
+          <span class="case-stack">AI · Svelte / Convex</span>
+          <h3>Last Call</h3>
+          <p data-en="Voice detective game with interrogations, scheduled events and AI responses bounded by story facts.">Gioco investigativo vocale con interrogatori, eventi pianificati e risposte AI vincolate ai fatti della storia.</p>
+          <p class="case-proof" data-en="Reactive state and short-lived voice tokens">Stato reattivo e token vocali a breve durata</p>
+          <div class="case-links"><a href="https://cmdr-chara.github.io/last-call/" data-en="Play">Gioca</a><a href="https://github.com/cmdr-chara/last-call" data-en="Code">Codice</a></div>
+        </div>
+      </article>
+      <article class="case-card" id="case-blood-glass">
+        <div class="case-visual case-blood-glass" aria-hidden="true"><img src="images/blood-glass.webp" alt="" loading="lazy"></div>
+        <div class="case-body">
+          <span class="case-stack">Native UI · Blood / Metal</span>
+          <h3>Blood Glass</h3>
+          <p data-en="Liquid Glass implemented from scratch, keyboard and VoiceOver controls, and pixel-by-pixel comparison with macOS.">Liquid Glass implementato da zero, controlli nativi con tastiera e VoiceOver e confronto pixel per pixel con macOS.</p>
+          <p class="case-proof" data-en="75 documented comparison scenes">75 scene di confronto documentate</p>
+          <div class="case-links"><a href="https://github.com/cmdr-chara/blood-glass#how-close-is-it" data-en="Comparison">Confronto</a><a href="https://github.com/cmdr-chara/blood-glass" data-en="Code">Codice</a></div>
+        </div>
+      </article>
+      <article class="case-card" id="case-chara-studio">
+        <div class="case-visual case-chara-studio" aria-hidden="true"><div class="case-diagram studio-diagram"><span class="diagram-eyebrow">CHARA STUDIO</span><strong>3,500 SVG icons</strong><div class="diagram-line"><span>Offline editor</span><span>Interactive previews</span></div></div></div>
+        <div class="case-body">
+          <span class="case-stack">Product · UI / UX</span>
+          <h3>Chara Studio</h3>
+          <p data-en="SVG icon library, interactive previews and an offline editor. Product and design project.">Libreria di icone SVG, anteprime interattive e un editor offline. Progetto di design e prodotto.</p>
+          <p class="case-proof" data-en="3,500 SVG icons · sales not open yet">3.500 icone SVG · vendite non ancora aperte</p>
+          <div class="case-links"><a href="https://charastudio.pages.dev/" data-en="Visit the site">Visita il sito</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section class="open-source wrap" id="open-source">
     <h2>Open source</h2>
     <p data-en="200+ merged pull requests across 18 external repositories, including 165 in Synara and 14 in Revin.">Oltre 200 pull request integrate in 18 repository esterni, di cui 165 su Synara e 14 su Revin.</p>
@@ -201,6 +272,8 @@
     <a class="row" href="https://github.com/obs-rust/obs-studio/pull/277"><b>OBS Studio Rust</b> <span data-en="connections to IPv6 hosts">connessioni a host IPv6</span></a>
     <a class="row" href="https://github.com/obliqueco/elaris/pull/737"><b>Elaris</b> <span data-en="browser session restore">ripristino delle sessioni del browser</span></a>
     <a class="row" href="https://github.com/TestSprite/testsprite-cli/pull/118"><b>TestSprite CLI</b> <span data-en="input kept between prompts">input conservato fra le domande</span></a>
+    <a class="row" href="https://github.com/atuinsh/atuin/pull/5073"><b>Atuin</b> <span data-en="native Copilot tool events">eventi nativi degli strumenti Copilot</span></a>
+    <a class="row" href="https://github.com/omnara-ai/omnara/pull/1091"><b>Omnara</b> <span data-en="responsive memory file browser">file browser responsive per la memoria</span></a>
     <a class="all" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Acmdr-chara+-user%3Acmdr-chara&amp;type=pullrequests" data-en="See them all on GitHub">Vedile tutte su GitHub</a>
     </div>
   </section>

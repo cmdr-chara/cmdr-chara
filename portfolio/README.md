@@ -1,6 +1,6 @@
 # Portfolio
 
-The home page presents seven projects, open source contributions and contacts, in English and Italian. The playable version lives in `game/`: Frisk explores Waterfall and Chara presents the same projects in a shop.
+The home page presents seven interactive projects, six engineering and product case studies, open source contributions and contacts, in English and Italian. The playable version lives in `game/`: Frisk explores Waterfall and Chara presents the original seven projects in a shop.
 
 [Open the portfolio](https://cmdr-chara.github.io/cmdr-chara/) · [Play the game](https://cmdr-chara.github.io/cmdr-chara/game/) · [Read the profile](https://github.com/cmdr-chara)
 
@@ -40,3 +40,5 @@ Open http://localhost:8000. The site is static and needs no installation or buil
 Gameplay progress, language and audio preferences are stored in the visitor's browser. The portfolio has no contact form, analytics script or application backend. External project and credit links open their respective sites.
 
 This is an independent fan portfolio. Original game assets, the shop illustration and music belong to their respective authors. See [credits](game/CREDITS.md). The home page uses [Instrument Sans](OFL.txt), [Bricolage Grotesque](OFL-bricolage.txt) and [Anton](OFL-anton.txt) under the SIL Open Font License.
+
+The case study section uses repository screenshots for EvidenceForge, Last Call and Blood Glass, and diagrams or public-site screenshots for the additional projects. See linked documentation for evidence and demo limitations.

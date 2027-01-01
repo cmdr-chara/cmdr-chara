@@ -343,6 +343,7 @@ function followScroll(marker, reduced, wide) {
     destination.scrollIntoView({ block: 'start' });
   }
   for (const link of document.querySelectorAll('.index a:not(:last-child)')) {
+    if (!projects.some(project => '#' + project.id === link.hash)) continue;
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
