@@ -41,4 +41,4 @@ Gameplay progress, language and audio preferences are stored in the visitor's br
 
 This is an independent fan portfolio. Original game assets, the shop illustration and music belong to their respective authors. See [credits](game/CREDITS.md). The home page uses [Instrument Sans](OFL.txt), [Bricolage Grotesque](OFL-bricolage.txt) and [Anton](OFL-anton.txt) under the SIL Open Font License.
 
-The case study section uses repository screenshots for EvidenceForge, Last Call and Blood Glass, and diagrams or public-site screenshots for the additional projects. See linked documentation for evidence and demo limitations.
+The case study section uses screenshots from the actual projects: EvidenceForge, Last Call and Blood Glass from their repository documentation; CoolPath Live and Chara Studio from their public websites; PulseDock from a locally built dashboard monitoring four test services, including a degraded and an unavailable endpoint. See linked documentation for evidence and demo limitations. Songlass is listed separately as a legacy project.

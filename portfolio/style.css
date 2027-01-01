@@ -377,8 +377,12 @@ footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wr
 .case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px }
 .case-card { min-width: 0; overflow: hidden; border-top: 1px solid var(--edge); scroll-margin-top: 12px }
 .case-visual { position: relative; aspect-ratio: 16 / 9; background: #101518; overflow: hidden; border-radius: 0 0 6px 6px }
-.case-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block }
-.case-blood-glass img { object-fit: contain; background: #20232c }
+.case-visual img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block }
+.case-coolpath-live img { object-fit: cover; object-position: center top }
+.case-blood-glass { background: #271a30 }
+.case-blood-glass img { object-fit: contain }
+.case-last-call { background: #0c2123 }
+.case-chara-studio { background: #1238bf }
 .case-body { display: flex; flex-direction: column; gap: 10px; padding-block: 22px 10px }
 .case-stack { color: var(--muted); font-size: .85em; font-weight: 600 }
 .case-card h3 { font: 600 clamp(32px, 4vw, 60px)/1 var(--display); letter-spacing: -.055em; overflow-wrap: anywhere }
@@ -387,15 +391,6 @@ footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wr
 .case-links { display: flex; gap: 4px 20px; flex-wrap: wrap; align-items: baseline }
 .case-links a { font-weight: 600; padding-block: 8px }
 .case-links a::after { content: " ↗"; font-size: .85em }
-.case-diagram { display: grid; align-content: center; justify-items: start; gap: 12px; height: 100%; padding: 8%; color: #d3f0e2; background: radial-gradient(ellipse at 75% 30%, #1b433e, transparent 70%), #0b191c }
-.case-diagram strong { font: 650 clamp(20px, 3.2vw, 48px)/1.08 var(--display); letter-spacing: -.04em }
-.diagram-eyebrow { font-size: clamp(10px, 1vw, 15px); letter-spacing: .14em; color: #9dc6b5 }
-.diagram-line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: clamp(10px, 1.15vw, 16px) }
-.diagram-line span { border: 1px solid #649788; padding: 5px 10px; border-radius: 4px }
-.diagram-line i { font-style: normal; opacity: .8 }
-.studio-diagram { color: #fff1e0; background: radial-gradient(ellipse at 85% 15%, #92252a, transparent 70%), #2b0d13 }
-.studio-diagram .diagram-eyebrow { color: #edb8aa }
-.studio-diagram .diagram-line span { border-color: #b66b63 }
 @media (max-width: 899px) {
   .index a.case-jump { display: flex }
   .index a:last-child { width: auto; margin-left: auto }
@@ -404,9 +399,18 @@ footer { color: var(--muted); padding-bottom: 32px; font-size: .9375rem; text-wr
   .case-intro h2 { font-size: clamp(42px, 8vw, 72px); margin-bottom: 14px }
   .case-intro p { font-size: 1.125rem }
   .case-grid { grid-template-columns: 1fr; gap: 24px }
-  .case-diagram strong { font-size: clamp(24px, 6vw, 48px) }
-  .diagram-line { font-size: clamp(12px, 3vw, 16px) }
 }
 @media (max-width: 440px) {
   .case-card h3 { font-size: clamp(32px, 8vw, 44px) }
 }
+
+.legacy-projects { border-top: 1px solid var(--edge); margin-top: 36px; font-size: 1.05rem }
+.legacy-projects summary { min-height: 48px; display: flex; align-items: center; gap: 12px; cursor: pointer; font-weight: 600; list-style: none; padding-block: 14px }
+.legacy-projects summary::-webkit-details-marker { display: none }
+.legacy-count { font-size: .82em; color: var(--muted) }
+.legacy-projects summary::after { content: ""; margin-left: auto; width: 10px; height: 10px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin-right: 4px; transition: transform .18s ease }
+.legacy-projects[open] summary::after { transform: rotate(225deg) }
+.legacy-projects summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+.legacy-project { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; padding: 4px 0 18px }
+.legacy-project a { font-weight: 600 }
+.legacy-project > span:last-child { color: var(--muted) }
